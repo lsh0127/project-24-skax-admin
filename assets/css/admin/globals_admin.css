@@ -1,0 +1,9 @@
+@charset "utf-8";
+
+/* ==================================================
+  global.css import 후 global_admin.css import 되야 함.
+================================================== */
+
+@import "token.css";
+@import "reset.css";
+@import "admin.css";

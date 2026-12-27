@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>Admin | AI SCM 퍼블리싱</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/globals.css"> 
+  <link rel="stylesheet" href="/assets/css/admin/globals_admin.css">
+  <script src="/assets/js/uiCommon.js"></script><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <script src="/assets/js/menuListAdminSCM.js"></script><!-- 개발에 반영 금지 -->
+</head>
+<body>
+  <div class="viewportFill">
+    <div class="workspace">
+      <!-- layout : lnb -->
+      <aside class="aside lnb asideCollapsed" style="display: flex;">
+        <div class="lnbContainer">
+          <div class="lnbHeader">
+            <div class="lnbRow">
+              <h1 class="logo home"><button type="button" class="innerIcon buttonLogo"><span class="blind">Home</span></button></h1>
+              <button type="button" class="button iconOnly transparent buttonPanelToggle isClose toggleBtn" aria-label="사이드바 펼치기">사이드바 펼치기</button>
+            </div>
+          </div>
+          <div class="lnbBody">
+            <div class="lnbSection">//</div>
+          </div>
+          <div class="lnbFooter">
+            <div class="profileBlock">
+              <div class="userFamilyName" aria-hidden="true">
+                <span class="innerText">홍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- //layout : lnb -->
+
+      <!-- layout : main -->
+      <div class="mainColumn">
+        <div class="mainFrame">
+          <!-- root -->
+          <div class="root">
+            <div class="bodyPanel bodyPanelAdmin">
+              <div class="stack">
+
+                <!-- 본문 : 여기서부터 페이지 시작 -->
+                 
+                <!-- breadcrumbArea -->
+                <div class="breadcrumbArea">
+                  <!-- breadcrumb -->
+                  <nav class="breadcrumb" data-breadcrumb="pageBody"></nav>
+                  <!-- //breadcrumb -->
+                </div>
+                <!-- //breadcrumbArea -->
+                
+                <!-- pageHeader -->
+                <div class="cmnHeader pageHeader">
+                  <div class="cmnHeaderTitleArea">
+                    <h2 class="cmnHeaderTitle">관리자 지정</h2>
+                  </div>
+                </div>
+                <!-- //pageHeader -->
+
+                <!-- bodyContents -->
+                <div class="bodyContents pageAdminCmnBoard pageAdminRoleManage">
+                  <div class="section">
+                    <!-- notifyArea -->
+                    <div class="notifyArea">
+                      <div class="textNotifyBox general">
+                        <dl class="dlist">
+                          <div class="row">
+                            <dt>시스템 관리자</dt>
+                            <dd>모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</dd>
+                          </div>
+                          <div class="row">
+                            <dt>운영 관리자</dt>
+                            <dd>지정할 때 선택한 메뉴(권한)만 사용합니다. 지정 · 수정 · 회수는 한 줄씩 바로 반영됩니다.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                    <!-- //notifyArea -->
+
+                    <!-- searchArea -->
+                    <div class="searchArea">
+                      <div class="searchBody">
+                        <dl class="fieldset">
+                          <div class="col">
+                            <dt><label>이름 · 사번</label></dt>
+                            <dd>
+                              <div class="row">
+                                <div class="fieldBox">
+                                  <div class="inputBox">
+                                    <input type="text" placeholder="이름 또는 사번">
+                                    <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                  </div>
+                                  <div class="sideArea">
+                                    <button type="button" class="button iconOnly buttonSearch">검색</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </dd>
+                          </div>
+                          <div class="col">
+                            <dt><label>발령일</label></dt>
+                            <dd>
+                              <div class="row">
+                                <div class="dropdown">
+                                  <button class="dropdownButton">메뉴 선택</button>
+                                  <!-- root menu -->
+                                  <div class="dropdownMenu">
+                                    <ul class="dropdownMenuInner">
+                                      <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                      <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                      <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                    </ul>
+                                  </div>
+                                </div>
+                                <div class="fieldBox casePeriod">
+                                  <div class="inputBox">
+                                    <input type="text" placeholder="yyyy.mm.dd">
+                                    <button type="button" class="button iconOnly buttonCalendar">Datepicker</button>
+                                  </div>
+                                  <div class="inputBox">
+                                    <input type="text" placeholder="yyyy.mm.dd">
+                                    <button type="button" class="button iconOnly buttonCalendar">Datepicker</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </dd>
+                          </div>
+                          <div class="col">
+                            <dt><label>이름</label></dt>
+                            <dd>
+                              <div class="row">
+                                <div class="fieldBox">
+                                  <div class="inputBox">
+                                    <input type="text" placeholder="이름">
+                                    <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                  </div>
+                                  <div class="sideArea">
+                                    <button type="button" class="button iconOnly buttonSearch">검색</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </dd>
+                          </div>
+                        </dl>
+                      </div>
+                      <div class="searchFooter">
+                        <div class="buttons">
+                          <button type="button" class="button outlined assistive iconPre buttonRefresh">초기화</button>
+                          <button type="button" class="button solid primary iconPre buttonSearch">조회</button>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- //searchArea -->
+
+                    <div class="tables caseAdmin caseAdminBoard">
+                      <!-- filterArea -->
+                      <div class="filterArea tableHeader">
+                        <div class="filterRow">
+                          <div class="filterMain">
+                            <div class="filterBox">
+                              <span class="textCountItem">총<span class="count"><em class="num primary">100</em>건</span></span>
+                            </div>
+                            <div class="filterBox">
+                              <div class="radios typeFilter">
+                                <span class="itemRadio">
+                                  <label><input type="radio" name="radioButton2" checked>관리자별</label>
+                                </span>
+                                <span class="itemRadio">
+                                  <label><input type="radio" name="radioButton2">메뉴별</label>
+                                </span>
+                              </div>
+                            </div>
+                            <div class="filterBox">
+                              <div class="fieldsetItem">
+                                <label class="title blind">검색</label>
+                                <div class="dropdown">
+                                  <button class="dropdownButton">구분</button>
+                                  <!-- root menu -->
+                                  <div class="dropdownMenu">
+                                    <ul class="dropdownMenuInner">
+                                      <li class="menuItem">
+                                        <button class="menuButton">옵션1</button>
+                                      </li>
+                                      <li class="menuItem">
+                                        <button class="menuButton">옵션2</button>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                                <div class="fieldBox">
+                                  <div class="inputBox">
+                                    <input type="text" placeholder="롤 이름 · 코드로 검색">
+                                    <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                  </div>
+                                  <div class="sideArea">
+                                    <button type="button" class="button iconOnly buttonSearch">검색</button>
+                                  </div>
+                                </div>
+                                <button type="button" class="button outlined assistive">버튼</button>
+                              </div>
+                            </div>
+                            <div class="filterBox">
+                              <div class="buttons">
+                                <button type="button" class="button outlined assistive">버튼</button>
+                                <button type="button" class="button solid primary">버튼</button>
+                              </div>
+                            </div>
+                            <div class="filterBox">
+                              <span class="text result">시스템 관리자 2명 · 운영 관리자 2명</span>
+                            </div>
+                          </div>
+                          <div class="filterSub">
+                            <div class="filterBox">
+                              <div class="buttons">
+                                <button type="button" class="button outlined assistive iconPre buttonDownload">엑셀 다운로드</button>
+                                <button type="button" class="button outlined assistive iconPre buttonHistory">변경 이력</button>
+                                <button type="button" class="button outlined primary iconPre buttonPlus">관리자 지정</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- //filterArea -->
+
+                      <div class="tableBody round">
+                        <table class="table">
+                          <colgroup>
+                            <col class="cellNo">
+                            <col class="cellMemInfor">
+                            <col class="cellEmpNum">
+                            <col class="cellDepartAdmin">
+                            <col style="width: auto">
+                            <col class="cellDate">
+                            <col class="cellName">
+                            <col style="width: 180px">
+                          </colgroup>
+                          <thead>
+                            <tr>
+                              <th>No</th>
+                              <th>이름</th>
+                              <th>사번</th>
+                              <th>구분</th>
+                              <th>권한</th>
+                              <th>지정일</th>
+                              <th>지정자</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>1</td>
+                              <td class="tal">
+                                <div class="infoMemberBasic">
+                                  <div class="infos">
+                                    <div class="row">
+                                      <span class="userName">김수연</span>
+                                    </div>
+                                    <div class="row">
+                                      <span class="text teamName">AI SCM팀</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>1031544</td>
+                              <td><span class="badge adminDep case1">시스템 관리자</span></td>
+                              <td class="tal">전체 메뉴 · 권한 관리</td>
+                              <td>2026.11.10</td>
+                              <td>시스템</td>
+                              <td>
+                                <button type="button" class="button outlined assistive">수정</button>
+                                <button type="button" class="button outlined danger">회수</button>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>2</td>
+                              <td class="tal">
+                                <div class="infoMemberBasic">
+                                  <div class="infos">
+                                    <div class="row">
+                                      <span class="userName">박관리</span>
+                                    </div>
+                                    <div class="row">
+                                      <span class="text teamName">AI SCM SCM SCM 팀</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>1032210</td>
+                              <td><span class="badge adminDep case1">시스템 관리자</span></td>
+                              <td class="tal">전체 메뉴 · 권한 관리</td>
+                              <td>2026.11.10</td>
+                              <td>김수연</td>
+                              <td>
+                                <button type="button" class="button outlined assistive">수정</button>
+                                <button type="button" class="button outlined danger">회수</button>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>3</td>
+                              <td class="tal">
+                                <div class="infoMemberBasic">
+                                  <div class="infos">
+                                    <div class="row">
+                                      <span class="userName">김수연</span>
+                                    </div>
+                                    <div class="row">
+                                      <span class="text teamName">AI SCM팀</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>1033871</td>
+                              <td><span class="badge adminDep case2">운영 관리자</span></td>
+                              <td class="tal">롤 유저정의 · 롤 유저리스트 · 게시판 · 개인정보조회 로그 <span class="text count muted">(4개)</span></td>
+                              <td>2026.11.11</td>
+                              <td>김수연</td>
+                              <td>
+                                <button type="button" class="button outlined assistive">수정</button>
+                                <button type="button" class="button outlined danger">회수</button>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>4</td>
+                              <td class="tal">
+                                <div class="infoMemberBasic">
+                                  <div class="infos">
+                                    <div class="row">
+                                      <span class="userName">김수연</span>
+                                    </div>
+                                    <div class="row">
+                                      <span class="text teamName">AI SCM팀</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>1034120</td>
+                              <td><span class="badge adminDep case2">운영 관리자</span></td>
+                              <td class="tal">게시판 <span class="text count muted">(1개)</span></td>
+                              <td>2026.11.14</td>
+                              <td>김수연</td>
+                              <td>
+                                <button type="button" class="button outlined assistive">수정</button>
+                                <button type="button" class="button outlined danger">회수</button>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="tableFooter board">
+                        <div class="leftArea">
+                          <div class="paginateWrapper">
+                            <div class="pageStatus">
+                              <span class="item current">1-15</span>
+                              <span class="item total">585</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="rightArea">
+                          <div class="paginateWrapper">
+                            <div class="paginate">
+                              <button type="button" class="button iconOnly paginatePrev" disabled="">이전</button>
+                              <ul class="pageList">
+                                <li><button type="button">1</button></li>
+                                <li><button type="button" class="isCurrent">2</button></li>
+                                <li><button type="button">3</button></li>
+                                <li><button type="button">4</button></li>
+                                <li><span class="dot">···</span></li>
+                                <li><button type="button">9</button></li>
+                              </ul>
+                              <button type="button" class="button iconOnly paginateNext">다음</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- //bodyContents -->
+                
+                <!-- //본문 : 여기서부터 페이지 시작 -->
+                
+              </div>
+            </div>
+          </div>
+          <!-- //root -->
+        </div>
+      </div>
+      <!-- //layout : main -->
+    </div>
+  </div>
+</body>
+
+<script>
+  const breadcrumbs = [
+    new Breadcrumb('[data-breadcrumb="pageBody"]', {
+      currentMenu: 'roleManage'
+    }),
+  ];
+  
+  // onload
+  window.addEventListener('DOMContentLoaded', () => {
+    // Dropdown
+    Dropdown.initAll();
+  });
+</script>
+</html>

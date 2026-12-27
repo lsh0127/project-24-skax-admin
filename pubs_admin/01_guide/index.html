@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>Admin Library | AI SCM 퍼블리싱</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/pub_guide.css"><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link rel="stylesheet" href="/assets/css/admin/globals_admin.css">
+  <script src="/assets/js/uiCommon.js"></script><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <script src="/assets/js/menuListTest.js"></script><!-- 개발에 반영 금지 / breadcrump 테스트 파일 -->
+</head>
+<body>
+  <div class="viewportFill">
+    <div class="workspace">
+      <!-- layout : main -->
+      <div class="mainColumn">
+        <div class="mainFrame">
+          <!-- root -->
+          <div class="root">
+            <div class="bodyPanel" data-anchor-scroll>
+              <div class="stack">
+
+                <!-- 본문 : 여기서부터 페이지 시작 -->
+
+                <div class="tabs hideScroll">
+                  <div class="tabButtons type1 fixed" data-drag-scroll>
+                    <div class="buttons">
+                      <button class="tabButton type1 isActive" data-tab="tabBadge">Badge</button>
+                      <button class="tabButton type1 " data-tab="tabComponent">Component</button>
+                      <button class="tabButton type1 " data-tab="tabBreadcrumb">Breadcrumb</button>
+                    </div>
+                  </div>
+
+                  <!-- tabContent / Badge -->
+                  <div class="tabContent isActive" data-content="tabBadge">
+                    <div class="pub_library_wrap">
+                      <h2 class="l_title">Badge</h2>
+                      <div class="l_article">
+                        <div class="l_body">
+                          <h5 class="l_title">공지사항 구분</h5>
+                          <div class="l_row">
+                            <span class="badge notice case1">공지</span>
+                            <span class="badge notice case2">긴급</span>
+                          </div>
+                          <h5 class="l_title">공지사항 게시 상태</h5>
+                          <div class="l_row">
+                            <span class="badge noticeStatus case1">게시 중</span>
+                            <span class="badge noticeStatus case2">게시 예정</span>
+                            <span class="badge noticeStatus case3">게시 종료</span>
+                          </div>
+                          <h5 class="l_title">시스템</h5>
+                          <div class="l_row">
+                            <span class="badge system case1">공통</span>
+                            <span class="badge system case2">Resource</span>
+                          </div>
+                          <h5 class="l_title">관리자 구분</h5>
+                          <div class="l_row">
+                            <span class="badge adminDep case1">시스템 관리자</span>
+                            <span class="badge adminDep case2">운영 관리자</span>
+                          </div>
+                          <h5 class="l_title">롤 구분</h5>
+                          <div class="l_row">
+                            <span class="badge roleDepart case1">단일 롤</span>
+                            <span class="badge roleDepart case2">그룹 롤</span>
+                            <span class="badge roleDepart case3">고정 롤</span>
+                          </div>
+                          <h5 class="l_title">롤 상태</h5>
+                          <div class="l_row">
+                            <span class="badge roleStaus case1">롤 생성</span>
+                            <span class="badge roleStaus case2">롤 수정</span>
+                            <span class="badge roleStaus case3">사용자 추가</span>
+                            <span class="badge roleStaus case4">롤 삭제</span>
+                            <span class="badge roleStaus case5">사용자 삭제</span>
+                          </div>
+                          <h5 class="l_title">모듈</h5>
+                          <div class="l_row">
+                            <span class="badge module case1">시스템 관리자</span>
+                          </div>
+                          <h5 class="l_title">수행업무</h5>
+                          <div class="l_row">
+                            <span class="badge taskPerform case1">조회</span>
+                            <span class="badge taskPerform case2">수정</span>
+                            <span class="badge taskPerform case3">다운로드</span>
+                            <span class="badge taskPerform case4">삭제</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- tabContent / Component -->
+                  <div class="tabContent " data-content="tabComponent">
+                    <div class="pub_library_wrap">
+                      <h2 class="l_title">Component</h2>
+
+                      <h3 class="l_title">filterArea</h3>
+                      <div class="l_article">
+                        <div class="l_body">
+                          <h5 class="l_title">Default</h5>
+                          <div class="l_row">
+                            <!-- filterArea -->
+                            <div class="filterArea">
+                              <div class="filterRow">
+                                <div class="filterMain">
+                                  <div class="filterBox">
+                                    <strong class="title">롤</strong>
+                                    <span class="textCountItem"><span class="count"><em class="num primary">4</em>건</span></span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="filterRow">
+                                <div class="filterMain">
+                                  <div class="filterBox">
+                                    <div class="radios typeFilter">
+                                      <span class="itemRadio">
+                                        <label><input type="radio" name="radioButton1" checked>전체</label>
+                                      </span>
+                                      <span class="itemRadio">
+                                        <label><input type="radio" name="radioButton1">관리자</label>
+                                      </span>
+                                      <span class="itemRadio">
+                                        <label><input type="radio" name="radioButton1">BR</label>
+                                      </span>
+                                      <span class="itemRadio">
+                                        <label><input type="radio" name="radioButton1">Resource</label>
+                                      </span>
+                                      <span class="itemRadio">
+                                        <label><input type="radio" name="radioButton1">S&amp;OP</label>
+                                      </span>
+                                      <span class="itemRadio">
+                                        <label><input type="radio" name="radioButton1">그룹</label>
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <div class="filterBox">
+                                    <div class="fieldBox">
+                                      <div class="inputBox">
+                                        <input type="text" placeholder="롤 이름 · 코드로 검색">
+                                        <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div class="filterBox">
+                                    <div class="fieldsetItem">
+                                      <label class="title blind">검색</label>
+                                      <div class="dropdown">
+                                        <button class="dropdownButton">구분</button>
+                                        <!-- root menu -->
+                                        <div class="dropdownMenu">
+                                          <ul class="dropdownMenuInner">
+                                            <li class="menuItem">
+                                              <button class="menuButton">옵션1</button>
+                                            </li>
+                                            <li class="menuItem">
+                                              <button class="menuButton">옵션2</button>
+                                            </li>
+                                          </ul>
+                                        </div>
+                                      </div>
+                                      <div class="fieldBox">
+                                        <div class="inputBox">
+                                          <input type="text" placeholder="검색어를 입력하세요.">
+                                          <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                        </div>
+                                        <div class="sideArea">
+                                          <button type="button" class="button iconOnly buttonSearch">검색</button>
+                                        </div>
+                                      </div>
+                                      <button type="button" class="button outlined assistive">버튼</button>
+                                    </div>
+                                  </div>
+                                  <div class="filterBox">
+                                    <div class="buttons">
+                                      <button type="button" class="button outlined assistive">버튼</button>
+                                      <button type="button" class="button solid primary">버튼</button>
+                                    </div>
+                                  </div>
+                                  <div class="filterBox">
+                                    <span class="text muted">시스템 관리자 2명 · 운영 관리자 2명</span>
+                                  </div>
+                                </div>
+                                <div class="filterSub">
+                                  <div class="filterBox">
+                                    <div class="buttons">
+                                      <button type="button" class="button outlined primary iconPre buttonPlus">관리자 지정</button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- //filterArea -->
+                          </div>
+                          <h5 class="l_title">column</h5>
+                          <div class="l_row">
+                            <div style="width: 400px;">
+                              <!-- filterArea -->
+                              <div class="filterArea column">
+                                <div class="filterRow">
+                                  <div class="filterMain">
+                                    <div class="filterBox">
+                                      <strong class="title">롤</strong>
+                                      <span class="textCountItem"><span class="count"><em class="num primary">4</em>건</span></span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="filterRow">
+                                  <div class="filterMain">
+                                    <div class="filterBox">
+                                      <div class="radios typeFilter">
+                                        <span class="itemRadio">
+                                          <label><input type="radio" name="radioButton1" checked>전체</label>
+                                        </span>
+                                        <span class="itemRadio">
+                                          <label><input type="radio" name="radioButton1">관리자</label>
+                                        </span>
+                                        <span class="itemRadio">
+                                          <label><input type="radio" name="radioButton1">BR</label>
+                                        </span>
+                                        <span class="itemRadio">
+                                          <label><input type="radio" name="radioButton1">Resource</label>
+                                        </span>
+                                        <span class="itemRadio">
+                                          <label><input type="radio" name="radioButton1">S&amp;OP</label>
+                                        </span>
+                                        <span class="itemRadio">
+                                          <label><input type="radio" name="radioButton1">그룹</label>
+                                        </span>
+                                      </div>
+                                    </div>
+                                    <div class="filterBox">
+                                      <div class="fieldBox">
+                                        <div class="inputBox">
+                                          <input type="text" placeholder="롤 이름 · 코드로 검색">
+                                          <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <div class="filterBox">
+                                      <div class="fieldsetItem">
+                                        <label class="title blind">검색</label>
+                                        <div class="dropdown">
+                                          <button class="dropdownButton">구분</button>
+                                          <!-- root menu -->
+                                          <div class="dropdownMenu">
+                                            <ul class="dropdownMenuInner">
+                                              <li class="menuItem">
+                                                <button class="menuButton">옵션1</button>
+                                              </li>
+                                              <li class="menuItem">
+                                                <button class="menuButton">옵션2</button>
+                                              </li>
+                                            </ul>
+                                          </div>
+                                        </div>
+                                        <div class="fieldBox">
+                                          <div class="inputBox">
+                                            <input type="text" placeholder="검색어를 입력하세요.">
+                                            <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                          </div>
+                                          <div class="sideArea">
+                                            <button type="button" class="button iconOnly buttonSearch">검색</button>
+                                          </div>
+                                        </div>
+                                        <button type="button" class="button outlined assistive">버튼</button>
+                                      </div>
+                                    </div>
+                                    <div class="filterBox">
+                                      <div class="buttons">
+                                        <button type="button" class="button outlined assistive">버튼</button>
+                                        <button type="button" class="button solid primary">버튼</button>
+                                      </div>
+                                    </div>
+                                    <div class="filterBox">
+                                      <span class="text muted">시스템 관리자 2명 · 운영 관리자 2명</span>
+                                    </div>
+                                  </div>
+                                  <div class="filterSub">
+                                    <div class="filterBox">
+                                      <div class="buttons">
+                                        <button type="button" class="button outlined primary iconPre buttonPlus">관리자 지정</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- //filterArea -->
+                             </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <h3 class="l_title">안내</h3>
+                      <div class="l_article">
+                        <div class="l_body">
+                          <h5 class="l_title">textNotifyBox</h5>
+                          <div class="l_row">
+                            <div class="textNotifyBox basic">
+                              <p class="text">모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</p>
+                            </div>
+                            <div class="textNotifyBox general">
+                              <p class="text">모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</p>
+                            </div>
+                            <div class="textNotifyBox invalid">
+                              <p class="text">모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</p>
+                            </div>
+                          </div>
+                          <div class="l_row">
+                            <div class="textNotifyBox basic">
+                              <dl class="dlist">
+                                <div class="row">
+                                  <dt>시스템 관리자</dt>
+                                  <dd>모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</dd>
+                                </div>
+                                <div class="row">
+                                  <dt>운영 관리자</dt>
+                                  <dd>지정할 때 선택한 메뉴(권한)만 사용합니다. 지정 · 수정 · 회수는 한 줄씩 바로 반영됩니다.</dd>
+                                </div>
+                              </dl>
+                            </div>
+
+                            <div class="textNotifyBox general">
+                              <dl class="dlist">
+                                <div class="row">
+                                  <dt>시스템 관리자</dt>
+                                  <dd>모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</dd>
+                                </div>
+                                <div class="row">
+                                  <dt>운영 관리자</dt>
+                                  <dd>지정할 때 선택한 메뉴(권한)만 사용합니다. 지정 · 수정 · 회수는 한 줄씩 바로 반영됩니다.</dd>
+                                </div>
+                              </dl>
+                            </div>
+
+                            <div class="textNotifyBox invalid">
+                              <dl class="dlist">
+                                <div class="row">
+                                  <dt>시스템 관리자</dt>
+                                  <dd>모든 메뉴와 권한 관리를 사용합니다. (최소 1명)</dd>
+                                </div>
+                                <div class="row">
+                                  <dt>운영 관리자</dt>
+                                  <dd>지정할 때 선택한 메뉴(권한)만 사용합니다. 지정 · 수정 · 회수는 한 줄씩 바로 반영됩니다.</dd>
+                                </div>
+                              </dl>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- tabContent / Breadcrumb -->
+                  <div class="tabContent " data-content="tabBreadcrumb">
+                    <div class="pub_library_wrap">
+                      <h2 class="l_title">Breadcrumb</h2>
+
+                      <h3 class="l_title">호출 방식</h3>
+                      <div class="l_article">
+                        <div class="l_body">
+                          <h5 class="l_title">방식1</h5>
+                          <div class="l_row">
+                            <nav class="breadcrumb" data-breadcrumb="pageBodyType1" data-current-menu="systemBasicTimezone" aria-label="본문 경로">
+                            </nav>
+                          </div>
+                          <div class="l_row">
+                            <nav class="breadcrumb" data-breadcrumb="sideBodyType1" data-current-menu="auditAction" aria-label="사이드 패널 경로">
+                            </nav>
+                          </div>
+                          <h5 class="l_title">방식2 (Breadcrumb.initAll() 과 중복 실행 안됨)</h5>
+                          <div class="l_row">
+                            <nav class="breadcrumb" data-breadcrumb="pageBodyType2" aria-label="본문 경로">
+                            </nav>
+                          </div>
+                          <div class="l_row">
+                            <nav class="breadcrumb" data-breadcrumb="sideBodyType2" aria-label="사이드 패널 경로">
+                            </nav>
+                          </div>
+                          <h5 class="l_title">방식3</h5>
+                          <div class="l_row">
+                            <nav class="breadcrumb" data-breadcrumb="pageBodyType3" aria-label="본문 경로">
+                            </nav>
+                          </div>
+                          <div class="l_row">
+                            <nav class="breadcrumb" data-breadcrumb="sideBodyType3" aria-label="사이드 패널 경로">
+                            </nav>
+                          </div>
+                        </div>
+                      </div>
+
+                      <h3 class="l_title">마크업 참고</h3>
+                      <div class="l_article">
+                        <div class="l_body">
+                          <div class="l_row">
+                            <nav class="breadcrumb">
+                              <div class="group depthHome isActive">
+                                <button type="button" class="menuButton ">
+                                  <span class="label">Home</span>
+                                </button>
+                                <div class="menuArea" id="breadcrumb-1-menu-0">
+                                  <ul class="menuDepth depth1">
+                                    <li class="menuDepthLi depth1">
+                                      <button type="button" class="linkButton depth1">
+                                        <span class="label">권한 관리</span>
+                                      </button>
+                                      <ul class="menuDepth depth2 isOpen">
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2 isCurrent">
+                                            <span class="label">롤 관리</span>
+                                          </button>
+                                        </li>
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2">
+                                            <span class="label">롤별 권한 관리</span>
+                                          </button>
+                                        </li>
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2">
+                                            <span class="label">롤 유저정의</span>
+                                          </button>
+                                        </li>
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2">
+                                            <span class="label">롤 유저리스트</span>
+                                          </button>
+                                        </li>
+                                      </ul>
+                                    </li>
+                                    <li class="menuDepthLi depth1">
+                                      <button type="button" class="linkButton depth1">
+                                        <span class="label">게시판</span>
+                                      </button>
+                                      <ul class="menuDepth depth2 isOpen">
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2">
+                                            <span class="label">공지사항</span>
+                                          </button>
+                                        </li>
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2">
+                                            <span class="label">Q&amp;A</span>
+                                          </button>
+                                        </li>
+                                        <li class="menuDepthLi depth2">
+                                          <button type="button" class="linkButton depth2">
+                                            <span class="label">FAQ</span>
+                                          </button>
+                                        </li>
+                                      </ul>
+                                    </li>
+                                    <li class="menuDepthLi depth1">
+                                      <button type="button" class="linkButton depth1">
+                                        <span class="label">개인정보조회 로그</span>
+                                      </button>
+                                    </li>
+                                  </ul>
+                                </div>
+                              </div>
+                              <div class="group depth1">
+                                <button type="button" class="menuButton ">
+                                  <span class="label">권한 관리</span>
+                                </button>
+                                <div class="menuArea">
+                                  <ul class="menuDepth depth2">
+                                    <li class="menuDepthLi depth2">
+                                      <button type="button" class="linkButton depth2">
+                                        <span class="label">권한 관리</span>
+                                      </button>
+                                    </li>
+                                    <li class="menuDepthLi depth2">
+                                      <button type="button" class="linkButton depth2">
+                                        <span class="label">게시판</span>
+                                      </button>
+                                    </li>
+                                    <li class="menuDepthLi depth2">
+                                      <button type="button" class="linkButton depth2">
+                                        <span class="label">개인정보조회 로그</span>
+                                      </button>
+                                    </li>
+                                  </ul>
+                                </div>
+                              </div>
+                              <div class="group depth2">
+                                <button type="button" class="menuButton isCurrent">
+                                  <span class="label">롤 관리</span>
+                                </button>
+                                <div class="menuArea">
+                                  <ul class="menuDepth depth3">
+                                    <li class="menuDepthLi depth3">
+                                      <button type="button" class="linkButton depth3 isCurrent">
+                                        <span class="label">롤 관리</span>
+                                      </button>
+                                    </li>
+                                    <li class="menuDepthLi depth3">
+                                      <button type="button" class="linkButton depth3">
+                                        <span class="label">롤별 권한 관리</span>
+                                      </button>
+                                    </li>
+                                    <li class="menuDepthLi depth3">
+                                      <button type="button" class="linkButton depth3">
+                                        <span class="label">롤 유저정의</span>
+                                      </button>
+                                    </li>
+                                    <li class="menuDepthLi depth3">
+                                      <button type="button" class="linkButton depth3">
+                                        <span class="label">롤 유저리스트</span>
+                                      </button>
+                                    </li>
+                                  </ul>
+                                </div>
+                              </div>
+                            </nav>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                
+                <!-- //본문 : 여기서부터 페이지 시작 -->
+
+              </div>
+            </div>
+          </div>
+          <!-- //root -->
+        </div>
+      </div>
+      <!-- //layout : main -->
+    </div>
+  </div>
+</body>
+
+<script>
+  const breadcrumbs = Breadcrumb.initAll();
+
+  Breadcrumb.setCurrentMenu('pageBodyType3', 'roleDetail');
+  Breadcrumb.setCurrentMenu('sideBodyType3', 'commentDelete');
+
+  const breadcrumbs2 = [
+    new Breadcrumb('[data-breadcrumb="pageBodyType2"]', {
+      currentMenu: 'roleDetail'
+    }),
+    new Breadcrumb('[data-breadcrumb="sideBodyType2"]', {
+      currentMenu: 'commentDelete'
+    }),
+  ];
+
+  // TabMenu
+  document.querySelectorAll('.tabs').forEach(tab => {
+    new TabMenu(tab);
+  });
+</script>
+</html>

@@ -1,0 +1,155 @@
+
+/* ==================================================
+  ## 관리자 페이지 reset
+    - 기본 폰트사이즈 : 12px -> 14px;
+    - 기본 form 사이즈 : 28px -> 32px
+    - badge 사이즈 : 18px -> 22px
+================================================== */
+
+:root{
+  --font10: 0.7142857142857143rem;
+  --font11: 0.7857142857142857rem;
+  --font12: 0.8571428571428571rem;
+  --font13: 0.9285714285714286rem;
+  --font14: 1.0rem;
+  --font15: 1.0714285714285714rem;
+  --font16: 1.1428571428571428rem;
+  --font18: 1.2857142857142858rem;
+  --font20: 1.4285714285714286rem;
+  --font24: 1.7142857142857142rem;
+  --font28: 2.0rem;
+}
+
+html {
+  font-size: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+
+/* button ============================== */
+.button {
+  gap: var(--button-gap-md2);
+  height: var(--button-height-md2);
+  padding: var(--button-padding-md2);
+  border-radius: var(--button-radius-md2);
+  font-size: var(--button-font-size-md); /* 폰트사이즈만 md로 지정 */
+}
+.button.iconPre::before,
+.button.iconSuf::after {
+  width: var(--button-icon-pre-size-md2);
+  height: var(--button-icon-pre-size-md2);
+}
+.button.iconOnly {
+  width: var(--button-icononly-width-md2);
+  height: var(--button-icononly-width-md2);
+}
+.button.iconOnly:not(.transparent)::before {
+  width: var(--button-icon-only-size-md2);
+  height: var(--button-icon-only-size-md2);
+}
+.fieldset.md .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.md {
+  width: var(--button-icononly-width-md2);
+  height: var(--button-icononly-width-md2);
+}
+.fieldset.md .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.md:not(.transparent)::before {
+  width: var(--button-icon-only-size-md2);
+  height: var(--button-icon-only-size-md2);
+}
+.button.iconOnly.transparent.md::before {
+  width: var(--button-icon-only-transparent-size-md2);
+  height: var(--button-icon-only-transparent-size-md2);
+}
+.fieldset.md .button.iconPre::before,
+.fieldset.md .button.iconSuf::after,
+.button.iconPre.md::before,
+.button.iconSuf.md::after {
+  width: var(--button-icon-pre-size-md2);
+  height: var(--button-icon-pre-size-md2);
+}
+
+
+
+
+/* form ============================== */
+/* input field ========== */
+input:not([type='radio'], [type='checkbox'], [type='range']) {
+  height: var(--field-height-md2);
+  padding: 0 var(--field-padding-x-md2);
+  border-radius: var(--field-radius-md2);
+  font-size: var(--field-font-size-md2);
+}
+/* select ========== */
+select {
+  height: var(--field-height-md2);
+  padding: 0 var(--field-padding-x-md2);
+  padding-right: var(--field-selectbox-icon-size-md2);
+  border-radius: var(--field-radius-md2);
+  font-size: var(--field-font-size-md2);
+}
+textarea {
+  /* height: var(--field-height-md2); */
+  padding: var(--field-padding-y-md2) var(--field-padding-x-md2);
+  border-radius: var(--field-radius-md2);
+  font-size: var(--field-font-size-md2);
+}
+.dropdown .dropdownButton {
+  height: var(--field-height-md2);
+  padding: 0 var(--field-selectbox-icon-size-md2) 0 var(--field-padding-x-md2);
+  border-radius: var(--field-radius-md2);
+  font-size: var(--field-font-size-md2);
+}
+.dropdown .dropdownButton::after {
+  width: var(--field-selectbox-icon-size-md2);
+}
+/* option wrap */
+.dropdown .dropdownMenu {
+  border-radius: var(--field-radius-md2);
+}
+.dropdown .menuButton {
+  padding: 0 var(--field-selectbox-icon-size-md2) 0 var(--field-padding-x-md2);
+  border-radius: var(--field-radius-md2);
+  font-size: var(--field-font-size-md2);
+}
+.dropdown .subMenu {
+  border-radius: var(--field-radius-md2);
+}
+/* submenu arrow */
+.dropdown .menuItem:has(.subMenu) > .menuButton::after {
+  width: var(--field-selectbox-icon-size-md2);
+}
+.dropdown.md .dropdownButton::after,
+.fieldBox.md .dropdown .dropdownButton::after,
+.fieldset.md .fieldBox .dropdown .dropdownButton::after {
+  width: var(--field-selectbox-icon-size-md2);
+}
+
+.fieldBox {
+  height: var(--field-height-md2);
+  border-radius: var(--field-radius-md2);
+  font-size: var(--field-font-size-md2);
+}
+.fieldBox .sideArea .button.iconOnly,
+.fieldBox .inputBox .button.iconOnly {
+  width: calc(var(--field-selectbox-icon-size-md2) / 2);
+}
+.fieldBox .sideArea .button.iconOnly::before,
+.fieldBox .inputBox .button.iconOnly::before {
+  width: var(--button-icon-only-size-md2);
+  height: var(--button-icon-only-size-md2);
+}
+
+
+
+/* badge ============================== */
+.badge {
+  gap: 6px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: var(--font12);
+}

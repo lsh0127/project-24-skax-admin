@@ -1,0 +1,253 @@
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: var(--border-radius-xs);
+	background: #CCD1D7;
+}
+::-webkit-scrollbar-track {
+	border-radius: var(--border-radius-xs);
+	background: transparent;
+}
+html,
+body,
+input,
+select,
+textarea,
+button {
+  font-family: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif, Arial;
+  line-height: 1.5;
+}
+html, body, 
+div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, 
+p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+input, select, textarea, button,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+html {
+  font-size: 12px;
+  font-weight: var(--fontNormal);
+  color: var(--fontColorBase);
+}
+body {
+  background: #f8fafc;
+}
+ol, ul {
+  list-style: none;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--fontNormal);
+}
+strong {
+  font-weight: var(--fontNormal);
+}
+i {
+  font-style: normal;
+}
+em {
+  font-style: normal;
+}
+a {
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+}
+
+/*  */
+table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+th,
+td {
+  word-wrap: break-word;
+}
+th {
+  font-style: normal;
+}
+
+/*  */
+::placeholder {
+  font-weight: var(--fontThin);
+  color: var(--field-font-color-placeholder);
+}
+/* 입력상태가 아닌, placehoder 값의 유무로 구분 됨 */
+input:placeholder-shown {}
+input:not(:placeholder-shown) {}
+
+input:not([type='radio'], [type='checkbox'], [type='range']),
+select,
+textarea,
+.dropdown {
+  max-width: 100%;
+}
+input:not([type='range']),
+select {
+  appearance: none;
+}
+textarea {
+  resize: none;
+  overflow: auto;
+  width: 100%;
+}
+button,
+[role='button'],
+[role='tooltip'] {
+  cursor: pointer;
+}
+/* input / range ========== */
+input[type='range'] {
+  accent-color: #3D63FF;
+  cursor: pointer
+}
+input[type='range']:disabled {
+  cursor: default;
+}
+/* input / radio, checkbox ========== */
+input[type='radio'],
+input[type='checkbox'] {
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type='radio']:focus-visible,
+input[type='checkbox']:focus-visible {
+  outline: 2px solid #6684FF;
+  outline-offset: 2px;
+}
+/* input / radio ============================== */
+input[type='radio'] {
+  border-radius: 100%;
+  border: 1px solid #CCD1D7;
+  background-color: #FFF;
+}
+input[type='radio']:checked {
+  border:6px solid #3D63FF;
+}
+input[type='radio']:disabled {
+  background-color: #F1F3F5;
+}
+input[type='radio']:checked:disabled {
+  border-color: #C2D1FF;
+}
+/* input / checkbox ============================== */
+input[type='checkbox'] {
+  border-radius: var(--border-radius-xs);
+  border: 1px solid;
+  background: #FFF no-repeat center / 10px;
+}
+/* checkbox / type : default ========== */
+input[type='checkbox'] {
+  border-color: var(--checkbox-border-color);
+  background-color: var(--checkbox-bg-color);
+}
+input[type='checkbox']:checked {
+  background-image: url('/assets/images/Icon/form_checkbox.svg');
+}
+input[type='checkbox']:disabled {
+  border-color: var(--checkbox-border-color-disabled);
+  background-color: var(--checkbox-bg-color-disabled);
+}
+input[type='checkbox']:checked:disabled {
+  background-color: var(--checkbox-bg-color);
+  background-image: url('/assets/images/Icon/form_checkbox_disabled.svg');
+}
+/*  */
+input[type='checkbox'].dash:not(:checked) {
+  background-image: url('/assets/images/Icon/form_checkbox_dash.svg');
+}
+input[type='checkbox'].dash:not(:checked):disabled {
+  background-color: var(--checkbox-bg-color);
+  background-image: url('/assets/images/Icon/form_checkbox_dash_disabled.svg');
+}
+/* checkbox / type : gray ========== */
+input[type='checkbox'].gray {
+  border-color: var(--checkbox-gray-border-color);
+  background-color: var(--checkbox-gray-bg-color);
+}
+input[type='checkbox'].gray:checked {
+  border-color: var(--checkbox-gray-border-color-checked);
+  background-color: var(--checkbox-gray-bg-color-checked);
+  background-image: url('/assets/images/Icon/form_checkbox2.svg');
+}
+input[type='checkbox'].gray:disabled {
+  border-color: var(--checkbox-gray-border-color-disabled);
+  background-color: var(--checkbox-gray-bg-color-disabled);
+}
+input[type='checkbox'].gray:checked:disabled {
+  border-color: var(--checkbox-gray-border-color-checked-disabled);
+  background-color: var(--checkbox-gray-bg-color-checked-disabled);
+}
+/*  */
+input[type='checkbox'].gray.dash:not(:checked) {
+  border-color: var(--checkbox-gray-border-color-checked);
+  background-color: var(--checkbox-gray-bg-color-checked);
+  background-image: url('/assets/images/Icon/form_checkbox2_dash.svg');
+}
+input[type='checkbox'].gray.dash:not(:checked):disabled {
+  border-color: var(--checkbox-gray-border-color-checked-disabled);
+  background-color: var(--checkbox-gray-bg-color-checked-disabled);
+}
+/* checkbox / type : primary ========== */
+input[type='checkbox'].primary {
+  border-color: var(--checkbox-primary-border-color);
+  background-color: var(--checkbox-primary-bg-color);
+}
+input[type='checkbox'].primary:checked {
+  border-color: var(--checkbox-primary-border-color-checked);
+  background-color: var(--checkbox-primary-bg-color-checked);
+  background-image: url('/assets/images/Icon/form_checkbox2.svg');
+}
+input[type='checkbox'].primary:disabled {
+  border-color: var(--checkbox-primary-border-color-disabled);
+  background-color: var(--checkbox-primary-bg-color-disabled);
+}
+input[type='checkbox'].primary:checked:disabled {
+  border-color: var(--checkbox-primary-border-color-checked-disabled);
+  background-color: var(--checkbox-primary-bg-color-checked-disabled);
+}
+/*  */
+input[type='checkbox'].primary.dash:not(:checked) {
+  border-color: var(--checkbox-primary-dash-border-color);
+  background-color: var(--checkbox-primary-dash-bg-color);
+  background-image: url('/assets/images/Icon/form_checkbox2_dash.svg');
+}
+input[type='checkbox'].primary.dash:not(:checked):disabled {
+  border-color: var(--checkbox-primary-dash-border-color-checked-disabled);
+  background-color: var(--checkbox-primary-dash-bg-color-checked-disabled);
+}

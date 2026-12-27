@@ -1,0 +1,23 @@
+
+/* ============================== */
+/*
+  - 개발자용 css 파일
+  - 개발에서 추가해야할 스타일 속성이 있는 경우
+  - 반드시 이곳에다 추가하시오.
+*/
+/* ============================== */
+
+/*2026-08-26 ai-chat 개발자 추가*/
+.chatOpenButton {
+  --chat-open-button-top: 32px;
+  --chat-open-button-right: 30px;
+}
+/*//2026-08-26 ai-chat 개발자 추가*/
+
+/* AI 추천 활성 뱃지 — mpAutoRcmdYn=true 항목 전용 */
+.aiRcmdCheck {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

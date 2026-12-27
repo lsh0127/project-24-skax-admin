@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>Admin | AI SCM 퍼블리싱</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/globals.css"> 
+  <link rel="stylesheet" href="/assets/css/admin/globals_admin.css">
+  <script src="/assets/js/uiCommon.js"></script><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <script src="/assets/js/menuListAdminSCM.js"></script><!-- 개발에 반영 금지 -->
+</head>
+<body>
+  <div class="viewportFill">
+    <div class="workspace">
+      <!-- layout : lnb -->
+      <aside class="aside lnb asideCollapsed" style="display: flex;">
+        <div class="lnbContainer">
+          <div class="lnbHeader">
+            <div class="lnbRow">
+              <h1 class="logo home"><button type="button" class="innerIcon buttonLogo"><span class="blind">Home</span></button></h1>
+              <button type="button" class="button iconOnly transparent buttonPanelToggle isClose toggleBtn" aria-label="사이드바 펼치기">사이드바 펼치기</button>
+            </div>
+          </div>
+          <div class="lnbBody">
+            <div class="lnbSection">//</div>
+          </div>
+          <div class="lnbFooter">
+            <div class="profileBlock">
+              <div class="userFamilyName" aria-hidden="true">
+                <span class="innerText">홍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- //layout : lnb -->
+
+      <!-- layout : main -->
+      <div class="mainColumn">
+        <div class="mainFrame">
+          <!-- root -->
+          <div class="root">
+            <div class="bodyPanel bodyPanelAdmin">
+              <div class="stack">
+
+                <!-- 본문 : 여기서부터 페이지 시작 -->
+
+                <!-- breadcrumbArea -->
+                <div class="breadcrumbArea">
+                  <!-- breadcrumb -->
+                  <nav class="breadcrumb" data-breadcrumb="pageBody"></nav>
+                  <!-- //breadcrumb -->
+                </div>
+                <!-- //breadcrumbArea -->
+                
+                <!-- pageHeader -->
+                <div class="cmnHeader pageHeader">
+                  <div class="cmnHeaderTitleArea">
+                    <h2 class="cmnHeaderTitle">게시판</h2>
+                  </div>
+                </div>
+                <!-- //pageHeader -->
+
+                <!-- bodyContents -->
+                <div class="bodyContents pageAdminCmnBoard pageAdminRoleManage">
+                  <!-- tabs -->
+                  <div class="tabs">
+                    <div class="tabButtons type1 lg">
+                      <div class="buttons">
+                        <button class="tabButton isActive" data-tab="tab1">공지사항</button>
+                        <button class="tabButton" data-tab="tab2">Q&amp;A</button>
+                        <button class="tabButton" data-tab="tab3">FAQ</button>
+                      </div>
+                    </div>
+
+                    <!-- tabContent 1 -->
+                    <div class="tabContent isActive" data-content="tab1">
+                      <div class="section">
+                        <!-- searchArea -->
+                        <div class="searchArea">
+                          <div class="searchBody">
+                            <dl class="fieldset">
+                              <div class="col">
+                                <dt><label>구분</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">메뉴 선택</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                              <div class="col">
+                                <dt><label>대상 시스템</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">메뉴 선택</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                              <div class="col">
+                                <dt><label>게시 상태</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">메뉴 선택</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                              <div class="col">
+                                <dt><label>제목</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="fieldBox">
+                                      <div class="inputBox">
+                                        <input type="text" placeholder="제목으로 검색">
+                                        <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                            </dl>
+                          </div>
+                          <div class="searchFooter">
+                            <div class="buttons">
+                              <button type="button" class="button outlined assistive iconPre buttonRefresh">초기화</button>
+                              <button type="button" class="button solid primary iconPre buttonSearch">조회</button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- //searchArea -->
+
+                        <div class="tables caseAdmin caseAdminBoard">
+                          <!-- filterArea -->
+                          <div class="filterArea tableHeader">
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <span class="textCountItem">총<span class="count"><em class="num primary">100</em>건</span></span>
+                                </div>
+                              </div>
+                              <div class="filterSub">
+                                <div class="filterBox">
+                                  <div class="buttons">
+                                    <button type="button" class="button outlined primary">등록</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- //filterArea -->
+
+                          <div class="tableBody round">
+                            <table class="table">
+                              <colgroup>
+                                <col class="cellNo">
+                                <col class="cellBoardPart">
+                                <col class="cellSystem">
+                                <col class="cellDate">
+                                <col style="width: auto">
+                                <col class="cellFile">
+                                <col class="cellName">
+                                <col class="cellCount">
+                                <col class="cellOrg">
+                                <col class="cellBoolean">
+                                <col class="cellBoardStatus">
+                                <col style="width: 120px">
+                              </colgroup>
+                              <thead>
+                                <tr>
+                                  <th>No</th>
+                                  <th>구분</th>
+                                  <th>대상 시스템</th>
+                                  <th>등록일</th>
+                                  <th>제목</th>
+                                  <th>첨부</th>
+                                  <th>작성자</th>
+                                  <th>조회수</th>
+                                  <th>조직</th>
+                                  <th>팝업 사용</th>
+                                  <th>상태</th>
+                                  <th></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr class="isFixed">
+                                  <td>3</td>
+                                  <td><span class="badge notice case2">긴급</span></td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td>2026.11.10</td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="title ellipsis">보안 지침 위반 사례 및 예방 교육</span></button>
+                                  </td>
+                                  <td><span class="icon onlyIcon file">첨부파일</span></td>
+                                  <td>김수연</td>
+                                  <td>900</td>
+                                  <td class="tal">AI SCM팀</td>
+                                  <td>사용</td>
+                                  <td><span class="badge noticeStatus case1">게시 중</span></td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td><span class="badge notice case1">공지</span></td>
+                                  <td><span class="badge system case1">공통</span></td>
+                                  <td>2026.11.10</td>
+                                  <td class="tal"><button type="button" class="buttonUnderline"><span class="title ellipsis">보안 지침 위반 사례 및 예방 교육</span></button></td>
+                                  <td><span class="icon onlyIcon file">첨부파일</span></td>
+                                  <td>김수연</td>
+                                  <td>900</td>
+                                  <td class="tal">AI SCM팀</td>
+                                  <td>-</td>
+                                  <td><span class="badge noticeStatus case2">게시 예정</span></td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td><span class="badge notice case1">공지</span></td>
+                                  <td><span class="badge system case1">공통</span></td>
+                                  <td>2026.11.10</td>
+                                  <td class="tal"><button type="button" class="buttonUnderline"><span class="title ellipsis">보안 지침 위반 사례 및 예방 교육</span></button></td>
+                                  <td>-</td>
+                                  <td>김수연</td>
+                                  <td>900</td>
+                                  <td class="tal">AI SCM팀</td>
+                                  <td>-</td>
+                                  <td><span class="badge noticeStatus case3">게시 종료</span></td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="tableFooter board">
+                            <div class="leftArea">
+                              <div class="paginateWrapper">
+                                <div class="pageStatus">
+                                  <span class="item current">1-15</span>
+                                  <span class="item total">585</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="rightArea">
+                              <div class="paginateWrapper">
+                                <div class="paginate">
+                                  <button type="button" class="button iconOnly paginatePrev" disabled="">이전</button>
+                                  <ul class="pageList">
+                                    <li><button type="button">1</button></li>
+                                    <li><button type="button" class="isCurrent">2</button></li>
+                                    <li><button type="button">3</button></li>
+                                    <li><button type="button">4</button></li>
+                                    <li><span class="dot">···</span></li>
+                                    <li><button type="button">9</button></li>
+                                  </ul>
+                                  <button type="button" class="button iconOnly paginateNext">다음</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- //tabContent 1 -->
+
+                    <!-- tabContent 2 -->
+                    <div class="tabContent " data-content="tab2">
+                      <div class="section">
+                        <!-- searchArea -->
+                        <div class="searchArea">
+                          <div class="searchBody">
+                            <dl class="fieldset">
+                              <div class="col">
+                                <dt><label>대상 시스템</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">메뉴 선택</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                              <div class="col">
+                                <dt><label>상태</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">메뉴 선택</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                              <div class="col">
+                                <dt><label>제목 · 작성자</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="fieldBox">
+                                      <div class="inputBox">
+                                        <input type="text" placeholder="제목 또는 작성자">
+                                        <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                            </dl>
+                          </div>
+                          <div class="searchFooter">
+                            <div class="buttons">
+                              <button type="button" class="button outlined assistive iconPre buttonRefresh">초기화</button>
+                              <button type="button" class="button solid primary iconPre buttonSearch">조회</button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- //searchArea -->
+
+                        <div class="tables caseAdmin caseAdminBoard">
+                          <!-- filterArea -->
+                          <div class="filterArea tableHeader">
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <span class="textCountItem">총<span class="count"><em class="num primary">100</em>건</span></span>
+                                </div>
+                                <div class="filterBox">
+                                  <span class="text caption">처리할 문의 3건(답변 대기 · 추가 문의)</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- //filterArea -->
+
+                          <div class="tableBody round">
+                            <table class="table">
+                              <colgroup>
+                                <col class="cellNo">
+                                <col class="cellDate">
+                                <col class="cellDate">
+                                <col class="cellSystem">
+                                <col class="cellBoardStatus">
+                                <col class="cellTitle">
+                                <col class="cellName">
+                                <col class="cellOrg">
+                                <col class="cellFile">
+                                <col class="cellName">
+                                <col style="width: 120px">
+                              </colgroup>
+                              <thead>
+                                <tr>
+                                  <th>No</th>
+                                  <th>작성일</th>
+                                  <th>답변일</th>
+                                  <th>대상 시스템</th>
+                                  <th>상태</th>
+                                  <th>제목</th>
+                                  <th>작성자</th>
+                                  <th>조직</th>
+                                  <th>첨부</th>
+                                  <th>답변자</th>
+                                  <th></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>3</td>
+                                  <td>2026.11.10</td>
+                                  <td>2026.11.10</td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td><span class="badge qnaStatus case1">답변 완료</span></td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="title ellipsis">보안 지침 위반 사례 및 예방 교육</span></button>
+                                  </td>
+                                  <td>김본부</td>
+                                  <td>제조서비스1본부</td>
+                                  <td><span class="icon onlyIcon file">첨부파일</span></td>
+                                  <td>-</td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>2026.11.10</td>
+                                  <td>2026.11.10</td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td><span class="badge qnaStatus case2">답변 대기</span></td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="title ellipsis">보안 지침 위반 사례 및 예방 교육</span></button>
+                                  </td>
+                                  <td>김본부</td>
+                                  <td>제조서비스1본부</td>
+                                  <td><span class="icon onlyIcon file">첨부파일</span></td>
+                                  <td>김수연</td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>2026.11.10</td>
+                                  <td>2026.11.10</td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td><span class="badge qnaStatus case3">추가 문의</span></td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="title ellipsis">보안 지침 위반 사례 및 예방 교육</span></button>
+                                    <span class="text muted">[1]</span>
+                                  </td>
+                                  <td>김본부</td>
+                                  <td>제조서비스1본부</td>
+                                  <td>-</td>
+                                  <td>김수연</td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="tableFooter board">
+                            <div class="leftArea">
+                              <div class="paginateWrapper">
+                                <div class="pageStatus">
+                                  <span class="item current">1-15</span>
+                                  <span class="item total">585</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="rightArea">
+                              <div class="paginateWrapper">
+                                <div class="paginate">
+                                  <button type="button" class="button iconOnly paginatePrev" disabled="">이전</button>
+                                  <ul class="pageList">
+                                    <li><button type="button">1</button></li>
+                                    <li><button type="button" class="isCurrent">2</button></li>
+                                    <li><button type="button">3</button></li>
+                                    <li><button type="button">4</button></li>
+                                    <li><span class="dot">···</span></li>
+                                    <li><button type="button">9</button></li>
+                                  </ul>
+                                  <button type="button" class="button iconOnly paginateNext">다음</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- //tabContent 2 -->
+
+                    <!-- tabContent 3 -->
+                    <div class="tabContent " data-content="tab3">
+                      <div class="section">
+                        <!-- searchArea -->
+                        <div class="searchArea">
+                          <div class="searchBody">
+                            <dl class="fieldset">
+                              <div class="col">
+                                <dt><label>대상 시스템</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">메뉴 선택</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem"><button class="menuButton">옵션1</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션2</button></li>
+                                          <li class="menuItem"><button class="menuButton">옵션3</button></li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                              <div class="col">
+                                <dt><label>질문 · 답변</label></dt>
+                                <dd>
+                                  <div class="row">
+                                    <div class="fieldBox">
+                                      <div class="inputBox">
+                                        <input type="text" placeholder="찾을 말">
+                                        <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </dd>
+                              </div>
+                            </dl>
+                          </div>
+                          <div class="searchFooter">
+                            <div class="buttons">
+                              <button type="button" class="button outlined assistive iconPre buttonRefresh">초기화</button>
+                              <button type="button" class="button solid primary iconPre buttonSearch">조회</button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- //searchArea -->
+
+                        <div class="tables caseAdmin caseAdminBoard">
+                          <!-- filterArea -->
+                          <div class="filterArea tableHeader">
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <span class="textCountItem">총<span class="count"><em class="num primary">100</em>건</span></span>
+                                </div>
+                              </div>
+                              <div class="filterSub">
+                                <div class="filterBox">
+                                  <div class="buttons">
+                                    <button type="button" class="button outlined primary">등록</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- //filterArea -->
+
+                          <div class="tableBody round">
+                            <table class="table">
+                              <colgroup>
+                                <col class="cellNo">
+                                <col class="cellSystem">
+                                <col style="width: auto">
+                                <col style="width: auto">
+                                <col class="cellFile">
+                                <col class="cellDate">
+                                <col style="width: 120px">
+                              </colgroup>
+                              <thead>
+                                <tr>
+                                  <th>No</th>
+                                  <th>대상 시스템</th>
+                                  <th>질문</th>
+                                  <th>답변</th>
+                                  <th>첨부</th>
+                                  <th>수정일	</th>
+                                  <th></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>1</td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="qnaQ ellipsis">BR은 어떻게 계산하나요?</span></button>
+                                  </td>
+                                  <td class="tal">
+                                    <span class="text qnaA ellipsis">보안 지침 위반 사례 및 예방 교육</span>
+                                  </td>
+                                  <td><span class="icon onlyIcon file">첨부파일</span></td>
+                                  <td>2026.11.10</td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="qnaQ ellipsis">BR은 어떻게 계산하나요?</span></button>
+                                  </td>
+                                  <td class="tal">
+                                    <span class="text qnaA ellipsis">보안 지침 위반 사례 및 예방 교육</span>
+                                  </td>
+                                  <td><span class="icon onlyIcon file">첨부파일</span></td>
+                                  <td>2026.11.10</td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td><span class="badge system case2">Resource</span></td>
+                                  <td class="tal">
+                                    <button type="button" class="buttonUnderline"><span class="qnaQ ellipsis">BR은 어떻게 계산하나요? 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트</span></button>
+                                  </td>
+                                  <td class="tal">
+                                    <span class="text qnaA ellipsis">보안 지침 위반 사례 및 예방 교육 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트</span>
+                                  </td>
+                                  <td>-</td>
+                                  <td>2026.11.10</td>
+                                  <td>
+                                    <button type="button" class="button outlined danger">삭제</button>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="tableFooter board">
+                            <div class="leftArea">
+                              <div class="paginateWrapper">
+                                <div class="pageStatus">
+                                  <span class="item current">1-15</span>
+                                  <span class="item total">585</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="rightArea">
+                              <div class="paginateWrapper">
+                                <div class="paginate">
+                                  <button type="button" class="button iconOnly paginatePrev" disabled="">이전</button>
+                                  <ul class="pageList">
+                                    <li><button type="button">1</button></li>
+                                    <li><button type="button" class="isCurrent">2</button></li>
+                                    <li><button type="button">3</button></li>
+                                    <li><button type="button">4</button></li>
+                                    <li><span class="dot">···</span></li>
+                                    <li><button type="button">9</button></li>
+                                  </ul>
+                                  <button type="button" class="button iconOnly paginateNext">다음</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                      <!-- //tabContent 3 -->
+                  </div>
+                  <!-- //tabs -->
+                  
+                </div>
+                <!-- //bodyContents -->
+                
+                <!-- //본문 : 여기서부터 페이지 시작 -->
+                
+              </div>
+            </div>
+          </div>
+          <!-- //root -->
+        </div>
+      </div>
+      <!-- //layout : main -->
+    </div>
+  </div>
+</body>
+
+<script>
+  const breadcrumbs = [
+    new Breadcrumb('[data-breadcrumb="pageBody"]', {
+      currentMenu: 'roleManage'
+    }),
+  ];
+  
+  // TabMenu
+  document.querySelectorAll('.tabs').forEach(tab => {
+    new TabMenu(tab);
+  });
+
+  // onload
+  window.addEventListener('DOMContentLoaded', () => {
+    // Dropdown
+    Dropdown.initAll();
+  });
+</script>
+</html>

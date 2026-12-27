@@ -1,0 +1,47 @@
+
+:root{
+ --ink-900:#1B2130;
+ --ink-700:#3A4254;
+ --ink-600:#4F586B;
+ --ink-500:#5C6579;
+ --ink-400:#9AA1B0;
+ --line:#E1E5EC;
+ --line-soft:#EEF0F4;
+ --head-bg:#F7F8FA;
+ --bg:#F3F5F7;
+ --card:#fff;
+ --blue-800:#1D3BC4;
+ --blue-700:#2449E0;
+ --blue-600:#2F5BFF;
+ --blue-200:#D6E0FF;
+ --blue-100:#E9EEFF;
+ --blue-50:#F4F6FF;
+ --blue-line:#C9D5FF;
+ --red-700:#C4262C;
+ --red-600:#D93036;
+ --red-100:#FDECEC;
+ --red-50:#FFF6F6;
+ --green-700:#0A7552;
+ --green-600:#12A574;
+ --green-100:#E3F6EE;
+ --amber-700:#9A4A00;
+ --amber-100:#FFF0DC;
+ --f-head:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+ --f-body:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+ --f-mono:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;
+ --fs-1:11px;
+ --fs-2:14px;
+ --fs-3:17.5px;
+ --fs-4:22px;
+ --shadow-sm:0 1px 2px rgba(27,33,48,.06);
+ --shadow-pop:0 10px 28px rgba(27,33,48,.16);
+ --shadow-modal:0 20px 56px rgba(27,33,48,.26);
+ --top-h:0px;
+ --lnb-w:244px;
+}
+
+:root{
+  --bgTableTh: var(--head-bg);
+  --borderTableTh: var(--line);
+  --borderTableTd: var(--line-soft);
+}

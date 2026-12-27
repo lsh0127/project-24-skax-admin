@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>Admin | AI SCM 퍼블리싱</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/globals.css"> 
+  <link rel="stylesheet" href="/assets/css/admin/globals_admin.css">
+  <script src="/assets/js/uiCommon.js"></script><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <script src="/assets/js/menuListAdminSCM.js"></script><!-- 개발에 반영 금지 -->
+</head>
+<body>
+  <div class="viewportFill">
+    <div class="workspace">
+      <!-- layout : lnb -->
+      <aside class="aside lnb asideCollapsed" style="display: flex;">
+        <div class="lnbContainer">
+          <div class="lnbHeader">
+            <div class="lnbRow">
+              <h1 class="logo home"><button type="button" class="innerIcon buttonLogo"><span class="blind">Home</span></button></h1>
+              <button type="button" class="button iconOnly transparent buttonPanelToggle isClose toggleBtn" aria-label="사이드바 펼치기">사이드바 펼치기</button>
+            </div>
+          </div>
+          <div class="lnbBody">
+            <div class="lnbSection">//</div>
+          </div>
+          <div class="lnbFooter">
+            <div class="profileBlock">
+              <div class="userFamilyName" aria-hidden="true">
+                <span class="innerText">홍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- //layout : lnb -->
+
+      <!-- layout : main -->
+      <div class="mainColumn">
+        <div class="mainFrame">
+          <!-- root -->
+          <div class="root">
+            <div class="bodyPanel bodyPanelAdmin bodyPanelGridScroll">
+              <div class="stack">
+
+                <!-- 본문 : 여기서부터 페이지 시작 -->
+
+                <!-- breadcrumbArea -->
+                <div class="breadcrumbArea">
+                  <!-- breadcrumb -->
+                  <nav class="breadcrumb" data-breadcrumb="pageBody"></nav>
+                  <!-- //breadcrumb -->
+                </div>
+                <!-- //breadcrumbArea -->
+                
+                <!-- pageHeader -->
+                <div class="cmnHeader pageHeader">
+                  <div class="cmnHeaderTitleArea">
+                    <h2 class="cmnHeaderTitle">롤별 권한 관리</h2>
+                  </div>
+                </div>
+                <!-- //pageHeader -->
+
+                <!-- bodyContents -->
+                <div class="bodyContents pageAdminCmnGridScroll pageAdminRoleAuthorityManage">
+                  <div class="section">
+                    <div class="cardGrid gridCondition">
+                      <div class="cardContainer border containerCondition">
+                        <div class="cardContainerHeader">
+                          <!-- filterArea -->
+                          <div class="filterArea column">
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <strong class="title">롤</strong>
+                                  <span class="textCountItem"><span class="count"><em class="num primary">4</em>건</span></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <div class="radios typeFilter">
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton1" checked>전체</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton1">관리자</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton1">BR</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton1">Resource</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton1">S&amp;OP</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton1">그룹</label>
+                                    </span>
+                                  </div>
+                                </div>
+                                <div class="filterBox">
+                                  <div class="fieldBox">
+                                    <div class="inputBox">
+                                      <input type="text" placeholder="롤 이름 · 코드로 검색">
+                                      <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div class="filterBox">
+                                  <div class="fieldsetItem">
+                                    <label class="title blind">검색</label>
+                                    <div class="dropdown">
+                                      <button class="dropdownButton">구분</button>
+                                      <!-- root menu -->
+                                      <div class="dropdownMenu">
+                                        <ul class="dropdownMenuInner">
+                                          <li class="menuItem">
+                                            <button class="menuButton">옵션1</button>
+                                          </li>
+                                          <li class="menuItem">
+                                            <button class="menuButton">옵션2</button>
+                                          </li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                    <div class="fieldBox">
+                                      <div class="inputBox">
+                                        <input type="text" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                      </div>
+                                      <div class="sideArea">
+                                        <button type="button" class="button iconOnly buttonSearch">검색</button>
+                                      </div>
+                                    </div>
+                                    <button type="button" class="button outlined assistive">버튼</button>
+                                  </div>
+                                </div>
+                                <div class="filterBox">
+                                  <div class="buttons">
+                                    <button type="button" class="button outlined assistive">버튼</button>
+                                    <button type="button" class="button solid primary">버튼</button>
+                                  </div>
+                                </div>
+                                <div class="filterBox">
+                                  <span class="text muted">시스템 관리자 2명 · 운영 관리자 2명</span>
+                                </div>
+                              </div>
+                              <div class="filterSub">
+                                <div class="filterBox">
+                                  <div class="buttons">
+                                    <button type="button" class="button outlined primary iconPre buttonPlus">관리자 지정</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- //filterArea -->
+                        </div>
+                        <div class="cardContainerBody">
+                          <div class="roleAuthorityList">
+                            <div class="listGroup">
+                              <div class="groupHeader">
+                                <div class="titleArea">
+                                  <strong class="listTitle">시스템 관리자</strong>
+                                </div>
+                                <div class="sideArea">
+                                  <span class="textCountItem"><span class="count"><em class="num primary">4</em>건</span></span>
+                                </div>
+                              </div>
+                              <div class="groupBody">
+                                <button type="button" class="itemButton isActive">
+                                  <div class="contentArea">
+                                    <span class="textMain">시스템 관리자</span>
+                                    <span class="textSub">ADM_SYS</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">롤 부여 운영</span>
+                                    <span class="textSub">ADM_ROLE</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="listGroup">
+                              <div class="groupHeader">
+                                <div class="titleArea">
+                                  <strong class="listTitle">운영자</strong>
+                                </div>
+                              </div>
+                              <div class="groupBody">
+                                <button type="button" class="itemButton isActive">
+                                  <div class="contentArea">
+                                    <span class="textMain">시스템 관리자</span>
+                                    <span class="textSub">ADM_SYS</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">롤 부여 운영</span>
+                                    <span class="textSub">ADM_ROLE</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="listGroup">
+                              <div class="groupHeader">
+                                <div class="titleArea">
+                                  <strong class="listTitle">BR</strong>
+                                </div>
+                                <div class="sideArea">
+                                  <span class="textCountItem"><span class="count"><em class="num primary">4</em>건</span></span>
+                                </div>
+                              </div>
+                              <div class="groupBody">
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_CCO · CEO</span>
+                                    <span class="textSub">BR_CEO</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_AI SCM팀</span>
+                                    <span class="textSub">BR_TEAM</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_AI SCM팀</span>
+                                    <span class="textSub">BR_TEAM</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_AI SCM팀</span>
+                                    <span class="textSub">BR_TEAM</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="listGroup">
+                              <div class="groupHeader">
+                                <div class="titleArea">
+                                  <strong class="listTitle">BR</strong>
+                                </div>
+                                <div class="sideArea">
+                                  <span class="textCountItem"><span class="count"><em class="num primary">4</em>건</span></span>
+                                </div>
+                              </div>
+                              <div class="groupBody">
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_CCO · CEO</span>
+                                    <span class="textSub">BR_CEO</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_AI SCM팀</span>
+                                    <span class="textSub">BR_TEAM</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_AI SCM팀</span>
+                                    <span class="textSub">BR_TEAM</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                                <button type="button" class="itemButton">
+                                  <div class="contentArea">
+                                    <span class="textMain">BR_AI SCM팀</span>
+                                    <span class="textSub">BR_TEAM</span>
+                                  </div>
+                                  <div class="sideArea">
+                                    <span class="text muted">화면 6</span>
+                                  </div>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="cardContainerFooter">
+                          Footer
+                        </div>
+                      </div>
+                      <div class="cardContainer border containerResult">
+                        <div class="cardContainerHeader">
+                          <!-- filterArea -->
+                          <div class="filterArea">
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <strong class="title">그룹_팀장</strong>
+                                  <span class="text role">GRP_LEAD</span>
+                                  <span class="badge roleDepart case2">그룹 롤</span>
+                                </div>
+                              </div>
+                              <div class="filterSub">
+                                <div class="filterBox">
+                                  <div class="buttons">
+                                    <button type="button" class="button outlined assistive">변경 취소</button>
+                                    <button type="button" class="button solid primary">저장</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <span class="textCountItem">취소<span class="count"><em class="num primary">4</em>건</span></span>
+                                </div>
+                                <div class="filterBox">
+                                  <span class="text caption">팀장이 받는 롤 묶음 — BR · Resource · S&OP 팀장</span>
+                                </div>
+                              </div>
+                              <div class="filterSub">
+                                <div class="filterBox">
+                                  <span class="text caption">이 그룹 롤을 받은 사용자 1명 — 저장하면 다음 로그인부터 반영됩니다.</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="filterRow">
+                              <div class="filterMain">
+                                <div class="filterBox">
+                                  <div class="radios typeFilter">
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton2" checked>전체</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton2">관리자</label>
+                                    </span>
+                                    <span class="itemRadio">
+                                      <label><input type="radio" name="radioButton2">BR</label>
+                                    </span>
+                                  </div>
+                                </div>
+                                <div class="filterBox">
+                                  <div class="fieldBox">
+                                    <div class="inputBox">
+                                      <input type="text" placeholder="롤 이름 · 코드로 검색">
+                                      <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="filterBox">
+                                  <span class="text result">시스템 관리자 2명 · 운영 관리자 2명</span>
+                                </div>
+                              </div>
+                              <div class="filterSub">
+                                <div class="filterBox">
+                                  <div class="buttons">
+                                    <button type="button" class="button outlined primary iconPre buttonPlus">관리자 지정</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- //filterArea -->
+                        </div>
+                        <div class="cardContainerBody">
+                          <div class="tables caseAdmin caseAdminBoard scrollTarget">
+                            <div class="tableBody round">
+                              <table class="table">
+                                <colgroup>
+                                  <col class="cellNo">
+                                  <col class="cellRoleName">
+                                  <col class="cellRoleCode">
+                                  <col class="cellCaption">
+                                  <col class="cellScreenCnt">
+                                  <col class="cellCheck">
+                                </colgroup>
+                                <thead>
+                                  <tr>
+                                    <th scope="col">No</th>
+                                    <th scope="col">롤 이름</th>
+                                    <th scope="col">롤 코드</th>
+                                    <th scope="col">설명</th>
+                                    <th scope="col">화면</th>
+                                    <th scope="col">포함</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <!-- group -->
+                                  <tr class="groupHeader">
+                                    <th colspan="6" class="tal">
+                                      <span class="title">BR</span>
+                                      <span class="textCountItem"><span class="count">2</span>/<span class="total">6</span></span>
+                                    </th>
+                                  </tr>
+                                  <tr>
+                                    <td>1</td>
+                                    <td class="tal">BR_CCO · CEO</td>
+                                    <td class="tal">BR_CEO</td>
+                                    <td class="tal"><span class="text caption">전사 BR과 S&OP 결과를 보고 모드로 확인. Resource 화면은 정의되지 않음</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary" checked></td>
+                                  </tr>
+                                  <tr>
+                                    <td>2</td>
+                                    <td class="tal">BR_AI SCM팀	</td>
+                                    <td class="tal">BR_TEAM</td>
+                                    <td class="tal"><span class="text caption">S&OP 회의 운영 · 전사 BR · 리소스 전사 · 월마감</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>3</td>
+                                    <td class="tal">BR_부문장</td>
+                                    <td class="tal">BR_DIV</td>
+                                    <td class="tal"><span class="text caption">부문 BR · 부문간 S&OP 보고서 작성 · 확정, 충원 · 육성 판단</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <!-- //group -->
+                                  <!-- group -->
+                                  <tr class="groupHeader">
+                                    <th colspan="6" class="tal">
+                                      <span class="title">BR</span>
+                                      <span class="textCountItem"><span class="count">2</span>/<span class="total">6</span></span>
+                                    </th>
+                                  </tr>
+                                  <tr>
+                                    <td>1</td>
+                                    <td class="tal">BR_CCO · CEO</td>
+                                    <td class="tal">BR_CEO</td>
+                                    <td class="tal"><span class="text caption">전사 BR과 S&OP 결과를 보고 모드로 확인. Resource 화면은 정의되지 않음</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary" checked></td>
+                                  </tr>
+                                  <tr>
+                                    <td>2</td>
+                                    <td class="tal">BR_AI SCM팀	</td>
+                                    <td class="tal">BR_TEAM</td>
+                                    <td class="tal"><span class="text caption">S&OP 회의 운영 · 전사 BR · 리소스 전사 · 월마감</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>3</td>
+                                    <td class="tal">BR_부문장</td>
+                                    <td class="tal">BR_DIV</td>
+                                    <td class="tal"><span class="text caption">부문 BR · 부문간 S&OP 보고서 작성 · 확정, 충원 · 육성 판단</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>1</td>
+                                    <td class="tal">BR_CCO · CEO</td>
+                                    <td class="tal">BR_CEO</td>
+                                    <td class="tal"><span class="text caption">전사 BR과 S&OP 결과를 보고 모드로 확인. Resource 화면은 정의되지 않음</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary" checked></td>
+                                  </tr>
+                                  <tr>
+                                    <td>2</td>
+                                    <td class="tal">BR_AI SCM팀	</td>
+                                    <td class="tal">BR_TEAM</td>
+                                    <td class="tal"><span class="text caption">S&OP 회의 운영 · 전사 BR · 리소스 전사 · 월마감</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>3</td>
+                                    <td class="tal">BR_부문장</td>
+                                    <td class="tal">BR_DIV</td>
+                                    <td class="tal"><span class="text caption">부문 BR · 부문간 S&OP 보고서 작성 · 확정, 충원 · 육성 판단</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <!-- // group -->
+                                   <!-- group -->
+                                  <tr class="groupHeader">
+                                    <th colspan="6" class="tal">
+                                      <span class="title">BR</span>
+                                      <span class="textCountItem"><span class="count">2</span>/<span class="total">6</span></span>
+                                    </th>
+                                  </tr>
+                                  <tr>
+                                    <td>1</td>
+                                    <td class="tal">BR_CCO · CEO</td>
+                                    <td class="tal">BR_CEO</td>
+                                    <td class="tal"><span class="text caption">전사 BR과 S&OP 결과를 보고 모드로 확인. Resource 화면은 정의되지 않음</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary" checked></td>
+                                  </tr>
+                                  <tr>
+                                    <td>2</td>
+                                    <td class="tal">BR_AI SCM팀	</td>
+                                    <td class="tal">BR_TEAM</td>
+                                    <td class="tal"><span class="text caption">S&OP 회의 운영 · 전사 BR · 리소스 전사 · 월마감</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>3</td>
+                                    <td class="tal">BR_부문장</td>
+                                    <td class="tal">BR_DIV</td>
+                                    <td class="tal"><span class="text caption">부문 BR · 부문간 S&OP 보고서 작성 · 확정, 충원 · 육성 판단</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>1</td>
+                                    <td class="tal">BR_CCO · CEO</td>
+                                    <td class="tal">BR_CEO</td>
+                                    <td class="tal"><span class="text caption">전사 BR과 S&OP 결과를 보고 모드로 확인. Resource 화면은 정의되지 않음</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary" checked></td>
+                                  </tr>
+                                  <tr>
+                                    <td>2</td>
+                                    <td class="tal">BR_AI SCM팀	</td>
+                                    <td class="tal">BR_TEAM</td>
+                                    <td class="tal"><span class="text caption">S&OP 회의 운영 · 전사 BR · 리소스 전사 · 월마감</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <tr>
+                                    <td>3</td>
+                                    <td class="tal">BR_부문장</td>
+                                    <td class="tal">BR_DIV</td>
+                                    <td class="tal"><span class="text caption">부문 BR · 부문간 S&OP 보고서 작성 · 확정, 충원 · 육성 판단</span></td>
+                                    <td>5</td>
+                                    <td><input type="checkbox" class="primary"></td>
+                                  </tr>
+                                  <!-- // group -->
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- //bodyContents -->
+                
+                <!-- //본문 : 여기서부터 페이지 시작 -->
+                
+              </div>
+            </div>
+          </div>
+          <!-- //root -->
+        </div>
+      </div>
+      <!-- //layout : main -->
+    </div>
+  </div>
+</body>
+
+<script>
+  const breadcrumbs = [
+    new Breadcrumb('[data-breadcrumb="pageBody"]', {
+      currentMenu: 'roleManage'
+    }),
+  ];
+  
+  // onload
+  window.addEventListener('DOMContentLoaded', () => {
+    // Dropdown
+    Dropdown.initAll();
+  });
+</script>
+</html>

@@ -1,0 +1,1378 @@
+
+/* ==============================
+  page : 단기수요예측 / 메인BR화면
+============================== */
+
+/* tablesScrollX / case1 ============================== */
+.tablesScrollX.caseBrDetailStatus .table th,
+.tablesScrollX.caseBrDetailStatus .table td {
+  width: 90px;
+}
+.tablesScrollX.caseBrDetailStatus .table .fixedCell.left1 {
+  width: 140px;
+}
+.tablesScrollX.caseBrDetailStatus .table .fixedCell.right2 {
+  right: 90px;
+}
+.tablesScrollX.caseBrDetailStatus .accordionTrHeaderInner .dlistTitle {
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+}
+.tablesScrollX.caseBrDetailStatus .accordionTrHeaderInner .dlistTitle.primaryHeavy {
+  color: #16258F;
+}
+.tablesScrollX.caseBrDetailStatus .accordionTrHeaderInner .dlists {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tablesScrollX.caseBrDetailStatus .accordionTrHeaderInner .dlists .subText {
+  font-weight: var(--fontThin);
+  color: #808FAD;
+}
+.tablesScrollX.caseBrDetailStatus .table .accordionTrBody.isCollapse + .accordionTrHeader.depth1 tr th,
+.tablesScrollX.caseBrDetailStatus .table .accordionTrBody.isCollapse + .accordionTrHeader.depth1 tr td {
+  border-top: 1px solid var(--table-border-color);
+}
+
+
+
+/* ==============================
+  page : 단기수요예측 / Skillset별_투입인력_현황
+============================== */
+
+/* tablesScrollX / caseSkillSetSupplyDetail ============================== */
+.tablesScrollX.caseSkillSetSupplyDetail .table {
+  min-width: 100%;
+}
+.tablesScrollX.caseSkillSetSupplyDetail .table th,
+.tablesScrollX.caseSkillSetSupplyDetail .table td {}
+.tablesScrollX.caseSkillSetSupplyDetail .table .fixedCell.left1 {
+  min-width: 145px;
+}
+
+
+
+
+/* ==============================
+  page : 단기수요예측 / Skillset별_투입인력_현황
+============================== */
+
+/* tablesScrollX / case1 ============================== */
+.tablesScrollX.case1 .table th,
+.tablesScrollX.case1 .table td {
+  width: 90px;
+}
+.tablesScrollX.case1 .table .fixedCell.left1 {
+  width: 120px;
+}
+.tablesScrollX.case1 .table .fixedCell.right2 {
+  right: 90px;
+}
+
+
+
+/* ==============================
+  page : 단기수요예측 / Pipeline별인력배치현황
+============================== */
+
+/* tablesScrollX / case2 ============================== */
+.tablesScrollX.case2 .table th,
+.tablesScrollX.case2 .table td {
+  width: 54px;
+}
+
+@media (max-width: 1400px) {
+  .tablesScrollX.case2 .table .fixedCell.left1 {
+    width: 190px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left2 {
+    left: 190px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left3 {
+    left: 340px;
+    width: 74px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left4 {
+    left: 414px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left5 {
+    left: 564px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left6 {
+    left: 714px;
+    width: 54px;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1600px) {
+  .tablesScrollX.case2 .table .fixedCell.left1 {
+    width: 480px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left2 {
+    left: 480px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left3 {
+    left: 630px;
+    width: 74px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left4 {
+    left: 704px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left5 {
+    left: 854px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left6 {
+    left: 1004px;
+    width: 54px;
+  }
+}
+
+@media (min-width: 1600px) {
+  /* 단기수요예측 / pipline별 인력 배치 현황 */
+  .tablesScrollX.case2 .table .fixedCell.left1 {
+    width: 540px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left2 {
+    left: 540px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left3 {
+    left: 690px;
+    width: 74px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left4 {
+    left: 764px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left5 {
+    left: 914px;
+    width: 150px;
+  }
+  .tablesScrollX.case2 .table .fixedCell.left6 {
+    left: 1064px;
+    width: 54px;
+  }
+}
+
+/* 임시클래스 : radio / show hide ============================== */
+.caseA,
+.caseB {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+/* 메인페이지 / 본문 영역에 여백 없음 ============================== */
+/* 
+  - layout.css 의 overwrite 부분의 important를
+  - 다시 overwrite 하기 위해 important 사용
+*/
+.root.mainPage {
+  padding: 0 !important;
+  background: #FFF url(/assets/images/page/bg_aiteaming_1.png) no-repeat center bottom;
+}
+.root.mainPage .bodyPanel {
+  padding: 0 !important;
+}
+.root.mainPage .stack {
+  min-width: var(--body-main-min-width) !important;
+}
+.root.mainPage .bodyContents {
+  gap: 0;
+}
+
+/* fixedNoticeArea */
+.root.mainPage .fixedNoticeArea {
+  padding-bottom: 8px;
+  border-top-color: #FFF;
+}
+.root.mainPage .fixedNoticeArea .contentArea {
+  align-items: center;
+}
+.root.mainPage .fixedNoticeArea .fixedNoticeAreaBody .contentArea .textIcon {
+  font-size: var(--font14);
+  color: var(--fontColor5);
+}
+.root.mainPage .fixedNoticeArea .fixedNoticeAreaBody .contentArea .textIcon::before {
+  width: 12px;
+  height: 12px;
+  margin: 4px 4px 0 0;
+}
+
+
+
+
+
+
+.root.mainPage .floatingArea.bottom {
+  backdrop-filter: blur(20px);
+  bottom: 0;
+  box-shadow: 0 -4px 8px 0 rgba(255, 255, 255, 0.50) inset, 0 -4px 20px 0 rgba(15, 23, 42, 0.04);
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* fixedNoticeArea */
+
+
+.root.mainPage .noticeListArea {
+  padding-bottom: 8px;
+  border-top-color: #FFF;
+}
+.root.mainPage .noticeListArea .innerBody {
+  align-items: center;
+}
+.root.mainPage .noticeListArea .innerBody .textIcon {
+  font-size: var(--font14);
+  color: var(--fontColor5);
+}
+.root.mainPage .noticeListArea .innerBody .textIcon::before {
+  width: 12px;
+  height: 12px;
+  margin: 4px 4px 0 0;
+}
+
+/* ==============================
+  page : AI Teaming > SCM_메인화면
+============================== */
+
+/* 메인페이지 ============================== */
+.aiteamingMainPage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 52px 20px;
+  /* background: url('/assets/images/page/bg_aiteaming_1.png') no-repeat center bottom; */
+}
+.aiteamingMainPage .mainPageHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.aiteamingMainPage .mainPageHeader.icon {}
+.aiteamingMainPage .mainPageHeader.icon::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  background: url('/assets/images/Icon/spinner_ai_spark.svg') no-repeat center / 46px;
+}
+.aiteamingMainPage .mainPageHeader .text {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: var(--fontBold);
+  color: var(--fontColor9);
+}
+.aiteamingMainPage .mainPageHeader .title {
+  font-size: 36px;
+  font-weight: var(--fontBolder);
+  background-image: linear-gradient(90deg, #101828 30%, #0066FF, #23ACFA);
+  -webkit-background-clip: text; /* 글자 영역에만 배경을 표시(크롬 등에서 필요) */
+  background-clip: text;
+  color: transparent; /* 글자색을 투명하게 해 배경이 보이게 함 */
+}
+.aiteamingMainPage .mainPageHeader .buttons {
+  margin-top: 20px;
+}
+.aiteamingMainPage .mainPageHeader .standard {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  margin-top: 24px;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: var(--font14);
+  font-weight: var(--fontNormal);
+  color: #808FAD;
+  background-color: #F1F3F5;
+}
+.aiteamingMainPage .mainPageHeader .button.assistive.lg {
+  height: 36px;
+}
+.aiteamingMainPage .mainPageBody {}
+.aiteamingMainPage .rowGroups {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px 0;
+  width: 1112px;
+}
+.aiteamingMainPage .rowGroups .rowGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px 0;
+}
+.aiteamingMainPage .rowGroups .rowGroup > .row {
+  display: flex;
+  gap: 14px;
+}
+.aiteamingMainPage .rowGroups .rowGroup .row > .col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+  background-color: rgba(250, 252, 255, 0.8);
+}
+.aiteamingMainPage .rowGroups .rowGroup .row > .col.col1 {
+  flex: 0 0 auto;
+  width: 100%;
+}
+.aiteamingMainPage .rowGroups .rowGroup .row > .col.col2 {
+  flex: 0 0 auto;
+  width: calc(50% - 7px);
+}
+.aiteamingMainPage .rowGroups .rowHeader {
+  display: flex;
+}
+.aiteamingMainPage .rowGroups .rowHeader .titleArea {}
+.aiteamingMainPage .rowGroups .rowHeader {}
+.aiteamingMainPage .rowGroups .rowHeader .titleArea {}
+.aiteamingMainPage .rowGroups .rowHeader .titleArea .title {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+  color: #2136BF;
+}
+.aiteamingMainPage .rowGroups .rowHeader .sideArea {}
+.aiteamingMainPage .rowGroups .colHeader {
+  position: relative;
+  display: inline-flex;
+}
+.aiteamingMainPage .rowGroups .colHeader .titleArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aiteamingMainPage .rowGroups .colHeader .titleArea.column {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.aiteamingMainPage .rowGroups .colHeader .titleArea .title {
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor7);
+}
+.aiteamingMainPage .rowGroups .colHeader .sideArea {
+  margin-left: auto;
+}
+.aiteamingMainPage .rowGroups .colHeader .sideArea .buttonDetail {
+  font-size: var(--font12);
+  color: #808FAD;
+}
+.aiteamingMainPage .rowGroups .colHeader .sideArea .buttonDetail:after {
+  width: 8px;
+  height: 8px;
+  background-image: url(/assets/images/Icon/arrow_8_hex_2.svg);
+}
+.aiteamingMainPage .rowGroups .colBody {
+  position: relative;
+  flex: 1;
+  margin-top: 16px;
+}
+.aiteamingMainPage .rowGroups .colBody + .colBody {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #EDF0F3;
+}
+.aiteamingMainPage .rowGroups .colBody .typeSkillApply > li:first-child {
+  padding-top: 0;
+}
+.aiteamingMainPage .rowGroups .colBody .typeSkillApply > li:last-child {
+  padding-bottom: 0;
+}
+.aiteamingMainPage .rowGroups .colBody .swiperWrap {
+  position: relative;
+}
+.aiteamingMainPage .rowGroups .nodataBox.typeNodata {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: auto;
+  padding: 10px;
+}
+
+
+
+/* swiper ============================== */
+.swiper .card.typeIssue {
+  overflow: hidden;
+}
+.swiper.swiperIssueCardOutter {
+  width: 100%;
+  height: calc(114px + 20px);
+}
+.swiper.swiperIssueCardInner {
+  width: 100%;
+  height: calc(114px + 20px);
+}
+
+/*  */
+.swiperIssueCard {}
+.swiperIssueCard.swiper {}
+.swiperIssueCard .swiper-slide {
+  padding: 0;
+}
+
+/* swiperOutter ========== */
+.swiperOutterHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swiperOutterHeader .swiper-pagination-bullets {}
+.swiperOutterHeader .swiper-pagination-bullet {
+  opacity: 1;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #C2D1FF;
+  background-color: #FFF;
+}
+.swiperOutterHeader .swiper-pagination-bullet-active {
+  border: none;
+  background-color: #6684FF;
+}
+.swiperOutterHeader .swiper-button-prev-issue-outter,
+.swiperOutterHeader .swiper-button-next-issue-outter {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: transparent url('/assets/images/Icon/swiper_nav.svg') no-repeat center;
+}
+.swiperOutterHeader .swiper-button-prev-issue-outter {
+  transform: rotate(-90deg);
+}
+.swiperOutterHeader .swiper-button-next-issue-outter {
+  transform: rotate(90deg);
+}
+.swiperOutterHeader .swiper-button-disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+/* swiperInner ========== */
+.swiperInnerHeader {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  margin-bottom: 20px;
+}
+.swiperInnerHeader .swiperSideArea {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* bullet */
+.swiperInnerHeader .swiper-pagination-bullets {
+  transform: none !important;
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+}
+.swiperInnerHeader .swiper-pagination-bullet {
+  opacity: 1;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px !important;
+  background-color: #BCC1CA;
+}
+.swiperInnerHeader .swiper-pagination-bullet-active {
+  width: 20px;
+  border-radius: 6px;
+  background-color: #2B313D;
+}
+.swiperInnerHeader .swiper-button-prev-issue-inner,
+.swiperInnerHeader .swiper-button-next-issue-inner {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: transparent url('/assets/images/Icon/swiper_nav.svg') no-repeat center;
+}
+.swiperInnerHeader .swiper-button-prev-issue-inner {
+  transform: rotate(180deg);
+}
+.swiperInnerHeader .swiper-button-disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+/*  */
+.swiperIssueCardinner .swiperFooter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 14px;
+  margin: 12px auto 0;
+  text-align: center;
+}
+
+/*  */
+.swiperIssueCardinner .swiper-pagination-bullets {
+  transform: none !important;
+  margin: 0 auto;
+}
+.swiperIssueCardinner .swiper-pagination-bullet {
+  opacity: 1;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px !important;
+  background-color: #BCC1CA;
+}
+.swiperIssueCardinner .swiper-pagination-bullet-active {
+  width: 20px;
+  border-radius: 6px;
+  background-color: #2B313D;
+}
+.swiperIssueCardinner .swiper-button-prev,
+.swiperIssueCardinner .swiper-button-next {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: transparent url('/assets/images/Icon/swiper_nav.svg') no-repeat center;
+}
+.swiperIssueCardinner .swiper-button-prev {
+  transform: rotate(180deg);
+}
+.swiperIssueCardinner .swiper-button-disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+
+
+/* ==============================
+  page : AI Teaming > 프로젝트상세화면
+============================== */
+
+/* card / 담당 팀원 상단 ========== */
+.projectInforTeamMemeber {
+  flex: 1;
+  gap: 16px 0;
+}
+
+/* badge wrapper ========== */
+.aiRecommendBox {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding-left: 36px;
+}
+.aiRecommendBox .badge.aiRecommend {
+  transform: translateY(-50%);
+  position: absolute;
+  top: 50%;
+  left: 0;
+}
+
+
+
+/* ==============================
+  page : LNB > 설정
+============================== */
+
+/* asidePageSetting ============================== */
+.asidePageSetting {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.asidePageSetting .cardGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.asidePageSetting .card.type2 {
+  gap: 16px;
+}
+.asidePageSetting .card.type2 .cmnHeader {}
+.asidePageSetting > .card .cmnHeaderTitle {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+}
+
+
+
+/* ==============================
+  page : 단기수요현황 > 메인Resource_현황
+============================== */
+
+/* tablesScrollX / caseResourceStatus ============================== */
+.tablesScrollX.caseResourceStatus .table {
+  width: auto;
+  min-width: 100%;
+}
+.tablesScrollX.caseResourceStatus .table th:not([colspan]),
+.tablesScrollX.caseResourceStatus .table td {}
+.tablesScrollX.caseResourceStatus .table td {
+  width: 10%;
+  min-width: 95px;
+}
+.tablesScrollX.caseResourceStatus .table .fixedCell.left1 {
+  width: 120px;
+  min-width: 120px;
+}
+
+/* accordions / type : typeMemberUseStatus ============================== */
+.accordions.typeMemberUseStatus {}
+.accordions.typeMemberUseStatus .accordionHeader {
+  display: flex;
+  flex-direction: column;
+}
+.accordions.typeMemberUseStatus .accordionHeader .cmnHeader {
+  margin-bottom: 24px;
+}
+.accordions.typeMemberUseStatus .isExpand .accordionBody {
+  margin-top: 24px;
+}
+
+
+
+/* ==============================
+  page : 반려사유입력
+============================== */
+
+/* typeReturnReason */
+.fieldset .col.typeReturnReason {
+  min-height: 194px;
+}
+.fieldset > .col.typeReturnReason > dt {
+  flex: 0 0 auto;
+}
+.fieldset > .col.typeReturnReason > dd {
+  flex: 0 0 auto;
+  align-items: flex-start;
+}
+.fieldset > .col.typeReturnReason > dd:has(.typeTextarea) {
+  flex: 1;
+}
+.fieldset > .col.typeReturnReason .typeTextarea {
+  height: 100%;
+}
+
+
+
+/* ==============================
+  page : AI Teaming > 사용 가이드
+============================== */
+
+/* 사용 가이드 ============================== */
+.userGuideSection {
+  gap: 16px;
+}
+.userGuideSection .thumbArea {
+  position:relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.userGuideSection .thumbArea .thumb {
+  display: inline-flex;
+  min-width: 0;
+}
+.userGuideSection .pmGuideBox {
+  display: flex;
+  flex-direction: column;
+}
+.userGuideSection .pmGuideBox.card {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  background-color: var(--bg-color-1);
+}
+.userGuideSection .pmGuideBox > .cmnHeader {
+  margin-bottom: 12px;
+}
+.userGuideSection .pmGuideBox .contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.userGuideSection .pmGuideBox .innerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.userGuideSection .pmGuideBox .innerBody {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+.userGuideSection .pmGuideBox .innerRow .innerCol {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  background-color: #fff;
+}
+.userGuideSection .pmGuideBox .innerRow .innerCol > .cmnHeader {
+  margin-bottom: 16px;
+}
+.userGuideSection .pmGuideBox .thumbArea {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  background-color: #fff;
+}
+
+/*  */
+.userGuideSection .leaderGuideBox {
+  position: relative;
+  display:flex;
+  flex-direction: row;
+  gap: 24px;
+}
+.userGuideSection .leaderGuideBox.card {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid #DFE3EC;
+  background-color: #FFF;
+}
+.userGuideSection .leaderGuideBox  .thumbArea {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.userGuideSection .leaderGuideBox .contentArea {
+  position:relative;
+  display:flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.userGuideSection .leaderGuideBox .contentArea > .cmnHeader {
+  margin-bottom: 12px;
+}
+.userGuideSection .leaderGuideBox .contentArea .innerBody {}
+
+/*  */
+.userGuideSection .terminologyGuideBox {}
+.userGuideSection .terminologyGuideBox.card {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid #DFE3EC;
+  background-color: #FFF;
+}
+.userGuideSection .terminologyGuideBox > .cmnHeader {
+  margin-bottom: 16px;
+}
+
+
+
+/* ==============================
+  page : 단기수요예측 > 메인SnOP화면
+============================== */
+
+/* manageSnOp ============================== */
+.manageSnOp {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px 0;
+  width: 100%;
+}
+.manageSnOpHeader {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px 0;
+  width: 100%;
+}
+.manageSnOpBody {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.manageSnOpBody:not(:first-child) {
+  margin-top: 16px;
+}
+.manageSnOpBody > .sectionRow {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.manageSnOpBody > .sectionRow + .sectionRow {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #EDF0F3;
+}
+
+/* manageSnOpHeader / typeBrData */
+.manageSnOpHeader .cardInfor.typeBrData .itemHeader .titleArea .title {
+  /* font-size: var(--font14); */
+  /* color: #808FAD; */
+}
+.manageSnOpHeader .cardInfor.typeBrData .itemBody .totalArea .dlist > .row.total > dd .val strong {
+  /* font-size: var(--font20); */
+}
+
+
+
+
+/* ==============================
+  page : 접근금지
+============================== */
+
+/*  */
+.pageNodata {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.pageNodata.icon {
+}
+.pageNodata.icon::before {
+  content: '';
+  flex: 0 0 auto;
+  display: flex;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  background-position: center;
+}
+.pageNodata.icon.case1::before {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+  background-image: url('/assets/images/Icon/infor_nodata_case1.png');
+}
+.pageNodata .title {
+  font-size: var(--font28);
+  font-weight: var(--fontBolder);
+  color: #2B313D;
+  line-height: 1.3;
+}
+.pageNodata .row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pageNodata .text {
+  font-size: var(--font16);
+  font-weight: var(--fontThin);
+  color: #5F6675;
+}
+.pageNodata .text strong {
+  font-size: inherit;
+  font-weight: inherit;
+  color: #3D63FF;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==============================
+  page : 단기수요예측 > 메인Resource화면
+============================== */
+
+/* bodyContents */
+.bodyMainResource {}
+.bodyMainResource .cards.wrapper {
+  gap: 16px;
+}
+.bodyMainResource .card.container {
+  gap: 12px;
+  padding: 16px;
+}
+.bodyMainResource .containerHeader .cmnHeaderTitle {
+  font-weight: var(--fontBolder);
+}
+.bodyMainResource .containerHeader .cmnHeaderText2 {
+  font-size: var(--font10);
+  color: var(--fontColor4);
+}
+.bodyMainResource .card.container .containerBody {
+  gap: 14px;
+}
+/*  */
+.bodyMainResource .button.deleteVersion,
+.bodyMainResource .button.deleteVersionAll {
+  width: 8px;
+  height: 8px;
+}
+.bodyMainResource .button.deleteVersion::before,
+.bodyMainResource .button.deleteVersionAll::before {
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/images/Icon/8_close.svg');
+}
+
+
+
+/* case : cardContainer ============================== */
+.cardContainer.caseMainResouceM12Inner {
+  gap: 8px;
+}
+.cardContainer.caseMainResouceM12Inner .cardContainerHeader .cmnHeaderTitle {
+  font-size: var(--font14);
+}
+.cardContainer.caseMainResouceM12Inner .cardContainerHeader .cmnHeaderTitle.primary2 {
+  color: #16258F;
+}
+
+/* case : caseMainResouce ============================== */
+.personSchedule.border.scroll.caseMainResouce {}
+.personSchedule.caseMainResouce .personScheduleBody {
+  max-height: 240px;
+}
+.personSchedule.caseMainResouce .scheduleItemList > li {
+  height: 40px;
+}
+.personSchedule.caseMainResouce .scheduleItemList > li:last-child {}
+
+/* tablesScrollX / caseMainResource ============================== */
+.tablesScrollX.caseMainResourceBr .table th,
+.tablesScrollX.caseMainResourceBr .table td {
+  width: 116px;
+}
+.tablesScrollX.caseMainResourceBr .table .fixedCell {
+  width: 190px;
+}
+.tablesScrollX.caseMainResourceBr .table .fixedCell .itemGroupA {
+  flex: 0 0 auto;
+  width: 100%;
+  padding-left: 12px;
+}
+.tablesScrollX.caseMainResourceBr .table .fixedCell .itemGroupA .item {
+  font-size: var(--font11);
+  font-weight: var(--fontThin);
+  color: #9AA1AD;
+}
+.tablesScrollX.caseMainResourceBr .table .fixedCell .itemGroupA > .item:after {
+  height: 8px;
+}
+
+/* tablesScrollX / caseMainResource ============================== */
+.tablesScrollX.caseMainResourceBrTeam .table th,
+.tablesScrollX.caseMainResourceBrTeam .table td {
+  width: 116px;
+}
+.tablesScrollX.caseMainResourceBrTeam .table .fixedCell {
+  width: 160px;
+}
+.tablesScrollX.caseMainResourceBrTeam .table .fixedCell .itemGroupA {
+  flex: 0 0 auto;
+  width: 100%;
+  padding-left: 12px;
+}
+
+/* tablesScrollX / caseMainResourceBrM12 ============================== */
+.tablesScrollX.caseMainResourceBrM12 .table th,
+.tablesScrollX.caseMainResourceBrM12 .table td {
+  width: 116px;
+}
+.tablesScrollX.caseMainResourceBrM12 .table .fixedCell {
+  width: 160px;
+}
+.tablesScrollX.caseMainResourceBrM12 .table .fixedCell.right2 {
+  right: 160px;
+  width: 60px;
+}
+
+/*  */
+.dlist.type4.caseBrHeader {}
+.dlist.type4.caseBrHeader > .row {}
+.dlist.type4.caseBrHeader > .row > dt,
+.dlist.type4.caseBrHeader > .row > dd {
+  font-size: var(--font13);
+  font-weight: var(--fontBold);
+  color: var(--fontColor7);
+}
+
+
+
+
+
+/* ==============================
+  page : 단기수요예측 > 메인BR화면
+============================== */
+
+/* BR 메인 */
+.bodyContents.bodyMainBr {}
+.bodyContents.bodyMainBr .containerOrgWhole {}
+.bodyContents.bodyMainBr .containerOrgEtc {}
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusWrap .col.childStatus .cardContainer {
+  padding: 14px 16px;
+}
+/* cardInfor / typeBrData */
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData.row {
+  flex-direction: column;
+  gap: 2px 0;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusList.borderGrid.step2:has(.brStatusListLi:only-child) .cardInfor.typeBrData.row {
+  flex-direction: row;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData.row .itemBody {
+  justify-content: center;
+  gap: 12px;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData .dataArea,
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData .totalArea {
+  line-height: 1.3;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData .dataArea .dlist {
+  gap: 6px;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData .totalArea .val {
+  font-size: var(--font13);
+}
+.bodyContents.bodyMainBr .containerOrgEtc .cardInfor.typeBrData .totalArea .val strong {
+  font-size: var(--font16);
+}
+
+/* brStatusList */
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusList.borderGrid.step2 .brStatusListLi {}
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusList.borderGrid.step2 .brStatusListLi:nth-child(odd) {
+  padding-right: 16px;
+  padding-left: 8px;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusList.borderGrid.step2 .brStatusListLi:nth-child(even) {
+  padding-right: 8px;
+  padding-left: 16px;
+}
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusList.borderGrid.step2:has(.brStatusListLi:only-child) {
+  grid-template-columns: repeat(1, 1fr);
+}
+.bodyContents.bodyMainBr .containerOrgEtc .brStatusList.borderGrid.step2:has(.brStatusListLi:only-child) .brStatusListLi {
+  padding: 0;
+  border-right: none;
+}
+
+/*  */
+.sectionBrDetailStatus {}
+.sectionBrUrDetailStatus {}
+
+/* Resource 현황 */
+.bodyResourceStatus {}
+.bodyResourceStatus .tabUpperArea .cmnHeaderTextUnit {
+  height: 28px;
+}
+.sectionResourcePart {}
+.sectionResourcePart .tables {
+  margin-top: 6px;
+}
+
+
+
+
+
+/* ==============================
+  page : 단기수요예측 > Resource 화면
+============================== */
+
+/* 플랜B수립 */
+.sectionBackupPlanning {
+  gap: 8px;
+}
+
+/* 기간겹침 */
+.sectionProjectOverlap {}
+.sectionProjectOverlap .sectionRow {
+  gap: 8px;
+}
+.sectionProjectOverlap .cmnHeaderTitle {
+  font-size: var(--font14);
+}
+.sectionProjectOverlap .assignInfoSummary .text.mm .danger {
+  font-size: var(--font14);
+}
+
+
+
+
+
+/* ==============================
+  page : AI Teaming / 프로젝트 상세 > 행추가
+============================== */
+
+.fieldsets.typeAddAssign {}
+.fieldsets.typeAddAssign .fieldset.type2 {
+  gap: 16px 12px;
+}
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step1 {
+  flex: 0 0 180px;
+}
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step2 {
+  flex: 0 0 340px;
+}
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step3 {
+  flex: 4;
+}
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step4 {
+  flex: 6;
+}
+.fieldsets.typeAddAssign .fieldset.type2 > .col .button.widthFit {
+  width: 72px;
+}
+
+/* 단계2 투입정보 ========== */
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.caseAssign,
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.caseMH,
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.caseMM {
+  flex: 2;
+}
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.casePeriod,
+.fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.casePrice {
+  flex: 4;
+}
+
+/* 주의 ==============================
+  - 반응형 적용
+  - 브라우저 사이즈가 작아지는 경우, panel 이 open 되어 본문 영역이 작아지는 경우 둘 다 고려되야 함.
+  - panel opened & 본문 width 가 줄어든 경우
+  - 하단 media 쿼리랑 같은 스타일이 들어가야 함.
+============================== */
+.workspace.isPanelOpend .fieldsets.typeAddAssign .fieldset.type2 > .col.step2 {
+  /* flex: 5; */
+}
+.workspace.isPanelOpend .fieldsets.typeAddAssign .fieldset.type2 > .col.step4 {
+  flex: none;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid #EDF0F3;
+}
+.workspace.isPanelOpend .fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.casePeriod,
+.workspace.isPanelOpend .fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.casePrice {
+  /* flex: 5; */
+}
+
+@media (max-width: 1780px) {
+  .fieldsets.typeAddAssign .fieldset.type2 > .col.step2 {
+    /* flex: 5; */
+  }
+  .fieldsets.typeAddAssign .fieldset.type2 > .col.step4 {
+    flex: none;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid #EDF0F3;
+  }
+  .fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.casePeriod,
+  .fieldsets.typeAddAssign .fieldset.type2 > .col.step2 .fieldBox.casePrice {
+    /* flex: 5; */
+  }
+}
+
+
+
+/* 게시판 페이지 : 공지사항, qna 등 ============================== */
+.bodyBoard {}
+
+
+
+/* SnOP > 메인 ============================== */
+/* SnOP 메인 */
+.bodyMainSnop {}
+.bodyMainSnop .cards.wrapper {
+  gap: 16px;
+}
+.bodyMainSnop .cardContainerHeader .itemGroupA .item {
+  font-weight: var(--fontThin);
+}
+.bodyMainSnop .cardContainerHeader .itemGroupA .item::after {
+  margin: 0 4px 0 0;
+}
+
+/* SnOP > 메인 > 부문간 S&OP 보고서 제출 현황 ========== */
+.bodyMainSnop .sectionReport {}
+.bodyMainSnop .sectionReport .nodataBox.CaseAiReport {
+  padding: 87px 0;
+}
+.bodyMainSnop .sectionReportStatus {}
+.bodyMainSnop .sectionReportStatus .cardContainerHeader .itemGroupA .textBullet {
+  color: var(--fontColor4);
+}
+.bodyMainSnop .sectionReportStatus .cardContainerHeader .textVer {
+  color: #808FAD;
+}
+.textCountItem.typeReport {
+  color: var(--fontColor6);
+}
+.textCountItem.typeReport .count .num {}
+.textCountItem.typeReport.case1 .count .num {
+  color: #05B088;
+}
+.textCountItem.typeReport.case2 .count .num {
+  color: #F22F2F;
+}
+.textCountItem.typeReport.case3 .count .num {
+  color: #444B59;
+}
+.cardLists.typeSnopReport {}
+.cardLists.typeSnopReport .cardList {
+  gap: 14px;
+}
+
+
+
+/* SnOP > 조직추가 ============================== */
+.sectionSnopDraftAdd {
+  gap: 16px;
+}
+.sectionSnopDraftAdd .topText {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: var(--fontColor8);
+}
+
+
+
+/* SnOP > 바탕초안배포 ============================== */
+.sectionSnopDraftDistribute {
+  gap: 16px;
+}
+
+.typeSnopDraftDistribute.cmnEventList.step1 {
+  gap: 6px;
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row {}
+
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .itemHeader .titleArea {
+  gap: 4px;
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .itemHeader .titleArea .title {
+  font-size: var(--font14);
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .dlist {
+  gap: 4px;
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .dlist > .row {
+  position: relative;
+  align-items: center;
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .dlist > .row + .row {
+  padding-left: 5px;
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .dlist > .row + .row::before {
+  content: '';
+  transform: translateY(-50%);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 8px;
+  border-left: 1px solid #DCE0E5;
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .dlist > .row > dt {
+  font-size: var(--font11);
+}
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .dlist > .row > dd {
+  font-size: var(--font12);
+}
+
+.typeSnopDraftDistribute .cardInfor.typeBrData.row .dataArea .rateIndex.total {
+  color: var(--fontColor9);
+}
+
+.typeSnopDraftDistribute .innerBody {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.typeSnopDraftDistribute .innerBody .titleArea {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.typeSnopDraftDistribute .innerBody .titleArea .title {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: var(--fontColor8);
+}
+.typeSnopDraftDistribute .innerBody .titleArea .badge {}
+.typeSnopDraftDistribute .innerBody .sideArea {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 4px;
+  min-width: 0;
+}
+.typeSnopDraftDistribute .innerBody .sideArea .innerText {
+  font-size: var(--font12);
+  font-weight: var(--fontThin);
+  color: var(--fontColor4);
+}
+.typeSnopDraftDistribute .rateIndex {
+  line-height: 11px;
+}
+.typeSnopDraftDistribute .rateIndex::before {
+  margin-top: 0;
+}
+
+
+
+/* SnOP > AI 아젠다 추천 ============================== */
+/* section */
+.sectionSnopAgendaRecommend {}
+
+/* list */
+.typeSnopAgendaRecommend .cmnEventListCardLabel {
+  align-items: flex-start;
+}
+.typeSnopAgendaRecommend .innerBody .titleArea {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+.typeSnopAgendaRecommend .innerBody .titleArea .title {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: var(--fontColor8);
+  line-height: 16px;
+}
+.typeSnopAgendaRecommend .innerBody .titleArea .text {
+  font-size: var(--font12);
+  font-weight: var(--fontThin);
+  color: var(--fontColor5);
+}
+
+
+
+/* 프로젝트 상세화면 */
+.bodyProjectDetail {}
+.bodyProjectDetail .cards.wrapper {
+  gap: 16px;
+}

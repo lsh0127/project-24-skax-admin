@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>Admin | AI SCM 퍼블리싱</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/globals.css"> 
+  <link rel="stylesheet" href="/assets/css/admin/globals_admin.css">
+  <script src="/assets/js/uiCommon.js"></script><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <script src="/assets/js/menuListAdminSCM.js"></script><!-- 개발에 반영 금지 -->
+</head>
+<body>
+  <div class="viewportFill">
+    <div class="workspace">
+      <!-- layout : lnb -->
+      <aside class="aside lnb asideCollapsed" style="display: flex;">
+        <div class="lnbContainer">
+          <div class="lnbHeader">
+            <div class="lnbRow">
+              <h1 class="logo home"><button type="button" class="innerIcon buttonLogo"><span class="blind">Home</span></button></h1>
+              <button type="button" class="button iconOnly transparent buttonPanelToggle isClose toggleBtn" aria-label="사이드바 펼치기">사이드바 펼치기</button>
+            </div>
+          </div>
+          <div class="lnbBody">
+            <div class="lnbSection">//</div>
+          </div>
+          <div class="lnbFooter">
+            <div class="profileBlock">
+              <div class="userFamilyName" aria-hidden="true">
+                <span class="innerText">홍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- //layout : lnb -->
+
+      <!-- layout : main -->
+      <div class="mainColumn">
+        <div class="mainFrame">
+          <!-- root -->
+          <div class="root">
+            <div class="bodyPanel bodyPanelAdmin">
+              <div class="stack">
+
+                <!-- 본문 : 여기서부터 페이지 시작 -->
+
+                <!-- breadcrumbArea -->
+                <div class="breadcrumbArea">
+                  <!-- breadcrumb -->
+                  <nav class="breadcrumb" data-breadcrumb="pageBody"></nav>
+                  <!-- //breadcrumb -->
+                </div>
+                <!-- //breadcrumbArea -->
+                
+                <!-- pageHeader -->
+                <div class="cmnHeader pageHeader">
+                  <div class="cmnHeaderTitleArea">
+                    <h2 class="cmnHeaderTitle">롤별 권한 관리</h2>
+                  </div>
+                </div>
+                <!-- //pageHeader -->
+
+                <!-- bodyContents -->
+                <div class="bodyContents">
+                  <div class="section sectionAdminGridTestA">
+                    <div class="cardGrid">
+                      <div class="cardContainer border row4">
+                        //
+                      </div>
+                      <div class="cardContainer border">
+                        //
+                      </div>
+                      <div class="cardContainer border">
+                        //
+                      </div>
+                      <div class="cardContainer border column2">
+                        //
+                      </div>
+                      <div class="cardContainer border">
+                        <div style="height: 800px; background-color: #EEE;"></div>
+                      </div>
+                      <div class="cardContainer border">
+                        //
+                      </div>
+                      <div class="cardContainer border">
+                        //
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- //bodyContents -->
+                
+                <!-- //본문 : 여기서부터 페이지 시작 -->
+                
+              </div>
+            </div>
+          </div>
+          <!-- //root -->
+        </div>
+      </div>
+      <!-- //layout : main -->
+    </div>
+  </div>
+  <script src="/pubs_admin_ex/js/ui.js"></script>
+</body>
+
+<script>
+  const breadcrumbs = [
+    new Breadcrumb('[data-breadcrumb="pageBody"]', {
+      currentMenu: 'roleManage'
+    }),
+  ];
+  
+  // onload
+  window.addEventListener('DOMContentLoaded', () => {
+    // Dropdown
+    Dropdown.initAll();
+  });
+</script>
+</html>

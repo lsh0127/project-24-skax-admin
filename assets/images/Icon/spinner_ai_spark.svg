@@ -1,0 +1,40 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkSpin 1.35s cubic-bezier(.37,0,.25,1) both;
+}
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkBounce 1.35s cubic-bezier(.22,.8,.32,1) both;
+}
+@keyframes sparkSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes sparkBounce {
+  0%   { transform: scale(.80); opacity: .65; }
+  38%  { transform: scale(1.10); opacity: 1; }
+  58%  { transform: scale(.96); }
+  76%  { transform: scale(1.045); }
+  90%  { transform: scale(.99); }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<g class="spin">
+<g class="spark">
+<path d="M14.622 5.20796C15.142 3.99741 16.8583 3.99741 17.3784 5.20796L19.2623 9.5933C19.869 11.0055 20.9946 12.131 22.4068 12.7378L26.7921 14.6217C28.0027 15.1418 28.0027 16.8581 26.7921 17.3781L22.4068 19.2621C20.9946 19.8688 19.869 20.9943 19.2623 22.4066L17.3784 26.7919C16.8583 28.0024 15.142 28.0024 14.622 26.7919L12.738 22.4066C12.1313 20.9943 11.0058 19.8688 9.59354 19.2621L5.20821 17.3781C3.99765 16.8581 3.99765 15.1418 5.20821 14.6217L9.59354 12.7378C11.0058 12.131 12.1313 11.0055 12.738 9.5933L14.622 5.20796Z" fill="#D9D9D9"/>
+<path d="M14.622 5.20796C15.142 3.99741 16.8583 3.99741 17.3784 5.20796L19.2623 9.5933C19.869 11.0055 20.9946 12.131 22.4068 12.7378L26.7921 14.6217C28.0027 15.1418 28.0027 16.8581 26.7921 17.3781L22.4068 19.2621C20.9946 19.8688 19.869 20.9943 19.2623 22.4066L17.3784 26.7919C16.8583 28.0024 15.142 28.0024 14.622 26.7919L12.738 22.4066C12.1313 20.9943 11.0058 19.8688 9.59354 19.2621L5.20821 17.3781C3.99765 16.8581 3.99765 15.1418 5.20821 14.6217L9.59354 12.7378C11.0058 12.131 12.1313 11.0055 12.738 9.5933L14.622 5.20796Z" fill="url(#paint0_linear_11035_234249)"/>
+</g>
+</g>
+
+<defs>
+<linearGradient id="paint0_linear_11035_234249" x1="10.546" y1="7.00399" x2="32.8349" y2="24.2101" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00B7FF"/>
+<stop offset="1" stop-color="#0000FF"/>
+</linearGradient>
+</defs>
+</svg>

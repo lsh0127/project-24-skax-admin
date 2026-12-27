@@ -1,0 +1,2613 @@
+
+/* 개발에 전달 해야 함 (전달 완료 / 확인은 안함) ===================================================================================
+
+#추가 
+- .pv-team-group
+
+#수정 
+.proj-group.k-sec -> .proj-group.sec-group
+.proj-group.k-uns -> .proj-group.uns-group
+.proj-group.k-util -> .proj-group.util-group
+.proj-group.k-support -> .proj-group.support-group
+.proj-group.k-bench -> .proj-group.bench-group
+.proj-group.k-leave -> .proj-group.leave-group
+
+*/
+
+
+
+/* proj-group 분기 */
+/*
+.k-sec : Billable(확보)
+.k-uns : Billable(미확보)
+.k-util : Util
+.k-support : 인력 지원
+.k-bench : 가용 인력
+.k-leave : 휴직
+.k-pv-team : 인력별
+*/
+
+/*
+gantt-section k-sec
+proj-group sec-group
+bar sec
+bar sec person-bar
+bar ext-sup-summary
+bar sec ext-sup-bar 
+
+<!--  -->
+gantt-section k-uns
+proj-group uns-group
+bar uns
+bar uns person-bar 
+bar ext-sup-summary
+bar uns ext-sup-bar 
+
+<!-- UTIL -->
+gantt-section k-util
+proj-group util-group
+bar util
+bar util person-bar 
+bar ext-sup-summary
+bar util ext-sup-bar 
+
+<!-- 인력 지원 -->
+gantt-section k-support
+proj-group support-group
+bar support person-bar
+
+<!-- 가용 인력 -->
+gant-section k-idle
+proj-group bench-group
+proj-group leave-group
+
+<!-- 인력별 보기 -->
+gantt-section k-pv-team
+person-group pv-team-group
+*/
+
+
+
+
+
+
+
+
+.gantt {
+  --gantt-min-w: 992px;
+  --gantt-scroll-h: 640px;
+  /* --gantt-grid-padding: 8px 8px; */
+  --gantt-grid-padding: 4px 8px;
+  --gantt-grid-border-color: #E2E7F4;
+  --gantt-row-min-height: 36px;
+}
+
+.gantt {
+  position: relative;
+}
+.gantt-header {}
+.gantt-body {
+  border-bottom: 1px solid var(--gantt-grid-border-color);
+}
+.gantt-footer {
+  border-bottom: 1px solid var(--gantt-grid-border-color);
+}
+.gantt-hscroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.gantt-scroll {
+  max-height: var(--gantt-scroll-h);
+  overflow-y: auto;
+  /* padding-right: 14px; */
+  padding-right: 0;
+  border-top: 1px solid var(--gantt-grid-border-color);
+  border-bottom: 1px solid var(--gantt-grid-border-color);
+}
+.gantt-row {
+  display: flex;
+  align-items: stretch;
+  min-width: var(--gantt-min-w);
+  border-bottom: 1px solid var(--gantt-grid-border-color);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 공통 규칙 ============================================================ */
+/* 규칙 : scroll 영역으로 인한 우측 여백  ============================== */
+.gantt-row.header-row .gantt-track-wrap,
+.gantt-row.total-row .gantt-track-wrap {
+  margin-right: 6px;
+}
+
+
+
+/* 규칙 : border  ============================== */
+.gantt-row.total-row.total-sub {
+  border-bottom: 1px solid var(--gantt-grid-border-color);
+}
+.gantt .proj-group + .proj-group {
+  border-top: 1px solid var(--gantt-grid-border-color);
+}
+.gantt-scroll .gantt-section:first-child .gantt-section-head:first-child {
+  border-top: none;
+}
+.gantt .person-rows .gantt-row.person-row:last-child {
+  border-bottom: none;
+}
+.gantt .person-group:last-child .gantt-row.person-row:last-child {
+  border-bottom: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* accordion ============================================================ */
+/* accordion toggle area ============================== */
+
+/* accordion : total ========== */
+.total-breakdown {
+  display: none;
+}
+.total-breakdown.open {
+  display: block;
+}
+
+/* accordion : .proj-group ========== */
+.gantt .proj-group {}
+.gantt .proj-group .person-rows {
+  display: none;
+}
+.gantt .proj-group.open {}
+.gantt .proj-group.open .person-rows {
+  display: block;
+}
+
+/* accordion : accordion 2depth gorup ========== */
+.gantt .ext-sup-group {
+  display: none;
+}
+.gantt .ext-sup-group.open {
+  border-top: 1px solid var(--gantt-grid-border-color);
+}
+.gantt .proj-group.open > .ext-sup-group {
+  display: block;
+}
+/* ext-sup-rows : ========== */
+.gantt .ext-sup-group .ext-sup-rows {
+  display: none;
+}
+.gantt .ext-sup-group.open .ext-sup-rows {
+  display: block;
+}
+
+
+/* accordion : has-lanes ========== */
+.has-lanes {}
+.has-lanes .pv-lane-extra {}
+.has-lanes.lanes-open {}
+.has-lanes.lanes-open .pv-lane-extra {}
+
+.gantt-section:has(.person-group.has-lanes) .label-row:not(.accordion-icon) {
+  padding-left: 12px;
+}
+.gantt .person-group.has-lanes .pv-lane-extra {
+  display: none;
+}
+.gantt .person-group.lanes-open .pv-lane-extra {
+  display: flex;
+}
+.gantt .person-group.lanes-open .gantt-row .row-label .label-row .person-count {
+  display: none;
+}
+
+
+
+/* accordion-header ============================== */
+.gantt .accordion-header {}
+.gantt .accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;  
+  background: none;
+}
+.gantt .accordion-icon::before {
+  content: '';
+  transform: rotate(180deg);
+  transition: transform .15s, background .15s, color .15s;
+  flex: none;
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: transparent url('/assets/images/chart/gantt_accordion_1depth.svg') no-repeat left center / 8px;
+}
+/*  */
+.gantt .accordion-header.open .accordion-icon::before,
+.gantt .total-toggle.open .accordion-icon::before,
+.gantt .proj-group.open .accordion-icon::before,
+.gantt .ext-sup-group.open .accordion-icon::before {
+  transform: rotate(0);
+}
+.gantt-section-head.folded .accordion-icon::before {
+  transform: rotate(180deg);
+}
+.gantt-section-head .accordion-icon::before {
+  transform: rotate(0);
+}
+.gantt .lanes-open .accordion-header .accordion-icon::before,
+.gantt .proj-group.lanes-open .accordion-icon::before {
+  transform: rotate(0);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 구조 ============================================================ */
+/* wrapper ============================== */
+.gantt.gantt-project {}
+.gantt.gantt-person {}
+
+
+
+/* section ============================== */
+/* section : section-head ========== */
+.gantt-section-head.k-sec {}
+.gantt-section-head.k-uns {}
+.gantt-section-head.k-util {}
+.gantt-section-head.k-support {}
+
+
+
+/* group ============================== */
+/* group 분기 : 카테고리 별 ========== */
+.gantt .proj-group {}
+.gantt .proj-group.category-group {}
+.gantt .person-group {}
+
+/* group 분기 : section 별 ========== */
+.gantt .sec-group {}
+.gantt .uns-group {}
+.gantt .util-group {}
+.gantt .support-group {}
+.gantt .bench-group {}
+.gantt .leave-group {}
+
+
+
+/* row ============================== */
+.gantt-row.header-row {}
+.gantt-row.total-row {}
+.gantt-row.total-row .total-head-row {}
+.gantt-row.total-row .total-sub {}
+.gantt-row.total-row .br-row {}
+.gantt-row.proj-row {}
+.gantt-row.person-row {}
+.gantt-row.person-row.tbd-row {}
+
+.gantt-row.ext-sup-head-row {}
+.gantt-row.ext-sup-row {}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* etc ============================== */
+
+/* tooltip 버튼 ========== */
+.gantt .proj-info-btn {}
+
+/* 편집 영역 ========== */
+.gantt .gantt-row .modify-area {
+  opacity: 0;
+  transition: opacity .24s;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  min-width: 0;
+  gap: 4px;
+  width: 0;
+  height: 0;
+  margin-left: auto;
+}
+.gantt .gantt-row:hover .modify-area {
+  opacity: 1;
+  width: auto;
+  height: auto;
+}
+.gantt-row .gantt-row .modify-area > span {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+.gantt-row .gantt-row .modify-area > span::before {
+  /* content: ''; */
+  flex: none;
+  display: block;
+  height: 10px;
+  border-left: 1px solid #EDF0F3;
+}
+/* row : 프로젝트 */
+.gantt .gantt-row.proj-row .modify-area {}
+/* row : 인력 */
+.gantt .gantt-row.person-row .modify-area {}
+.gantt .gantt-row.person-row .label-row:has(.modify-area) {
+  flex: 1;
+}
+
+/* 버튼 ========== */
+.gantt .person-edit-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid #DCE0E5;
+  text-indent: -9999em;
+  cursor: pointer;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px;
+}
+.gantt .person-edit-btn.modify {
+  background-image: url('/assets/images/chart/gantt_btn_modify.png');
+}
+.gantt .person-edit-btn.del {
+  background-image: url('/assets/images/chart/gantt_btn_del.png');
+}
+.gantt .person-edit-btn.add {
+  background-image: url('/assets/images/chart/gantt_btn_add.png');
+}
+
+/* label-remark ========== */
+.gantt .label-remark {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gantt .label-remark::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: none;
+  margin-right: 1px;
+}
+.gantt .k-sec .label-remark::before {
+  background: #3D63FF;
+}
+.gantt .k-uns .label-remark::before {
+  background: #994EFE;
+}
+.gantt .k-util .label-remark::before {
+  background: #FFD481;
+}
+.gantt .k-idle .label-remark::before {
+  background: #BCC1CA;
+}
+.gantt .k-support .label-remark::before {
+  background: #99C1FF;
+}
+
+/*  */
+.gantt-row.total-row.total-sub.k-sec {}
+.gantt-row.total-row.total-sub.k-sec .sub-value {
+  color: #3D63FF;
+}
+.gantt-row.total-row.total-sub.k-uns {}
+.gantt-row.total-row.total-sub.k-uns .sub-value {
+  color: #994EFE;
+}
+.gantt-row.total-row.total-sub.k-util {}
+.gantt-row.total-row.total-sub.k-util .sub-value {
+  color: #DD9F28;
+}
+.gantt-row.total-row.total-sub.k-idle {}
+.gantt-row.total-row.total-sub.k-idle .sub-value {
+  color: #9AA1AD;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* gantt-track-wrap ============================== */
+.gantt-track-wrap {
+  flex: 1;
+  position: relative;
+}
+
+/* track : col-grid ========== */
+.gantt-track-wrap .col-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+.gantt-track-wrap .col-grid div {
+  border-right: 1px solid var(--gantt-grid-border-color);
+}
+.gantt-track-wrap .col-grid div:last-child {
+  border-right: none;
+}
+
+
+
+/* gantt-track ============================== */
+.gantt-track {
+  position: relative;
+  height: 100%;
+}
+
+/* bar wrapper : cat-bar ========== */
+.gantt-track .cat-bar {
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-radius: 0;
+  background-color: #F5F7F9;
+}
+.gantt-track .cat-bar .bar-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #E4E7EB;
+  background-color: #EDF0F3;
+}
+.gantt-track .cat-bar .bar-seg.empty {
+  background: none;
+}
+.gantt-track .cat-bar .bar-seg-count {
+  color: #fff;
+}
+.cat-bar .bar-seg-count.dark {}
+.gantt-track .cat-bar .bar-seg .bar-seg-count {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+
+/* bar ========== */
+.gantt-track .bar {
+  transition: box-shadow .12s;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: none;
+  background: #EEE;
+}
+.gantt-track .bar:hover {}
+
+/*  */
+.gantt-track .bar-col {
+  pointer-events: none;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-right: 1px solid var(--gantt-grid-border-color);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.gantt-track .bar-value {}
+.gantt-track .bar-value span + span::before {
+  content: '';
+  height: 10px;
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid rgba(0, 0, 0, .2);
+}
+.gantt-track .bar span {
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* bar > bar-seg ========== */
+.gantt-track .bar .bar-seg {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+}
+.gantt-track .bar-seg:last-child {
+  border-right: none;
+}
+/* bar > bar-seg : dot */
+.gantt-track .bar .bar-seg .seg-warn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 5px;
+  height: 5px;
+  border-radius: 5px;
+  background: #F55959;
+}
+/* bar > bar-seg : count */
+.gantt-track .bar .bar-seg .bar-seg-count {
+  pointer-events: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.gantt-track .bar .bar-seg .bar-seg-count i {
+  display: inline-flex;
+  align-items: center;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.gantt-track .bar .bar-seg .bar-seg-count i::before {
+  content: '';
+  height: 10px;
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid rgba(0, 0, 0, .2);
+}
+
+/* mm-seg ========== */
+.gantt-track .bar .mm-seg {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: inherit;
+}
+.gantt-track .bar .mm-seg i {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* track bar ============================================================ */
+
+/* track / bar / person-bar : 인력 ========== */
+.gantt-track .bar.person-bar {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  border-radius: 0;
+  color: #7C8390;
+  cursor: pointer;
+  box-shadow: none;
+  background: #F7F8FA;
+}
+.gantt-track .bar.person-bar:not(.tbd-bar):hover {
+  border: 1px solid #3D63FF;
+}
+.gantt-track .bar.person-bar .mm-seg {}
+
+/* track / bar / person-bar / selected ========== */
+.gantt-track .bar.person-bar.selected {
+  border: 2px solid #16258F;
+}
+
+/* track / bar / person-bar / moved ========== */
+.gantt-track .bar.person-bar.moved:not(.overrun) {
+  border: 2px solid #08BC92 !important;
+  color: #05B088 !important;
+  background: #E6FAF5 !important;
+}
+
+/* track / bar / person-bar / moved / overrun ========== */
+.gantt-track .bar.person-bar.moved.overrun {
+  border: none !important;
+}
+.gantt-track .bar.person-bar.moved.overrun .mm-seg.over {
+  background: #FFEEE0 !important;
+}
+
+/* sec */
+.k-sec .gantt-track .bar.person-bar.moved.overrun {
+  color: #3D63FF !important;
+  background: #F1EEF5 !important;
+  box-shadow: inset 0 0 0 2px #4367f9;
+}
+/* util */
+.k-util .gantt-track .bar.person-bar.moved.overrun {
+  color: #DD9F28 !important;
+  background: #FFF7EA !important;
+  box-shadow: inset 0 0 0 2px #DD9F28;
+}
+
+/* track / bar / tbd-bar ========== */
+body.gantt-dragging .gantt-track .bar.tbd-bar:not(.resolved) {
+  cursor: grabbing;
+}
+.gantt-track .bar.tbd-bar:not(.resolved) {
+  border: 1px dashed #F88383;
+  color: #F22F2F;
+  cursor: grab;
+  background: #FFF7F7;
+}
+.gantt-track .bar.tbd-bar:not(.resolved) .mm-seg {
+  border-right: 1px dashed rgba(241, 145, 123, .7);
+}
+.gantt-track .bar.tbd-bar:not(.resolved) .mm-seg:last-child {
+  border-right: none;
+}
+/* overrun / 디자인 정의 안됨 / 실제 사용하는 상태인지도 확인 안되고 목업에 있는 스타일 그냥 가져다 놓음 / 사용하지 않는다면 삭제 */
+.gantt-track .bar.tbd-bar:not(.resolved).overrun {
+  border-color: #F79009;
+}
+.gantt-track .bar.tbd-bar:not(.resolved).overrun .mm-seg.over {
+  background: repeating-linear-gradient(45deg, #FADFBB, #FADFBB 5px, #FFF6EC 5px, #FFF6EC 10px);
+  border-right-color: rgba(247, 144, 9, .7);
+}
+.gantt-track .bar.tbd-bar:not(.resolved).overrun .mm-seg.over i {
+  color: #B54708;
+}
+
+
+
+
+/* track / bar / tbd-bar / resolved ========== */
+.gantt-track .bar.tbd-bar.resolved {
+  border: none;
+  color: #5F6675;
+}
+.gantt-row.person-row.tbd-row.resolved.case1 .gantt-track .bar.tbd-bar.resolved {
+  background: #F7F9FF;
+}
+.gantt-row.person-row.tbd-row.resolved.case2 .gantt-track .bar.tbd-bar.resolved {
+  background: #F2FCFA;
+}
+.gantt-row.person-row.tbd-row.resolved.case3 .gantt-track .bar.tbd-bar.resolved {
+  background: #F9F5FF;
+}
+.gantt-row.person-row.tbd-row.resolved.case4 .gantt-track .bar.tbd-bar.resolved {
+  background: #F5F7F9;
+}
+/*  */
+.gantt-row.person-row.tbd-row.resolved .tbd-resolve {
+  flex: none;
+  font-size: var(--font11);
+  line-height: 1;
+  white-space: nowrap;
+}
+.gantt-row.person-row.tbd-row.resolved .tbd-resolve::before {
+  content: '';
+  display: inline-flex;
+  height: 8px;
+  padding-left: calc(4px - 1px);
+  border-left: 1px solid #DCE0E5;
+}
+.gantt-row.person-row.tbd-row.resolved.case1 .tbd-resolve {
+  color: #3D63FF;
+}
+.gantt-row.person-row.tbd-row.resolved.case2 .tbd-resolve {
+  color: #05B088;
+}
+.gantt-row.person-row.tbd-row.resolved.case3 .tbd-resolve {
+  color: #7F22FE;
+}
+.gantt-row.person-row.tbd-row.resolved.case4 .tbd-resolve {
+  color: #5F6675;
+}
+
+/* track / bar / ext-sup-bar : 타팀 인력 ========== */
+.gantt-track .bar.ext-sup-bar {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  border-radius: 0;
+  cursor: default;
+  box-shadow: none;
+}
+.gantt-track .bar.ext-sup-bar .mm-seg {}
+.gantt-track .bar.ext-sup-bar .mm-seg i {}
+
+/* track / bar / bench-bar : 가용 인력 ========== */
+.gantt-track .bar.bench-bar {
+  overflow: hidden;
+  top: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  height: auto;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed #DCE0E5;
+  cursor: ew-resize;
+  box-shadow: none;
+  background: #F9FAFC;
+}
+.gantt-track .bar.bench-bar .bar-col {
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor5);
+}
+.gantt-track .bar.bench-bar.has-period .bar-col::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: url('/assets/images/chart/gantt_schedule_time.svg') no-repeat center / 11px;
+}
+.gantt-track .bar.bench-bar:hover {
+  border-color: var(--blue-600);
+  background: #EEF3FF;
+}
+.gantt-track .bar.bench-bar:hover .bar-col {
+  color: var(--blue-600);
+}
+/*  */
+.person-row.bench-empty .row-label > * {
+  opacity: .5;
+}
+/*  */
+.gantt-track .bench-none {
+  transform: translateY(-50%);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  padding-left: 8px;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor5);
+}
+
+/* track / bar / leave-bar : 휴직 ========== */
+.gantt-track .bar.leave-bar {
+  overflow: hidden;
+  top: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  height: auto;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: ew-resize;
+  box-shadow: none;
+  background: #EDF0F3;
+}
+.gantt-track .bar.leave-bar .bar-col {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.gantt-track .bar.leave-bar .bar-col::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: url('/assets/images/chart/gantt_schedule_calendar.svg') no-repeat center / 11px;
+}
+
+
+
+/* track / not bar  ============================== */
+
+/* track / range-sel : 기간선택  ========== */
+.gantt-track .range-sel {
+  pointer-events: none;
+  overflow: hidden;
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid #F55959;
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: #F55959;
+  cursor: grab;
+  backdrop-filter: blur(3px);
+  background: linear-gradient(90deg, var(--Red-40, rgba(255, 247, 247, 0.60)) 0%, var(--Red-50, rgba(254, 237, 237, 0.60)) 100%);
+}
+.gantt-track .range-sel:active {
+  cursor: grabbing;
+}
+
+/* track / empty-sel  ========== */
+.empty-sel {
+  pointer-events: none;
+  overflow: hidden;
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #6684FF;
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: #3D63FF;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(90deg, var(--Primary-20, rgba(247, 249, 255, 0.60)) 0%, var(--Primary-50, rgba(240, 243, 255, 0.60)) 100%);
+}
+
+/* track / proj-overrun : 스케즐 오버 ========== */
+.gantt-track .proj-overrun {
+  pointer-events: none;
+  overflow: hidden;
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FF8F33;
+  border-left-width: 0;
+  color: #D36114;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  background: rgba(255, 143, 51, 0.15);
+}
+.gantt-track .proj-overrun .ovr-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gantt-track .proj-overrun .ovr-seg:last-child {
+  border-right: none;
+}
+/* 프로젝트 막대에서 이어지지 않고 떨어져 있으면 왼쪽도 닫아 준다 */
+.gantt-track .proj-overrun.detached {
+  border-left-width: 1px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* row-label ============================== */
+.gantt-row .row-label {
+  overflow: hidden;
+  position: sticky;
+  z-index: 7;
+  left: 0;
+  flex: none;
+  display: flex;
+   flex-wrap: nowrap;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 260px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--gantt-row-min-height);
+  padding: var(--gantt-grid-padding);
+  border-right: 1px solid var(--gantt-grid-border-color);
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+  background: none;
+}
+
+.gantt.gantt-project .gantt-row .row-label {
+  width: 460px;
+}
+.gantt.gantt-person .gantt-row .row-label {
+  width: 200px;
+}
+
+/* 좌측 고정영역을 한줄이 아닌 두줄 이상으로 표현할때 */
+.gantt.multiLineLabel .gantt-row .row-label {
+  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
+  width: 260px;
+}
+
+
+
+/*  */
+.gantt-row .row-label .label-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+}
+.gantt-row .row-label .label-row:has(.proj-name) {
+  flex: 1;
+}
+/* infor : project */
+.gantt-row .row-label .label-row .proj-name {
+  overflow: hidden;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* infor : person */
+.gantt-row .row-label .label-row [class^='person-'],
+.gantt-row .row-label .label-row [class*=' person-'] {
+  font-size: var(--font11);
+  font-weight: var(--fontThin);
+  color: var(--fontColor4);
+  line-height: 20px;
+  white-space: nowrap;
+}
+.gantt-row .row-label .label-row [class^='person-'] + [class^='person-']:not(.person-edit-btn)::before,
+.gantt-row .row-label .label-row [class*=' person-'] + [class*=' person-']:not(.person-edit-btn)::before {
+  content: '';
+  display: inline-flex;
+  height: 8px;
+  padding-left: calc(4px - 1px);
+  border-left: 1px solid #DCE0E5;
+}
+.gantt-row .row-label .label-row .person-name {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+}
+.gantt-row .row-label .label-row .person-name.tbd-name {}
+.gantt-row .row-label .label-row .person-id {
+}
+.gantt-row .row-label .label-row .person-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gantt-row .row-label .label-row .person-proj {
+  overflow: hidden;
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--fontColor6);
+  text-overflow: ellipsis;
+}
+.gantt-row .row-label .label-row .person-count {
+  color: #005CFF;
+}
+
+/* row-label : proj-row ========== */
+.gantt-row.proj-row {}
+.gantt-row.proj-row.accordion-header {}
+
+/* row-label : person-row ========== */
+.gantt-row.person-row {}
+.gantt-row.person-row.accordion-header {}
+.gantt-row.person-row .row-label {
+  gap: 4px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* section : section-head / accodion 1depth header ============================== */
+.gantt-section-head {
+  position: sticky;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: var(--gantt-row-min-height);
+  padding: var(--gantt-grid-padding);
+  border-top: 1px solid var(--gantt-grid-border-color);
+  border-bottom: 1px solid var(--gantt-grid-border-color);
+  cursor: pointer;
+  user-select: none;
+  background: #F7F9FC;
+}
+.gantt-section-head .gsh-name {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+.gantt-section-head .gsh-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: #808FAD;
+  background: none;
+}
+.gantt-section-head .gsh-count .gsh-count-item {
+  display: inline-flex;
+  align-items: center;
+}
+.gantt-section-head .gsh-count .gsh-count-item + .gsh-count-item::before {
+  content: '';
+  height: 10px;
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid #DCE0E5;
+}
+.gantt-section-head .gsh-count .gsh-count-item.risky {
+  color: #F55959;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* row ============================================================ */
+/* row : header-row / gantt thead ============================== */
+.gantt-row.header-row {
+  background-color: #E4E7EB;
+}
+.gantt-row.header-row .row-label.header-label {
+  justify-content: center;
+}
+/* title */
+.gantt-row.header-row .header-label .label-row .header-label-title {
+  flex: 1;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+}
+/* fold-all-bt */
+.gantt-row.header-row .header-label .fold-all-btn {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
+  transform: rotate(0);
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  margin-left: auto;
+  font-size: 0;
+  text-decoration: none;
+  background: none;
+}
+.gantt-row.header-row .header-label .fold-all-btn::before {
+  content: '';
+  transform: rotate(180deg);
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-size: 100%;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('/assets/images/chart/gantt_accordion_all.svg');
+}
+.gantt-row.header-row .header-label .fold-all-btn.open::before {
+  transform: rotate(0deg);
+}
+
+/* track : col-headers ========== */
+.gantt-row.header-row .gantt-track-wrap .col-headers {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+}
+.gantt-row.header-row .gantt-track-wrap .col-headers span {
+  overflow: hidden;
+  min-width: 0;
+  border-right: 1px solid var(--gantt-grid-border-color);
+  padding: var(--gantt-grid-padding);
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+  text-align: center;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.gantt-row.header-row .gantt-track-wrap .col-headers span:last-child {
+  border-right: none;
+}
+.gantt-row.header-row .gantt-track-wrap .col-headers span.now {
+  color: var(--blue-600);
+}
+.gantt-row.header-row .gantt-track-wrap .col-headers span .col-offset {
+  display: block;
+  margin-top: 1px;
+  font-size: var(--font11);
+  font-weight: var(--fontBold);
+  color: var(--fontColor8);
+  letter-spacing: -.02em;
+}
+
+
+
+
+/* row : total-row / total 공통 ============================== */
+.gantt-row.total-row {}
+.gantt-row.total-row .row-label.header-label {}
+
+/* track : totals-grid ========== */
+
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 100%;
+}
+
+.totals-grid .total-cell {
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border-right: 1px solid var(--gantt-grid-border-color);
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  text-align: center;
+}
+
+.totals-grid .total-cell:last-child {
+  border-right: none;
+}
+
+.totals-grid .total-cell > * {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.totals-grid .total-cell .total-headcount,
+.totals-grid .total-cell .sub-value,
+.totals-grid .total-cell .br-value {}
+
+.totals-grid .total-cell .total-headcount {}
+.totals-grid .total-cell .sub-value {}
+.totals-grid .total-cell .sub-value.zero {}
+.totals-grid .total-cell .br-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--fontColor8);
+}
+.totals-grid .total-cell .br-value .value {
+  display: inline-flex;
+  align-items: center;
+}
+.totals-grid .total-cell .br-value .value + .value {}
+.totals-grid .total-cell .br-value .value + .value::before {
+  content: '';
+  height: 10px;
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid #DCE0E5;
+}
+
+
+
+/* row : total-row + total-head-row : total header ============================== */
+.gantt-row.total-row.total-head-row {}
+.gantt-row.total-row.total-head-row .row-label.header-label {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+.gantt-row.total-row.total-head-row .row-label.header-label.total-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+.gantt-row.total-row.total-head-row .row-label.header-label.total-toggle.open {}
+.gantt-row.total-row.total-head-row .row-label.header-label.total-toggle .expand-toggle {
+  transition: transform .15s, background .15s, color .15s;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 5px;
+  background: none;
+}
+.gantt-row.total-row.total-head-row .row-label.header-label.total-toggle .expand-toggle::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent url('/assets/images/chart/gantt_accordion_1depth.svg') no-repeat center / contain;
+}
+.gantt-row.total-row.total-head-row .row-label.header-label.total-toggle.open .expand-toggle {
+  transform: rotate(180deg);
+}
+
+
+
+/* row : total-row + total-sub : total body ============================== */
+.gantt-row.total-row.total-sub {}
+.gantt-row.total-row.total-sub .row-label.header-label.sub-label {
+  display: flex;
+  padding-left: 20px;
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+.gantt-row.total-row .gantt-track-wrap .totals-grid {}
+
+
+
+/* row : total-row + br-row : 월별 BR/UR ============================== */
+.gantt-row.total-row.br-row {}
+.gantt-row.total-row.br-row:last-child {
+  border-bottom: none;
+}
+.gantt-row.total-row.br-row .row-label.header-label {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+
+
+
+/* row : accordion 2depth header ============================== */
+.gantt .ext-sup-group .gantt-row.ext-sup-head-row {
+  cursor: pointer;
+}
+/*  */
+.gantt .ext-sup-group .gantt-row.ext-sup-head-row .row-label {
+  padding-left: 32px;
+}
+.gantt .ext-sup-group .gantt-row.ext-sup-head-row .row-label .expand-toggle {
+  transform: rotate(180deg);
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  background: none;
+}
+.gantt .ext-sup-group .gantt-row.ext-sup-head-row .row-label .expand-toggle::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent url('/assets/images/chart/gantt_accordion_1depth.svg') no-repeat center / contain;
+}
+.ext-sup-group.open .gantt-row.ext-sup-head-row .row-label .expand-toggle {
+  transform: rotate(0);
+}
+
+/*  */
+.gantt .ext-sup-group .gantt-row.ext-sup-head-row .ext-sup-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+.gantt .ext-sup-group .gantt-row.ext-sup-head-row .ext-sup-count {
+  flex: none;
+  padding: 0;
+  border: none;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: #808FAD;
+  background: transparent;
+}
+
+
+
+/* row : 2depth accordion body ============================== */
+.gantt .ext-sup-group .ext-sup-rows .ext-sup-row {}
+.gantt .ext-sup-group .ext-sup-rows .ext-sup-row .row-label {
+  padding-left: 44px;
+}
+.gantt .ext-sup-group .gantt-track {
+  height: 100%;
+}
+/* 상속 : bar ========== */
+/* 타 팀 지원은 읽기 전용 — 누를 수 있는 것처럼 보이지 않게 호버 효과를 모두 없앤다 */
+.gantt .ext-sup-group .gantt-track .bar,
+.gantt .ext-sup-group .gantt-track .bar:hover,
+.gantt .ext-sup-group .gantt-track .bar,
+.gantt .ext-sup-group .gantt-track .bar:hover {
+  box-shadow: none;
+  cursor: default;
+}
+.gantt .ext-sup-group .gantt-track .bar .bar-seg {
+  pointer-events: none;
+}
+
+
+
+/* row : proj-row ============================== */
+.gantt-row.proj-row {}
+.gantt-row.proj-row .row-label {
+  padding-left: 20px;
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+.gantt-row.proj-row .row-label {}
+.gantt-row.proj-row .gantt-track {}
+.gantt-row.proj-row .gantt-track .bar {}
+.gantt-row.proj-row .gantt-track .bar .bar-seg {}
+.gantt-row.proj-row .gantt-track .bar-seg:last-child {
+  border-right: none;
+}
+.gantt-row.proj-row .gantt-track .bar,
+.gantt-row.proj-row .gantt-track .bar.uns {
+  background: transparent;
+  border: none;
+}
+.gantt-row.proj-row .gantt-track .bar.uns:hover {
+  box-shadow: inset 0 0 0 2px rgba(121, 90, 168, .35);
+}
+
+
+
+/* row : person-row ============================== */
+.gantt-row.person-row {}
+.gantt-row.person-row .row-label {
+  padding-left: 32px;
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+}
+.gantt-row.person-row .gantt-track .bar.sec {}
+.person-row .gantt-track .bar.person-bar {
+  cursor: ew-resize;
+}
+.gantt-row.person-row .gantt-track .bar.tbd-bar {}
+
+
+
+/* row : person-row / tbd ============================== */
+.gantt-row.person-row.tbd-row {}
+.gantt-row.person-row.tbd-row.resolved {}
+
+
+
+/* row : pv-row : 인력별 보기 ============================== */
+.gantt-row.person-row.pv-row {}
+.gantt-row.person-row.pv-row .gantt-track {
+  min-height: 52px;
+}
+/* 프로젝트 이름 ========== */
+.gantt-row.person-row.pv-row .gantt-track .pv-plabel {
+  overflow: hidden;
+  position: absolute;
+  z-index: 6;
+  top: 2px;
+  display: block;
+  height: 14px;
+  padding: 0 4px 0 0;
+  border: none;
+  font-size: var(--font11);
+  font-weight: var(--fontNormal);
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: none;
+}
+.gantt-row.person-row.pv-row .gantt-track .pv-plabel:hover {
+  text-decoration: underline;
+}
+.gantt-row.person-row.pv-row .gantt-track .pv-plabel.sec {
+  color: #3D63FF;
+}
+.gantt-row.person-row.pv-row .gantt-track .pv-plabel.uns {
+  color: #7F22FE;
+}
+.gantt-row.person-row.pv-row .gantt-track .pv-plabel.off {
+  color: #5F6675;
+  cursor: default;
+}
+.gantt-row.person-row.pv-row .gantt-track .pv-plabel.off:hover {
+  text-decoration: none;
+}
+
+/* bar ========== */
+.gantt-row.person-row.pv-row .gantt-track .bar {
+  top: 16px;
+}
+/* category : 교육 */
+.gantt-row.person-row.pv-row .gantt-track .bar.pv-off-bar {
+  border-left: 2px solid #5F6675;
+  color: #5F6675;
+  background: #F5F7F9;
+}
+.gantt-row.person-row.pv-row .gantt-track .bar.pv-off-bar .bar-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+}
+/* category :  */
+.gantt-row.person-row.pv-row .gantt-track .bar.person-bar.sec {
+  border-left: 2px solid #3D63FF;
+  color: #3D63FF;
+  background: #F0F3FF;
+}
+/*  ategory :  */
+.gantt-row.person-row.pv-row .gantt-track .bar.person-bar.uns {
+  border-left: 2px solid #7F22FE;
+  color: #7F22FE;
+  background: #F9F5FF;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* group : person-group ============================== */
+.gantt .person-group {}
+.gantt .person-group .gantt-row.person-row .row-label {
+  padding-left: 20px;
+}
+
+
+
+
+
+
+
+/*  */
+.gantt-track .bar.sec {}
+.gantt-track .bar.uns {}
+.gantt-track .bar.util {}
+
+
+
+.gantt .sec-group .gantt-track .bar.person-bar.moved,
+.gantt .uns-group .gantt-track .bar.person-bar.moved,
+.gantt .util-group .gantt-track .bar.person-bar.moved,
+.gantt .support-group .gantt-track .bar.person-bar.moved {}
+
+/*  */
+.gantt .sec-group .gantt-track {}
+.gantt .sec-group .gantt-track .bar .bar-seg {
+  color: #16258F;
+  background: #C2D1FF;
+}
+.gantt .sec-group .gantt-track .bar.person-bar,
+.gantt .sec-group .gantt-track .bar.person-bar.selected,
+.gantt .sec-group .gantt-track .bar.ext-sup-bar {
+  color: #3D63FF;
+  background: #F0F3FF;
+}
+
+/*  */
+.gantt .uns-group .gantt-track {}
+.gantt .uns-group .gantt-track .bar .bar-seg {
+  color: #3F117F;
+  background: #E5D1FF;
+}
+.gantt .uns-group .gantt-track .bar.person-bar,
+.gantt .uns-group .gantt-track .bar.person-bar.selected,
+.gantt .uns-group .gantt-track .bar.ext-sup-bar {
+  color: #7F22FE;
+  background: #F9F5FF;
+}
+
+/*  */
+.gantt .util-group .gantt-track {}
+.gantt .util-group .gantt-track .bar .bar-seg {
+  color: #4C3814;
+  background: #FFE2AB;
+}
+.gantt .util-group .gantt-track .bar.person-bar,
+.gantt .util-group .gantt-track .bar.person-bar.selected,
+.gantt .util-group .gantt-track .bar.ext-sup-bar {
+  color: #DD9F28;
+  background: #FFFCF4;
+}
+
+/*  */
+.gantt .support-group {}
+.gantt .support-group .gantt-track .bar.person-bar,
+.gantt .support-group .gantt-track .bar.person-bar.selected,
+.gantt .support-group .gantt-track .bar.ext-sup-bar {
+  color: #005CFF;
+  background: #F0F6FF;
+}
+
+/*  */
+.gantt .bench-group .gantt-row.proj-row {
+  background-color: #F5F7F9;
+}
+
+/*  */
+.gantt .leave-group .gantt-row.proj-row {
+  background-color: #F5F7F9;
+}
+.gantt-section.k-idle .gantt-scroll {
+  max-height: 260px;
+  border: none;
+}
+.gantt-section.k-idle .gantt-row.proj-row .row-label {
+  padding: var(--gantt-grid-padding);
+}
+.gantt-section.k-idle .gantt-row.proj-row .gantt-track-wrap {
+  margin-right: 6px;
+}
+
+.gantt .pv-team-group {}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================================== 
+  - 인력별 보기
+================================================== */
+
+/* 인력 프로젝트 ============================== */
+.gantt-person {}
+.gantt-person .proj-group {
+  border-bottom: 1px solid #E2E6EC;
+}
+.gantt-person .proj-group:last-child {
+  border-bottom: none;
+}
+
+.gantt-person .gantt-scroll .person-row {
+}
+/* 인력별 보기 — 한 사람 = 한 묶음. 묶음 안에는 선을 두지 않고 사람 사이에만 선을 둔다 */
+.gantt-person .person-row {}
+.gantt-person .person-row .gantt-track {}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================================== 
+  - popover
+================================================== */
+
+/* gantt-popover ============================== */
+.gantt-popover {
+  display: none;
+}
+.gantt-popover.open {
+  position: fixed;
+  z-index: 910;
+  display: flex;
+  flex-direction: column;
+  width: 386px;
+  padding: 12px;
+  border-radius: 12px;
+  color: #2B313D;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  background: #FFF;
+}
+
+/* gantt-popover / layout ========== */
+.gantt-popover-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 8px;
+}
+
+/*  */
+.gantt-popover-header .dl-list {
+  display: flex;
+  align-items: center;
+  color: #808FAD;
+}
+.gantt-popover-header .dl-list .dl-list-col {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gantt-popover-header .dl-list .dl-list-col + .dl-list-col {}
+.gantt-popover-header .dl-list .dl-list-col + .dl-list-col::before {
+  content: '·';
+  margin: 0 0 0 4px;
+}
+.gantt-popover-header .dl-list .dl-list-col dt {}
+.gantt-popover-header .dl-list .dl-list-col dd {
+  color: #444B59;
+}
+
+/* gantt-popover-header > title area ========== */
+.gantt-popover-title-area {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.gantt-popover-title-area .gantt-popover-title {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+  color: var(--fontColor8);
+}
+
+/* gantt-popover-header > side area ========== */
+.gantt-popover-side-area {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.gantt-popover-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 12px;
+}
+.gantt-popover-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 6px;
+}
+.gantt-popover-footer .buttons {
+  margin-left: auto;
+}
+
+
+
+.gantt-popover .gt-infor-list {
+  border-top: 1px solid #EDF0F3;
+}
+.gantt-popover .gt-infor-list-row {
+  color: #CCD1D7;
+}
+.gantt-popover .gantt-pic.gt-infor-list .gt-infor-list-row .tt-value {}
+.gantt-popover .gantt-psc.gt-infor-list .psc-p {
+  color: #2B313D;
+}
+.gantt-popover .gantt-psc.gt-infor-list .psc-d {
+  color: #808FAD;
+}
+.gantt-popover .gantt-psc.gt-infor-list .psc-m {
+  color: #444B59;
+}
+
+.gantt-popover.person-sched-card {}
+.gantt-popover.person-sched-card .gt-infor-list {
+  border-top: 1px solid #EDF0F3;
+  border-bottom: 1px solid #EDF0F3;
+}
+.gantt-popover.person-sched-card .gt-infor-list-row {
+  border-color: #EDF0F3;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================================== 
+  - tooltip
+================================================== */
+
+/* gantt-tooltip ============================== */
+.gantt-tooltip {
+  /* pointer-events: none; */
+  transition: opacity .12s, transform .12s;
+  transform: translateY(6px);
+  opacity: 0;
+  overflow: hidden;
+  width: 0;
+  height: 0;
+  background: none;
+}
+.gantt-tooltip.open {
+  opacity: 1;
+  overflow: visible;
+  transform: translateY(0);
+  z-index: 900;
+  width: auto;
+  height: auto;
+}
+
+/* gantt-tooltip / type-action ========== */
+.gantt-tooltip.type-action {}
+.gantt-tooltip.type-action .button {
+  box-shadow: 0 8px 30px rgba(16, 24, 40, .28);
+}
+.gantt-tooltip.type-action .button.md {
+  padding: 0 12px;
+  font-size: var(--font14);
+}
+
+/* gantt-tooltip / type-detail ========== */
+.gantt-tooltip.type-detail {
+  width: 270px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #FFF;
+  box-shadow: 0 8px 30px rgba(16, 24, 40, .28);
+  background: #373E4B;
+}
+.gantt-tooltip.type-detail::after {
+  content: '';
+  transform: rotate(45deg);
+  position: absolute;
+  top: -4px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  background: #373E4B;
+}
+
+/* gantt-tooltip / 옵션 ========== */
+/*  */
+.gantt-tooltip.pos-fixed {
+  position: fixed;
+}
+.gantt-tooltip.pos-absolute {
+  position: absolute;
+}
+
+
+/* gantt-tooltip / layout ========== */
+.gantt-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #7C8390;
+}
+.gantt-tooltip-header .tooltip-close {
+  margin-left: auto;
+}
+.gantt-tooltip-body {}
+
+/* gantt-tooltip-header > title area ========== */
+.gantt-th-title-area {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.gantt-th-title-area .title {
+  font-size: var(--font13);
+  font-weight: var(--fontBold);
+}
+
+/* gantt-tooltip-header > side area ========== */
+.gantt-th-side-area {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-left: auto;
+}
+/* close 버튼 */
+.gantt-tooltip .tooltip-close {
+  width: 10px !important;
+  height: 10px !important;
+}
+.gantt-tooltip .tooltip-close::before {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-image: url('/assets/images/Icon/10_close_light.svg');
+}
+
+
+
+/* gt-infor-list ============================== */
+.gt-infor-list {}
+.gt-infor-list-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 0;
+  border-top: 1px solid #444B59;
+  font-size: var(--font11);
+  font-weight: var(--fontNormal);
+  color: #CCD1D7;
+}
+.gt-infor-list-row:first-child {
+  border-top: 0;
+}
+
+/* gt-infor-list : gantt-hp ========== */
+.gantt-hp.gt-infor-list {}
+.gantt-hp.gt-infor-list .gt-infor-list-row {
+  align-items: baseline;
+}
+.gantt-hp.gt-infor-list .badge {
+  flex: none;
+  justify-content: center;
+  min-width: 52px;
+}
+.gantt-hp.gt-infor-list .def {}
+
+/* gt-infor-list : gantt-pic ========== */
+.gantt-pic.gt-infor-list {}
+.gantt-pic.gt-infor-list .gt-infor-list-row {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.gantt-pic.gt-infor-list .gt-infor-list-row .tt-label {
+  white-space: nowrap;
+}
+.gantt-pic.gt-infor-list .gt-infor-list-row .tt-value {
+  color: #E4E7EB;
+  text-align: right;
+}
+
+/* gt-infor-list : gantt-psc ========== */
+.gantt-psc.gt-infor-list {}
+.gantt-psc.gt-infor-list .badge {
+  flex: none;
+  justify-content: center;
+}
+.gantt-psc.gt-infor-list .psc-p {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  color: #CCD1D7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gantt-psc.gt-infor-list .psc-d {
+  flex: none;
+  color: #7C8390;
+  white-space: nowrap;
+}
+.gantt-psc.gt-infor-list .psc-m {
+  flex: none;
+  min-width: 46px;
+  color: #EDF0F3;
+  white-space: nowrap;
+  text-align: right;
+}
+
+
+
+/* gantt-tooltip : person-sched-card ============================== */
+.gantt-tooltip.person-sched-card {}
+.gantt-tooltip.person-sched-card::after {
+  content: none;
+}
+
+.gantt-tooltip.person-sched-card .gantt-tooltip-header .dl-list {
+  display: flex;
+  align-items: center;
+  color: #7C8390;
+}
+.gantt-tooltip.person-sched-card .gantt-tooltip-header .dl-list .dl-list-col {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gantt-tooltip.person-sched-card .gantt-tooltip-header .dl-list .dl-list-col + .dl-list-col {}
+.gantt-tooltip.person-sched-card .gantt-tooltip-header .dl-list .dl-list-col + .dl-list-col::before {
+  content: '·';
+  margin: 0 0 0 4px;
+}
+.gantt-tooltip.person-sched-card .gantt-tooltip-header .dl-list .dl-list-col dt {}
+.gantt-tooltip.person-sched-card .gantt-tooltip-header .dl-list .dl-list-col dd {
+  color: #CCD1D7;
+}
+
+
+
+/* gantt-tooltip : project-infor-card ============================== */
+.gantt-tooltip.project-infor-card {}
+.gantt-tooltip.project-infor-card .gantt-tooltip-header {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 2px;
+}
+.gantt-tooltip.project-infor-card .gantt-th-side-area {
+  flex: none;
+  justify-content: flex-start;
+  margin-left: initial;
+  width: 100%;
+}
+.gantt-tooltip.project-infor-card .gantt-th-side-area .code {
+  font-size: var(--font11);
+  font-weight: var(--fontThin);
+  color: #7C8390;
+}
+
+
+
+/* gantt-tooltip : gantt-help-pop ============================== */
+.gantt-tooltip.gantt-help-pop {}
+.gantt-tooltip.gantt-help-pop .gantt-tooltip-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.gantt-tooltip.gantt-help-pop .gantt-th-side-area .text {
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+}
+.gantt-tooltip.gantt-help-pop .gantt-th-side-area .text b {
+  font-weight: var(--fontNormal);
+}
+
+
+
+
+
+/* ============================================================
+  # 목업 스타일
+    - 아래 스타일 속성은
+    - 퍼블에서는 사용 안되지만 목업에서 사용된 스타일 중 
+    - 필요할지도 모를 스타일을 만약을 대비해 남겨 둠
+============================================================ */
+
+.gantt {
+  --ink-900: #101828;
+  --ink-500: #667085;
+  --ink-400: #98A2B3;
+
+  --line: #E4E7EC;
+  --line-soft: #EEF1F5;
+
+  --blue-600: #2F5FE0;
+  --blue-100: #E6ECFF;
+
+  --shadow-md: 0 2px 8px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+}
+
+
+
+/* ============================== */
+
+body.week-past .gantt#personGantt .pv-off-bar,
+body.week-past .gantt#personGantt .pv-plabel.off {
+  display: none;
+}
+/* 과거 주차 = 읽기 전용 — 드래그·편집 진입점을 모두 막는다 */
+body.week-past .gantt .bar.person-bar,
+body.week-past .gantt .bar.tbd-bar,
+body.week-past .gantt .bar.bench-bar,
+body.week-past .gantt .gantt-track {
+  cursor: default !important;
+}
+body.week-past .gantt .person-edit-btn,
+body.week-past .gantt .planb-chip,
+body.week-past .gantt .brchg-io,
+body.week-past .gantt .gantt-actions {
+  pointer-events: none;
+  opacity: .45;
+}
+
+
+
+
+/* ============================== */
+
+.gantt [hidden] {
+  display: none !important;
+}
+.gantt .proj-group.team-hidden {
+  display: none;
+}
+/* TBD 있는 프로젝트만 보기 — 화면 필터라 합계·BR 수치는 그대로 둔다 */
+.gantt .proj-group.tbd-hidden {
+  display: none;
+}
+.gantt .gantt-section-head.tbd-hidden {
+  display: none;
+}
+/* 인력별 보기에서는 프로젝트 필터가 뜻이 없어 감춘다 — 보기 토글이 오른쪽 끝을 잡는다 */
+.gantt .gantt-team-tabs.person-mode .tbd-only-toggle {
+  display: none;
+}
+/* (1) 인력 배치 영역이 시뮬레이션 화면으로 옮겨가 메인의 배정 체크 버튼은 제거 */
+.gantt#projectGantt .proj-row .assign-btn {
+  display: none;
+}
+/* (2) 인원 부족은 라벨 배지 대신 그 달의 셀 안에 직접 표시 */
+.gantt#projectGantt .warn-badge {
+  display: none;
+}
+.gantt .proj-group.section-hidden {
+  display: none;
+}
+/* 인력 지원은 그룹 머리글이 곧 그 항목이라, 안쪽 "인력 지원" 행을 한 단계 걷어낸다 */
+.gantt .proj-group.support-group.as-project > .proj-row {
+  display: none;
+}
+.gantt .proj-group.support-group.as-project > .person-rows {
+  display: block;
+}
+.gantt .gantt-section-head.team-hidden {
+  display: none;
+}
+@media (max-width:1080px) {
+  .gantt-move-hint {
+    display: none;
+  }
+}
+
+
+
+/* ============================== */
+/* 
+  해상도 대응 — 왼쪽 프로젝트 리스트 열은 고정하고 월 컬럼만 가로로 스크롤.
+  헤더 / 본문 / 대기·휴직 / 하단 가로 스크롤바를 각각의 스크롤 영역으로 두고 JS로 위치를 맞춤
+*/
+.gantt-hscroll {}
+.gantt-hscroll::-webkit-scrollbar {
+  display: none;
+}
+.gantt-hbar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 10px;
+  margin-top: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-400) var(--line-soft);
+}
+.gantt-hbar::-webkit-scrollbar {
+  height: 8px;
+}
+.gantt-hbar::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--line-soft);
+}
+.gantt-hbar::-webkit-scrollbar-thumb {
+  background: var(--ink-400);
+  border-radius: 999px;
+}
+.gantt-hbar::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-500);
+}
+/* 가로 스크롤이 필요 없을 때도 자리는 그대로 둬서 표 전체 높이가 흔들리지 않게 함 */
+.gantt-hbar.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+.gantt-hbar-inner {
+  height: 1px;
+  min-width: var(--gantt-min-w);
+}
+
+/* 총원 행 상단부터 8개 행 스크롤 영역 끝까지 이어지는 커스텀 스크롤바 */
+.gantt .custom-scrollbar-track {
+  position: absolute;
+  right: 4px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  z-index: 5;
+}
+.gantt .custom-scrollbar-thumb {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--ink-400);
+  cursor: pointer;
+  transition: background .12s;
+}
+.gantt .custom-scrollbar-thumb:hover,
+.gantt .custom-scrollbar-thumb.dragging {
+  background: var(--ink-500);
+}
+
+
+
+/* ============================== */
+.gantt .connector-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+/* (10) 대쉬선을 켜면 선택한 사람이 참여한 프로젝트만 색을 유지하고 나머지는 눈에 띄지 않게 회색 처리 */
+.gantt.connector-focus .bar:not(.connector-active),
+.gantt.connector-focus .cat-pill,
+.gantt.connector-focus .cat-bar {
+  filter: grayscale(1);
+  opacity: .28;
+  transition: opacity .15s, filter .15s;
+}
+
+/* TBD 행의 역할 배지·라벨도 같이 눈에 띄지 않게 */
+.gantt.connector-focus .bar.connector-active {
+  filter: none;
+  opacity: 1;
+}
+.gantt.connector-focus .proj-group:not(.category-group) .row-label {
+  opacity: .55;
+}
+.gantt.connector-focus .person-row.selected .row-label,
+.gantt.connector-focus .person-row.connector-hit .row-label {
+  opacity: 1;
+}
+.gantt .connector-path {
+  fill: none;
+  stroke: var(--blue-600);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+.gantt .connector-dot {
+  fill: var(--blue-600);
+}
+
+
+
+/* ============================== */
+/* 드래그 중 — 접혀 있는 프로젝트의 TBD 자리를 드롭 지점으로 열어 준다 */
+body.gantt-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+body.gantt-dragging .gantt .tbd-row.drop-far .bar.tbd-bar {
+  opacity: .55;
+}
+
+/* 드래그로 고른 기간 */
+.gantt .drag-sel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: rgba(247, 178, 103, .42);
+  box-shadow: inset 0 0 0 2px #DC6803;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: #7A3A02;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* (6) 들어갈 영역 미리보기 */
+.gantt .drop-preview {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 5px;
+  background: rgba(47, 95, 224, .22);
+  border: 2px dashed var(--blue-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.gantt .drop-preview span {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--blue-600);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+.gantt .drag-ghost {
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  background: var(--ink-900);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+.gantt .tbd-row.drop-ok .bar.tbd-bar {
+  border-color: #2F5FE0;
+  background: repeating-linear-gradient(45deg, #DCE8FF, #DCE8FF 5px, #F2F6FF 5px, #F2F6FF 10px);
+}
+.gantt .tbd-row.drop-ok .row-label {
+  background: #F2F6FF;
+  border-radius: 8px;
+}
+.gantt .tbd-row.drop-hover .bar.tbd-bar {
+  border-style: solid;
+  box-shadow: 0 0 0 2px var(--blue-600) inset;
+  background: repeating-linear-gradient(45deg, #BDD3FF, #BDD3FF 5px, #E4EDFF 5px, #E4EDFF 10px);
+}
+.gantt .tbd-row.drop-hover .row-label {
+  background: var(--blue-100);
+  border-radius: 8px;
+}
+
+/* 접혀 있는 프로젝트는 화면이 밀리지 않도록 프로젝트 행 자체를 드롭 지점으로 쓴다 */
+/* TBD 자리를 끌 때, 같은 프로젝트 안에서 그 기간이 비어 있는 인력 행 */
+.gantt .person-row.drop-ok:not(.tbd-row) .row-label {
+  background: #F2F6FF;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #B9CDFF;
+}
+.gantt .person-row.drop-ok:not(.tbd-row) .gantt-track {
+  box-shadow: inset 0 0 0 1px #B9CDFF;
+  border-radius: 4px;
+}
+.gantt .person-row.drop-hover:not(.tbd-row) .row-label {
+  background: var(--blue-100);
+  box-shadow: inset 0 0 0 2px var(--blue-600);
+  border-radius: 8px;
+}
+.gantt .person-row.drop-hover:not(.tbd-row) .gantt-track {
+  box-shadow: inset 0 0 0 2px rgba(47, 95, 224, .45);
+  border-radius: 4px;
+}
+.gantt .person-row.drop-bad:not(.tbd-row) .row-label {
+  background: #FEF3F2;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #FDA29B;
+}
+.gantt .person-row.drop-bad:not(.tbd-row) {
+  opacity: .7;
+}
+.gantt .proj-row.drop-ok .row-label {
+  background: #F2F6FF;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #B9CDFF;
+}
+.gantt .proj-row.drop-ok .gantt-track::after {
+  content: 'TBD 자리 있음';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--blue-600);
+  background: #EAF0FF;
+  border-radius: 999px;
+  padding: 2px 7px;
+  pointer-events: none;
+}
+.gantt .proj-row.drop-hover .row-label {
+  background: var(--blue-100);
+  box-shadow: inset 0 0 0 2px var(--blue-600);
+  border-radius: 8px;
+}
+.gantt .proj-row.drop-hover .gantt-track {
+  box-shadow: inset 0 0 0 2px rgba(47, 95, 224, .45);
+}
+
+
+
+/* ============================== */
+/*  */
+.gantt-team-empty {
+  padding: 40px 16px;
+  text-align: center;
+}
+
+/*  */
+.gantt .tbd-row.await-move .bar.tbd-bar {
+  animation: tbdPulse 1s ease-in-out 2;
+}
+
+@keyframes tbdPulse {
+  0%,
+  100% {
+    box-shadow: none;
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(47, 95, 224, .35) inset;
+  }
+}
+

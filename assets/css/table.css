@@ -1,0 +1,953 @@
+
+/* table ============================== */
+
+/* wrapper ========== */
+.tables {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tables .tableHeader {
+  margin-bottom: 8px;
+}
+.tables .tableHeader .cmnHeaderTitle {
+  font-size: var(--font14);
+}
+.tables .tableFooter {
+  margin-top: 8px;
+}
+
+/* tables / option / scroll */
+.tables.scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/*  */
+.tables .table ~ .setItemSelected {
+  margin-top: 10px;
+}
+.tables .nodataBox.typeNodata {
+  height: 100%;
+}
+.tables tr .button {
+  vertical-align: 1px;
+}
+
+/* table ============================== */
+
+/* ========== */
+.table.tdAlignTop tbody th,
+.table.tdAlignTop tbody td {
+  vertical-align: top;
+}
+
+/* ========== */
+.table .pV0 {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.table .pSm {
+  padding: 6px;
+}
+.table .pVSm {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.table .pHSm {
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+/*  */
+.table.data th > span .badge,
+.table.data td > span .badge {
+  margin-top: -1px;
+  vertical-align: middle;
+}
+.table.data .button.transparent {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.table.data .textIcon.roleA {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.table.data .textBold {
+  font-weight: var(--fontBold);
+  color: var(--fontColor7);
+}
+.table.data .tal {
+  padding-left: 16px;
+}
+.ellipsisWrap {
+  display: flex;
+  align-items: center;
+}
+.ellipsisWrap .ellipsis {
+  flex: 1;
+  overflow: hidden;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 스타일 / 공통 ============================== */
+.table {
+  border-collapse: separate;
+  width: 100%;
+}
+.table thead tr th:first-child,
+.table tbody tr th:first-child,
+.table tbody tr td:first-child,
+.table tfoot tr th:first-child,
+.table tfoot tr td:first-child {
+  border-left: none !important;
+}
+.table thead tr th:last-child,
+.table tbody tr th:last-child,
+.table tbody tr td:last-child,
+.table tfoot tr th:last-child,
+.table tfoot tr td:last-child {
+  border-right: none !important;
+}
+.table thead th {
+  height: 28px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--table-border-color-th);
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+  text-align: center;
+  vertical-align: middle;
+  background: #E4E7EB;
+}
+
+.table tbody th,
+.table tbody td,
+.table tfoot th,
+.table tfoot td {
+  height: 36px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--table-border-color);
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+  text-align: center;
+  vertical-align: middle;
+  background-color: #ffffff;
+}
+
+/* 스타일 / type2 ============================== */
+.table.type2 {}
+.table.type2 tbody th,
+.table.type2 tbody td {
+  padding: 12px 8px;
+}
+
+/* 스타일 / sm ============================== */
+.table.sm {
+  border-collapse: collapse;
+}
+.table.sm thead th {
+  padding: 4px;
+}
+.table.sm tbody th,
+.table.sm tbody td {
+  padding: 8px 4px;
+  border: 1px solid var(--table-border-color);
+}
+
+/* table / option : stripe */
+.table.stripe tbody tr:nth-child(even) th,
+.table.stripe tbody tr:nth-child(even) td {
+  background-color: var(--bg-color-1);
+}
+.table.stripe tbody th.noStripe,
+.table.stripe tbody td.noStripe {
+  background-color: #FFF !important;
+}
+
+/* table / option : thBorder */
+.table.thBorder thead th:not(:last-child) {
+  border-right: 1px solid var(--table-border-color-th);
+}
+
+/* table / option : border */
+.table.border tbody th:not(:last-child),
+.table.border tbody td:not(:last-child) {
+  border-right: 1px solid var(--table-border-color);
+}
+
+
+
+
+
+
+
+
+/* 상태 / tr */
+.table tr.isClickable {
+  cursor: pointer;
+}
+.table tr.isDisabled {
+  opacity: 0.6;
+}
+.table tr.isSelected th,
+.table tr.isSelected td {
+  background-color: var(--bg-color-1);
+}
+
+/* tooltip / isActive / 스크립트에서 사용 */
+.table th.isTooltipActive,
+.table td.isTooltipActive {
+  cursor: pointer;
+  background-color: #6684FF14 !important;
+}
+
+/* cell option : click */
+.table td.isClickable {
+  cursor: pointer;
+}
+.table td.isClickable:hover {}
+/* cell option : hover */
+.table td.isHoverable:hover {
+  cursor: pointer;
+  background-color: rgba(102, 132, 255, 0.08);
+}
+
+
+
+
+/* cell option : bg1 */
+.table thead th.bg1 {
+  background-color: #CCD1D7 !important;
+}
+
+/* cell option : border-right */
+.table thead th.borderRight {
+  border-right: 1px solid var(--table-border-color-th) !important;
+}
+.table thead th.borderLeft {
+  border-left: 1px solid var(--table-border-color-th) !important;
+}
+
+
+.table tbody th.borderRight,
+.table tbody td.borderRight {
+  border-right: 1px solid var(--table-border-color) !important;
+}
+.table tbody th.borderLeft,
+.table tbody td.borderLeft {
+  border-left: 1px solid var(--table-border-color) !important;
+}
+
+.table .ellipsis {
+  overflow: hidden;
+  display: block !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* table / board ========== */
+.table.board {}
+.table.board tbody th,
+.table.board tbody td,
+.table.board tfoot th,
+.table.board tfoot td {
+  height: 40px;
+}
+.table.board tr.isFixed {}
+.table.board tr.isFixed th,
+.table.board tr.isFixed td {
+  background-color: rgba(102, 132, 255, 0.06);
+}
+.table.board tr.isFixed .title {}
+.table.board tr.isFixed .title::before {
+  content: '';
+  display: inline-flex;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  background: url('/assets/images/Icon/board_pin.png') no-repeat center / contain;
+}
+
+.tableFooter.board {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+}
+.tableFooter.board .leftArea {}
+.tableFooter.board .rigtArea {
+  margin-left: auto;
+}
+.paginateWrapper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.paginateWrapper .pageStatus {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.paginateWrapper .pageStatus .item {
+  font-size: var(--font12);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+}
+.paginateWrapper .pageStatus .item::after {
+  content: '/';
+  margin: 0 2px;
+  color: #808FAD;
+}
+.paginateWrapper .pageStatus .item:last-child {}
+.paginateWrapper .pageStatus .item:last-child::after {
+  content: none;
+}
+.paginateWrapper .pageStatus .item.current {}
+.paginateWrapper .pageStatus .item.total {}
+/*  */
+.paginateWrapper .paginate {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.paginateWrapper .paginate .button.iconOnly {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+}
+.paginateWrapper .paginate .button.iconOnly::before {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-size: auto 8px;
+  background-position: center;
+  background-image: url('/assets/images/Icon/board_paginate_prev.svg');
+}
+.paginateWrapper .paginate .button.iconOnly:disabled::before {
+  background-image: url('/assets/images/Icon/board_paginate_prev_disabled.svg');
+}
+.paginateWrapper .paginate .button.iconOnly.paginatePrev::before {
+  
+}
+.paginateWrapper .paginate .button.iconOnly.paginateNext::before {
+  transform: rotate(180deg);
+}
+.paginateWrapper .paginate .pageList {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0 8px;
+}
+.paginateWrapper .paginate .pageList > li {
+  font-size: var(--font12);
+  color: var(--fontColor5);
+}
+.paginateWrapper .paginate .pageList > li button {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: none;
+  color: inherit;
+  background: none;
+}
+.paginateWrapper .paginate .pageList > li button.isCurrent {
+  font-weight: var(--fontBold);
+  color: #3D63FF;
+  background-color: #E0E7FF;
+}
+
+
+
+
+
+/*  */
+.table .infoMemberBasic {
+  margin: 1px 0;
+}
+
+/* table / basic ========== */
+.table.basic {}
+.table.basic tbody th,
+.table.basic tbody td,
+.table.basic tfoot th,
+.table.basic tfoot td {
+  
+}
+/*  */
+.table.basic tfoot.tFootType1 {}
+.table.basic tfoot.tFootType1 td {
+  background-color: #F0F6FF;
+}
+.table.basic tfoot.tFootType1 tr:last-child td {
+  border-bottom: 0;
+}
+.table.basic tfoot.tFootType1 td.tar {
+  padding-right: 16px;
+}
+.textTotalInfor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+}
+.textTotalInfor strong {
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+}
+
+
+/*  */
+.table.basic td.isAvailable {background-color:#F9FAFC !important;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* table / data ========== */
+.table.data {
+  table-layout: fixed;
+}
+.table.data thead th,
+.table.data thead td {
+  font-weight: var(--fontThin);
+}
+.table.data tbody th,
+.table.data tbody td,
+.table.data tfoot th,
+.table.data tfoot td {
+  font-weight: var(--fontThin);
+}
+.table.data thead th > span.colInner {}
+.table.data thead th > span,
+.table.data thead td > span,
+.table.data tbody th > span,
+.table.data tbody td > span,
+.table.data tfoot th > span,
+.table.data tfoot td > span {
+  overflow: hidden;
+  position: relative;
+  display: block;
+  width: 100%;
+  /* min-height :100%; */
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* 
+  .colInner 는 기본적으로 한줄만 보이게 작업되어 있어서
+  두줄 이상의 컨텐츠가 있을 경우 wrapper 가 필요함.
+  별도의 wrappter가 있지 않은 경우 아래 클래스 사용 함.
+ */
+.table.data .columnBox {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/*  */
+.table.data .invalidBox {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.table.data .invalidBox.assignOver {
+  align-items: center;
+  gap: 2px;
+}
+.table.data .invalidBox.assignOver .itemGroupA > .item::after {
+  height: 8px;
+  margin: 0 4px 0 0;
+}
+.table.data .invalidBox.assignOver.isEmpty {
+  color: var(--fontColor4);
+}
+
+
+
+
+
+
+
+
+/* data / 상태 ============================== */
+
+/* 계획비, 전년비, 전월비 ========== */
+/* 세가지 스타일이 원래는 달랐지만 통일 됨 */
+/* 계획비 */
+.table.data td.isPlan.case1 {
+  /* color: #004ED6;
+  background-color: #FFF; */
+  color: #D52525;
+  background-color: #FFF;
+}
+.table.data td.isPlan.case2 {
+  /* color: #003EAB;
+  background-color: #C2DAFF; */
+  color: #B81C1C;
+  background-color: #FDD8D8;
+}
+.table.data td.isPlan.case3 {
+  /* color: #001842;
+  background-color: #99C1FF; */
+  color: #6B0D0D;
+  background-color: #FBAEAE;
+}
+/* 전년비 */
+.table.data td.isLastYear.case1 {
+  color: #D52525;
+  background-color: #FFF;
+}
+.table.data td.isLastYear.case2 {
+  color: #B81C1C;
+  background-color: #FDD8D8;
+}
+.table.data td.isLastYear.case3 {
+  color: #6B0D0D;
+  background-color: #FBAEAE;
+}
+/* 전월비 */
+.table.data td.isLastMonth.case1 {
+  /* color: #B58222;
+  background-color: #FFF; */
+  color: #D52525;
+  background-color: #FFF;
+}
+.table.data td.isLastMonth.case2 {
+  /* color: #4C3814;
+  background-color: #FFF1D5; */
+  color: #B81C1C;
+  background-color: #FDD8D8;
+}
+.table.data td.isLastMonth.case3 {
+  /* color: #4C3814;
+  background-color: #FFE2AB; */
+  color: #6B0D0D;
+  background-color: #FBAEAE;
+}
+
+/*  ========== */
+/* 상태 : 실적 / 누적 실적 */
+.table.data td.isPerformance {
+  color: #ABB1BB;
+  font-weight: var(--fontNormal);
+  background-color: var(--bg-color-1);
+}
+.table.data td.isPerformance .textBold {
+  color: inherit
+}
+/* 상태 : 추정 / 전체 추정 실적 달성 */
+.table.data td.isEstimate {}
+/* 상태 : 경고 / 전체 추정 실적 미달 */
+.table.data td.isWarning {
+  font-weight: var(--fontNormal);
+  color: #D52525;
+  cursor: pointer;
+  background-color: #FEEDED;
+}
+/* 상태 : 주의 / 하위 부서 추정 실적 미달 */
+.table.data td.isCaution {
+  cursor: pointer;
+}
+.table.data td.isCaution span::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FF7300;
+}
+/* 선택 */
+.table.data td.isActive {
+  border: 2px solid #6684FF !important;
+}
+
+/* table / type : data / 상태 ========== */
+.table.data tbody tr.isRowAdd th,
+.table.data tbody tr.isRowAdd td,
+.table.data.stripe tbody tr.isRowAdd th,
+.table.data.stripe tbody tr.isRowAdd td {
+  background-color: #FFFCF4;
+}
+.table.data tbody tr.isRowDelete th,
+.table.data tbody tr.isRowDelete td,
+.table.data.stripe tbody tr.isRowDelete th,
+.table.data.stripe tbody tr.isRowDelete td {
+  background-color: #FEEDED;
+}
+.table.data tbody tr.isRowModify th,
+.table.data tbody tr.isRowModify td,
+.table.data.stripe tbody tr.isRowModify th,
+.table.data.stripe tbody tr.isRowModify td {
+  background-color: #F0F3FF;
+}
+/*  */
+.table.data tbody tr.isAiAssign th,
+.table.data tbody tr.isAiAssign td,
+.table.data.stripe tbody tr.isAiAssign th,
+.table.data.stripe tbody tr.isAiAssign td {
+  background-color: #F0F3FF;
+}
+/* 투입불가 */
+.table.data tbody tr.isUnavailableAssign th,
+.table.data tbody tr.isUnavailableAssign td,
+.table.data.stripe tbody tr.isUnavailableAssign th,
+.table.data.stripe tbody tr.isUnavailableAssign td {
+  background-color: #FFF7F7;
+}
+/* 보는중 (불러오기) */
+.table.data tbody tr.isWatching th,
+.table.data tbody tr.isWatching td {
+  background-color: #F6F8FF;
+}
+
+/* ========== */
+.table.data tbody.total th,
+.table.data tbody.total td {
+  background-color: #F3F5F7;
+}
+
+.table.data .th1 .button.iconPre.buttonAccordion {
+  gap: 0;
+  height: 20px;
+  padding: 0;
+}
+.table.data .th1 .button.iconPre.buttonAccordion::before {
+  width: 10px;
+  height: 10px;
+  background-size: 10px;
+}
+
+.table.data tbody th.th1 {
+  font-weight: var(--fontNormal);
+  color: #101828;
+}
+.table.data thead th[role='button'] {}
+.table.data thead th[role='button'].isSelected {
+  background-color: #d8deec;
+}
+.table.data tbody td.isSelected {}
+.table.data tbody td.isSelected .valueIndex {
+  color: #3D63FF;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* table / total ========== */
+.table.data.total {}
+.table.data.total thead tr th {
+  font-size: var(--font11);
+  background-color: #F0F6FF;
+}
+.table.data.total tbody th,
+.table.data.total tbody td {
+  border: none;
+}
+.table.data.total tbody + tbody th,
+.table.data.total tbody + tbody td {
+  border-top: 1px solid #EDF0F3;
+}
+.table.data.total tfoot th,
+.table.data.total tfoot td {
+  border-top: 1px solid #C2D1FF;
+}
+.table.data.total tfoot.total .fontPrimary {
+  color: #2136BF !important;
+}
+.table.data.total tr.bg th,
+.table.data.total tr.bg td {
+  background-color: var(--bg-color-1);
+}
+.table.data.total:not(.border) tr.bg th,
+.table.data.total:not(.border) tr.bg td {
+  border-top: 1px solid #FFF;
+}
+
+/* table / option ============================== */
+
+/* table / wrapper / container */
+.scrollContainer {
+  overflow: hidden;
+}
+/* table / wrapper / drag scroll */
+.tablesScrollX {
+  user-select: none;
+  overflow-x: auto;
+  cursor: grab;
+  padding-bottom: 4px;
+}
+.tablesScrollX:active {
+  cursor: grabbing;
+}
+.tablesScrollX .table {
+  table-layout: fixed;
+}
+
+
+
+/* 스크롤시 특정 cell 고정  */
+.tablesScrollX .table .fixedCell {
+  position: sticky;
+  z-index: 9;
+}
+.tablesScrollX .table .fixedCell.left1 {
+  left: 0;
+}
+.tablesScrollX .table .fixedCell.right1 {
+  right: 0;
+}
+.tablesScrollX .table.border th:has(+ .rightFirst),
+.tablesScrollX .table.border td:has(+ .rightFirst) {
+  border-right: 0 !important;
+}
+
+/* depth ========== */
+.table.data tbody .cellDepth1,
+.table.data tbody .cellDepth2,
+.table.data tbody .cellDepth3 {
+  font-size: inherit;
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+  text-align: left;
+}
+.table.data tbody .fixedCell.cellDepth1 {
+  padding-left: 8px;
+}
+.table.data tbody .fixedCell.cellDepth2 {
+  padding-left: 20px;
+}
+.table.data tbody .fixedCell.cellDepth3 {
+  padding-left: 44px;
+}
+
+/* accordion 버튼, th ========== */
+
+/* 묶음 : accortion outter / 뎁스에 의한 들여쓰기가 발생하는 ========== */
+/* 버튼 : 뎁스를 가지는 */
+.table.data .button.transparent.md.accordionDepthButton {
+  padding-right: 0;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: #2B313D;
+}
+/* th : 하위 메뉴 / 들여쓰기 영향 안받는 */
+.table.data .accordionDepthLabel.case1 {
+  padding-left: 8px;
+  font-weight: var(--fontNormal);
+  color: var(--fontColor9);
+  text-align: left;
+}
+/* th : 하위 메뉴 : 텍스트 정렬 맞춤, 하위에 속한 듯하게 보이도록 */
+.table.data th.accordionDepthLabel.case2,
+.table.data td.accordionDepthLabel.case2 {
+  padding-left: 28px;
+  color: var(--fontColor7);
+  text-align: left;
+}
+
+
+/* 묶음 : accortion inner / depth 와 상관 없는 ========== */
+/* 버튼 */
+.table.data .button.transparent.md.accordionNoDepthButton {
+  padding-left: 0;
+  font-weight: var(--fontNormal);
+  color: #101828;
+}
+/* th : 하위 메뉴 : 텍스트 정렬 맞춤, 하위에 속한 듯하게 보이도록 */
+.table.data th.accordionNoDepthLabel.case2 {
+  padding-left: 24px;
+  font-weight: var(--fontThin);
+  color: #444B59;
+  text-align: left;
+}
+
+
+
+/* table > accordion / type : trAccordion ========== */
+.table tbody tr.trAccordionHeader.bg th,
+.table tbody tr.trAccordionHeader.bg td {
+  text-align: left;
+  background-color: #F3F5F7;
+}
+tr.trAccordionBody {
+  display: none;
+}
+/* accordion / 활성 */
+tr.trAccordionHeader.isActive td {
+  border-bottom: none;
+}
+tr.trAccordionBody.isActive {
+  display: table-row;
+}
+
+/* table > accordion / type : accordionTr ========== */
+.table .accordionTrHeader {}
+
+.table .accordionTrHeader > tr > th,
+.table .accordionTrHeader > tr > td,
+.table .accordionTrFooter > tr > th,
+.table .accordionTrFooter > tr > td {
+  border-bottom: none;
+  background-color: #F3F5F7;
+}
+.table .accordionTrHeaderInner,
+.table .accordionTrFooterInner {
+  display: flex;
+  flex-direction: column;
+}
+.table .accordionTrHeaderInner > .row,
+.table .accordionTrFooterInner > .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.table .accordionTrHeaderInner .dlist.type4 > .row {
+  gap: 4px;
+}
+
+.table .accordionTrHeader.depth1 .accordionTrHeaderInner {}
+.table .accordionTrHeader.depth2 .accordionTrHeaderInner {
+  padding-left: 10px;
+}
+.table .accordionTrHeader.depth3 .accordionTrHeaderInner {
+  padding-left: 20px;
+}
+.table .accordionTrHeader.depth4 .accordionTrHeaderInner {
+  padding-left: 30px;
+}
+.table .accordionTrHeader.depth5 .accordionTrHeaderInner {
+  padding-left: 40px;
+}
+.table .accordionTrHeaderTitle,
+.table .accordionTrFooterTitle {
+  padding-left: 5px;
+  font-size: var(--font12);
+  font-weight: var(--fontBold);
+  color: var(--fontColor7);
+}
+/* accordionTrBody */
+.table .accordionTrBody {}
+.table .accordionTrBody tr:first-child th,
+.table .accordionTrBody tr:first-child td {
+  /* border-top: none; 이 값이 들어가면 cell 선택된 isAcitve 의 border 값이 안먹음 */
+}
+.table .accordionTrBody.isExpand {
+  display: table-row-group;
+}
+.table .accordionTrBody.isCollapse {
+  display: none;
+}
+.table .accordionTrBody > .inner {}
+/* accordionTrFooter */
+.table .accordionTrFooter {}
+.table .accordionTrFooter  > tr > th, 
+.table .accordionTrFooter  > tr > td,
+.table .accordionTrFooter td.isPerformance {
+  background-color: #EDF0F3;
+}
+.table .accordionTrFooter > tr > th,
+.table .accordionTrFooter > tr > td {
+  border-bottom: 1px solid var(--table-border-color-th);
+}
+.table tfoot .accordionTrFooterTitle {
+  color: #2136BF;
+}
+.table tfoot.accordionTrFooter th, 
+.table tfoot.accordionTrFooter td,
+.table tfoot.accordionTrFooter td.isPerformance {
+  font-weight: var(--fontBold);
+  color: #2136BF;
+  background-color: #F0F3FF;
+}
+.table .accordionTrHeader td.isPerformance,
+.table .accordionTrFooter td.isPerformance {
+  background-color: #F3F5F7;
+}
+
+/* tablesScrollX 상속 ========== */
+.tablesScrollX .table .accordionTrHeader th {
+  border-top: none;
+}
+.tablesScrollX .table .accordionTrBody {
+  border-bottom: 1px solid #EDF0F3;
+}

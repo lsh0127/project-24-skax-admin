@@ -1,0 +1,607 @@
+
+.badges {
+  flex: none;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* badge ============================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px 1px;
+  border-radius: var(--border-radius-xs);
+  font-size: var(--font10);
+  font-weight: var(--fontNormal);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* option : size ========== */
+.badge.sm {
+  height: 18px;
+}
+.badge.md {
+  height: 26px !important;
+  font-size: var(--font12) !important;
+}
+.badge.lg {
+  height: 32px;
+}
+.badge.gray {
+  padding: 2px 6px;
+  font-weight: var(--fontNormal);
+  color: #7C8390;;
+  background-color: #F1F3F5;
+}
+
+/* badge / type : 사업단계 ========== */
+.badge.businessStep {
+  height: 22px;
+  padding: 0px 8px;
+  border-radius: 22px;
+  line-height: 22px;
+  color: #004ED6;
+  white-space: nowrap;
+  background-color: #E0EDFF;
+}
+
+/* badge / type : 인력상태 ========== */
+.badge.manState.case1 {
+  color: #9AA1AD;
+  background-color: #E4E7EB;
+}
+.badge.manState.case2 {
+  color: #FFFFFF;
+  background-color: #6684FF;
+}
+.badge.manState.case3 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.manState.case4 {
+  color: #FF7300;
+  background-color: #FFF1E5;
+}
+.badge.manState.case5 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.manState.case6 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.manState.case6[data-tooltip]::after {
+  content: '';
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  background: transparent url('/assets/images/Icon/8_caution_red.png') no-repeat 0 0;
+}
+.badge.manState.case7 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.manState.case8 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.manState.case9 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.manState.case10 {
+  color: #3385FF;
+  background-color: #E0EDFF;
+}
+.badge.manState.case11 {
+  color: #D36114;
+  background-color: #FFF1E5;
+}
+.badge.manState.case12 {
+  color: #7C8390;
+  background-color: #E4E7EB;
+}
+
+/* badge / type : actionItem ========== */
+.badge.actionItem {}
+.badge.actionItem.ai {
+  color: #3D63FF;
+  background-color: #E0E7FF;
+}
+.badge.actionItem.ai::before {
+  content: '';
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('/assets/images/Icon/8_ai.svg');
+}
+.badge.actionItem.snop {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.actionItem.manual {
+  color: #7C8390;;
+  background-color: #F1F3F5;
+}
+
+/* badge / type : 영업단계 ========== */
+.badge.sales {}
+.badge.sales.case1 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.sales.case2 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.sales.case3 {
+  color: #FF7300;
+  background-color: #FFF1E5;
+}
+.badge.sales.case4 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.sales.case5 {
+  color: #3385FF;
+  background-color: #E0EDFF;
+}
+.badge.sales.case6 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+
+/* badge / type : assign ========== */
+.badge.assign.case1 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.assign.case2 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+
+/* badge / type : workState ========== */
+.badge.workState.case1 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.workState.case2 {
+  color: #9AA1AD;
+  background-color: #E4E7EB;
+}
+.badge.workState.case3 {
+  color: #9AA1AD;
+  background-color: #E4E7EB;
+}
+
+/* badge / type : supply ========== */
+.badge.supply.case1 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.supply.case2 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+
+/* badge / type : actionItem2 ========== */
+.badge.actionItem2.case1 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.actionItem2.case2 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.actionItem2.case3 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+
+/* badge / type : actionItem3 ========== */
+.badge.actionItem3.case1 {
+  color: #3D63FF;
+  background-color: #E0E7FF;
+}
+.badge.actionItem3.case1::before {
+  content: '';
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('/assets/images/Icon/8_ai.svg');
+}
+.badge.actionItem3.case2 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.actionItem3.case3 {
+  color: #7C8390;;
+  background-color: #F1F3F5;
+}
+.badge.actionItem3.case4 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.actionItem3.case5 {
+  color: #7C8390;;
+  background-color: #F1F3F5;
+}
+
+/* badge / type : 대무자 ========== */
+.badge.alternate.case1 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+
+/* badge / type : role ========== */
+.badge.role {
+  color: #7C8390;;
+  background-color: #F1F3F5;
+}
+
+/* badge / type : manState2 ========== */
+.badge.manState2 {}
+.badge.manState2.case1 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.manState2.case2 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.manState2.case3 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.manState2.case4 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.manState2.case5 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+/*  */
+.badge.deadline.case1 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.deadline.case2 {
+  color: #7C8390;
+  background-color: #F1F3F5;
+}
+
+/*  */
+.badge.reportStatus {
+  border: 1px solid;
+  background-color: #FFF;
+}
+.badge.reportStatus.case1 {
+  color: #05B088;
+  border-color: #8BE6D2;
+}
+.badge.reportStatus.case2 {
+  color: #F22F2F;
+  border-color: #FBAEAE;
+}
+.badge.reportStatus.case3 {
+  color: #5F6675;
+  border-color: #CCD1D7;
+}
+.badge.snopEtc1.case1 {
+  color: #3385FF;
+  background-color: #E6F1FF;
+}
+.badge.snopEtc1.case2 {
+  border: 1px solid;
+  border-color: #FBAEAE;
+  color: #F22F2F;
+  background-color: #FFF;
+}
+
+/* badge / type : etc ========== */
+.badge.etc.aiRecommend {
+  color: #FFFFFF;
+  background-color: #6684FF;
+}
+.badge.etc.aiRecommend::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: transparent url(/assets/images/Icon/8_ai_white.png) no-repeat center center / 100%;
+}
+.badge.etc.onlyRead {
+  color: var(--fontColor5);
+  background-color: #F1F3F5;
+}
+.badge.etc.waitingCount {
+  color: #3D63FF;
+  background-color: #E0E7FF;
+}
+.badge.etc.yearly {
+  border: 1px solid #99C1FF;
+  color: #005CFF;
+  background-color: #FFF;
+}
+
+
+/* badge / type : cmnCount ========== */
+.badge.cmnCount {
+  height: 18px;
+  padding: 0px 6px;
+  border-radius: var(--border-radius-xs);
+  line-height: 18px;
+  white-space: nowrap;
+  font-size: var(--font10);
+  color: #FFFFFF;
+  background-color: #6684FF;
+}
+
+
+
+/* badgeAi ============================== */
+.badgeAi {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  border-radius: var(--border-radius-xl);
+}
+.badgeAi::before,
+.badgeAi::after {
+  content: '';
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius-xl);
+  /* background: linear-gradient(90deg, #0006F7, #23ACFA, #23ACFA, #0006F7); */
+  background: linear-gradient(90deg, rgb(138, 152, 249), rgb(150, 200, 250), rgb(138, 152, 249));
+}
+.badgeAi > .inner {
+  z-index: 1;
+  background-color: transparent;
+}
+.badgeAi > .inner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: var(--border-radius-xl);
+  background: #FFF;
+}
+.badgeAi .text {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 4px 8px;
+  font-size: var(--font12);
+  font-weight: var(--fontBold);
+  color: #2E4BE6;
+  white-space: nowrap;
+}
+.badgeAi .text.icon::before {
+  width: 12px;
+  height: 12px;
+  margin-right: 2px;
+  background-image: url('/assets/images/Icon/12_ai.svg');
+}
+
+
+
+
+
+
+
+
+
+/* badge / type : 버전 수정 이력 ========== */
+.badge.versionHistory.case1 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.versionHistory.case2 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.versionHistory.case3 {
+  color: #03A27D;
+  background-color: #E6FAF5;
+}
+.badge.versionHistory.case4 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.versionHistory.case5 {
+  color: #7C8390;
+  background-color: #F1F3F5;
+}
+.badge.versionHistory.case6 {
+  color: #7C8390;
+  background-color: #E4E7EB;
+}
+.badge.versionHistory.case7 {
+  color: #3385FF;
+  background-color: #E6F1FF;
+}
+
+/* badge / type : 데이터 출처 ========== */
+.badge.dataSource.case1 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+.badge.dataSource.case2 {
+  color: #3385FF;
+  background-color: #E6F1FF;
+}
+.badge.dataSource.case3 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.dataSource.case4 {
+  color: #FFFFFF;
+  background-color: #6684FF;
+}
+.badge.dataSource.case4::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: transparent url(/assets/images/Icon/8_ai_white.png) no-repeat center center / 100%;
+}
+.badge.dataSource.case5 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.dataSource.case5::before {
+  content: '';
+  display: inline-flex;
+  width: 9px;
+  height: 9px;
+  background: transparent url('/assets/images/Icon/8_caution_red.svg') no-repeat 0 / 9px;
+}
+.badge.dataSource.case6 {
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+
+/* badge / type : 프로젝트 상세 ========== */
+.badge.projectDetail.case1 {
+  color: #FFFFFF;
+  background-color: #3D63FF;
+}
+.badge.projectDetail.case2 {
+  color: #FFFFFF;
+  background-color: #994EFE;
+}
+.badge.projectDetail.case3 {
+  color: #8E6822;
+  background-color: #FFD481;
+}
+.badge.projectDetail.case4 {
+  color: #FFFFFF;
+  background-color: #08BC92;
+}
+
+/* badge / type : 투입 인력 역할 ========== */
+.badge.personRole.case1 {
+  border: 1px solid #99C1FF;
+  color: #005CFF;
+  background-color: #FFFFFF;
+}
+.badge.personRole.case1.tbd {
+  border: 1px solid #FBAEAE;
+  color: #F22F2F;
+  background-color: #FFFFFF;
+}
+
+/* badge / type : TBD 인력 지정(팝업) ========== */
+.badge.tbdDesignation.case1 {
+  border: 1px solid #EDF0F3;
+  color: #08BC92;
+  background-color: #F7F9FF;
+}
+.badge.tbdDesignation.case1::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: transparent url(/assets/images/Icon/badge_tbd_designation_1.png) no-repeat center center / 10px;
+}
+.badge.tbdDesignation.case2 {
+  border: 1px solid #EDF0F3;
+  color: #7C8390;
+  background-color: #F7F9FF;
+}
+.badge.tbdDesignation.case3 {
+  border: 1px solid #EDF0F3;
+  color: #F55959;
+  background-color: #F7F9FF;
+}
+.badge.tbdDesignation.case3::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: transparent url(/assets/images/Icon/badge_tbd_designation_3.png) no-repeat center center / 10px;
+}
+.badge.tbdDesignation.case4 {
+  border: 1px solid #EDF0F3;
+  color: #FF8F33;
+  background-color: #F7F9FF;
+}
+.badge.tbdDesignation.case4::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: transparent url(/assets/images/Icon/badge_tbd_designation_4.png) no-repeat center center / 10px;
+}
+
+/* badge / type : 프로젝트 투입 ========== */
+.badge.projectAssign.case1 {
+  color: #F22F2F;
+  background-color: #FEEDED;
+}
+.badge.projectAssign.case2 {
+  color: #7C8390;
+  background-color: #E4E7EB;
+}
+.badge.projectAssign.case2.noTime {
+  background-color: #F1F3F5;
+}
+.badge.projectAssign.case3 {
+  border: 1px solid #CCD1D7;
+  color: #5F6675;
+  background-color: #FFFFFF;
+}
+.badge.projectAssign.case4 {
+  border: 1px solid #FBAEAE;
+  color: #F22F2F;
+  background-color: #FFFFFF;
+}
+
+/* badge / type : 승인 ========== */
+.badge.approve.case1 {
+  border: 1px solid #8BE6D2;
+  color: #05B088;
+  background-color: #FFFFFF;
+}
+.badge.approve.case2 {
+  border: 1px solid #FBAEAE;
+  color: #F22F2F;
+  background-color: #FFFFFF;
+}
+
+/* badge / type : 공지사항 ========== */
+.badge.notice.case1 {
+  color: #FF7300;
+  background-color: #FFF1E5;
+}
+.badge.notice.case2 {
+  color: #6C1DDA;
+  background-color: #F2E9FF;
+}
+.badge.notice.case3 {
+  color: #7C8390;
+  background-color: #F1F3F5;
+}
+
+/* badge / type : 답변 ========== */
+.badge.comment.case1 {
+  color: #3385FF;
+  background-color: #E6F1FF;
+}

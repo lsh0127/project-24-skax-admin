@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>Admin | AI SCM 퍼블리싱</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/css/globals.css"> 
+  <link rel="stylesheet" href="/assets/css/admin/globals_admin.css">
+  <script src="/assets/js/uiCommon.js"></script><!-- 개발에 반영 금지 / 퍼블리싱 ui 참고를 위한 파일 -->
+  <script src="/assets/js/menuListAdminSCM.js"></script><!-- 개발에 반영 금지 -->
+</head>
+<body>
+  <div class="viewportFill">
+    <div class="workspace">
+      <!-- layout : lnb -->
+      <aside class="aside lnb asideCollapsed" style="display: flex;">
+        <div class="lnbContainer">
+          <div class="lnbHeader">
+            <div class="lnbRow">
+              <h1 class="logo home"><button type="button" class="innerIcon buttonLogo"><span class="blind">Home</span></button></h1>
+              <button type="button" class="button iconOnly transparent buttonPanelToggle isClose toggleBtn" aria-label="사이드바 펼치기">사이드바 펼치기</button>
+            </div>
+          </div>
+          <div class="lnbBody">
+            <div class="lnbSection">//</div>
+          </div>
+          <div class="lnbFooter">
+            <div class="profileBlock">
+              <div class="userFamilyName" aria-hidden="true">
+                <span class="innerText">홍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- //layout : lnb -->
+
+      <!-- layout : main -->
+      <div class="mainColumn">
+        <div class="mainFrame">
+          <!-- root -->
+          <div class="root">
+            <div class="bodyPanel bodyPanelAdmin">
+              <div class="stack">
+
+                <!-- 본문 : 여기서부터 페이지 시작 -->
+
+                <!-- bodyContents -->
+                <div class="bodyContents">
+                  <div class="section">
+                    본문
+                  </div>
+                </div>
+                <!-- //bodyContents -->
+                
+                <!-- //본문 : 여기서부터 페이지 시작 -->
+
+                <!-- modal :  -->
+                <div class="dimmed">
+                  <div class="modal md hgtSm2">
+                    <div class="cmnHeader modalHeader">
+                      <div class="cmnHeaderTitleArea">
+                        <h1 class="cmnHeaderTitle">그룹_팀장 — 사용자 추가</h1>
+                      </div>
+                      <div class="cmnHeaderSideArea">
+                        <div class="buttons">
+                          <button type="button" class="button iconOnly buttonClose">팝업 닫기</button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- modalBody : 본문 -->
+                    <div class="modalBody pageAdminCmnGridScroll pageAdminAddMember">
+                      <section class="section">
+                        <!-- filterArea -->
+                        <div class="filterArea">
+                          <div class="filterRow">
+                            <div class="filterMain">
+                              <div class="filterBox">
+                                <div class="fieldsetItem">
+                                  <label class="title blind">검색</label>
+                                  <div class="fieldBox">
+                                    <div class="inputBox">
+                                      <input type="text" placeholder="롤 이름 · 코드로 검색">
+                                      <button type="button" class="button iconOnly buttonClear">입력 삭제</button>
+                                    </div>
+                                  </div>
+                                  <button type="button" class="button outlined assistive">버튼</button>
+                                </div>
+                              </div>
+                              <div class="filterBox">
+                                <span class="text result">시스템 관리자 2명 · 운영 관리자 2명</span>
+                              </div>
+                            </div>
+                            <div class="filterSub">
+                              <div class="filterBox">
+                                <div class="buttons">
+                                  <button type="button" class="button outlined assistive iconPre buttonHistory">변경 이력</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- //filterArea -->
+
+                        <div class="cardGrid gridCondition gridAddMember">
+                          <div class="cardContainer border containerCondition">
+                            <div class="cardContainerHeader">
+                              <div class="cmnHeader">
+                                <div class="cmnHeaderTitleArea">
+                                  <strong class="cmnHeaderTitle">조직도</strong>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="cardContainerBody">
+                              <div class="orgList">
+                                <ul class="menuDepth depth1">
+                                  <li>
+                                    <button type="button" class="menuButton"><span class="label">AI SCM 팀</span><span class="count">5</span></button>
+                                  </li>
+                                  <li>
+                                    <button type="button" class="menuButton"><span class="label">전사</span><span class="count">5</span></button>
+                                  </li>
+                                  <li>
+                                    <button type="button" class="menuButton"><span class="label">AT서비스 부문</span><span class="count">5</span></button>
+                                    <ul class="menuDepth depth2">
+                                      <li>
+                                        <button type="button" class="menuButton"><span class="label">제조서비스 3본부</span><span class="count">5</span></button>
+                                      </li>
+                                       <li>
+                                        <button type="button" class="menuButton"><span class="label">제조서비스 3본부</span><span class="count">5</span></button>
+                                      </li>
+                                    </ul>
+                                  </li>
+                                  <li>
+                                    <button type="button" class="menuButton"><span class="label">Cloud 부문</span><span class="count">5</span></button>
+                                    <ul class="menuDepth depth2">
+                                       <li>
+                                        <button type="button" class="menuButton"><span class="label">제조서비스 3본부</span><span class="count">5</span></button>
+                                      </li>
+                                      <li>
+                                        <button type="button" class="menuButton"><span class="label">제조서비스 3본부</span><span class="count">5</span></button>
+                                        <ul class="menuDepth depth3">
+                                          <li>
+                                            <button type="button" class="menuButton isActive"><span class="label">NOVA 개발팀</span><span class="count">5</span></button>
+                                          </li>
+                                          <li>
+                                            <button type="button" class="menuButton"><span class="label">NOVA 개발팀 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트</span><span class="count">500</span></button>
+                                          </li>
+                                          <li>
+                                            <button type="button" class="menuButton"><span class="label">NOVA 개발팀</span><span class="count">5</span></button>
+                                          </li>
+                                        </ul>
+                                      </li>
+                                       <li>
+                                        <button type="button" class="menuButton"><span class="label">제조서비스 3본부</span><span class="count">5</span></button>
+                                      </li>
+                                    </ul>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="cardContainer border containerResult">
+                            <div class="cardContainerHeader">
+                              <div class="cmnHeader">
+                                <div class="cmnHeaderTitleArea">
+                                  <strong class="cmnHeaderTitle">구성원</strong>
+                                </div>
+                                <div class="cmnHeaderSideArea">
+                                  <span class="itemRadio">
+                                    <label><input type="checkbox" class="primary">전체 선택</label>
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="cardContainerBody">
+                              <div class="memberList">
+                                <ul class="cmnEventList step1">
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput" checked>
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">NOVA 개발팀 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput" disabled>
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                        <div class="sideBox">
+                                          <span class="badge adminEtc case2">이미 있음</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput" disabled>
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">NOVA 개발팀 긴텍스트 긴텍스트 긴텍스트 긴텍스트 긴텍스트</span>
+                                        </div>
+                                        <div class="sideBox">
+                                          <span class="badge adminEtc case2">이미 있음</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                  <li>
+                                    <label class="cmnEventListCardLabel">
+                                      <input type="checkbox" class="cmnEventListCardInput">
+                                      <div class="userInforArea">
+                                        <div class="mainBox">
+                                          <span class="text name">김수연</span>
+                                          <span class="text role">매니저</span>
+                                        </div>
+                                        <div class="subBox">
+                                          <span class="text empNum">1031544</span>
+                                          <span class="text org">AI SCM팀</span>
+                                        </div>
+                                      </div>
+                                    </label>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- selectedUserResultArea -->
+                        <div class="selectedUserResultArea">
+                          <dl class="dlist">
+                            <div class="col">
+                              <dt>선택한 유저</dt>
+                              <dd>
+                                <div class="selectedItems">
+                                  <span class="chip">엄성현<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">김주훈<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">독고운영<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">엄성현<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">주훈<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">한운영<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">엄성현<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">김주훈<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">한운영<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">엄성현<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">김주훈<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">한운영<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">엄성현<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">김주훈<button type="button" class="button iconOnly delete">삭제</button></span>
+                                  <span class="chip">한운영<button type="button" class="button iconOnly delete">삭제</button></span>
+                                </div>
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
+                        <!-- //selectedUserResultArea -->
+                        <!-- selectedUserResultArea -->
+                        <div class="selectedUserResultArea">
+                          <dl class="dlist">
+                            <div class="col">
+                              <dt>선택한 유저</dt>
+                              <dd>선택한 사람이 없습니다.</dd>
+                            </div>
+                          </dl>
+                        </div>
+                        <!-- //selectedUserResultArea -->
+                      </section>
+                    </div>
+                    <!-- //modalBody : 본문 -->
+
+                    <div class="modalFooter">
+                      <div class="buttons">
+                        <button type="button" class="button outlined assistive">취소</button>
+                        <button type="button" class="button solid primary">추가</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- //modal :  -->
+                
+              </div>
+            </div>
+          </div>
+          <!-- //root -->
+        </div>
+      </div>
+      <!-- //layout : main -->
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1220 @@
+
+/* root */
+.button {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  font-weight: var(--fontBold);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+
+  gap: var(--button-gap-md);
+  height: var(--button-height-md);
+  padding: var(--button-padding-md);
+  border-radius: var(--button-radius-md);
+  font-size: var(--button-font-size-md);
+}
+
+/* button / 상태 ========== */
+.button:focus-visible {
+  outline: 2px solid #6684FF;
+  outline-offset: 2px;
+}
+/* disabled */
+.button:disabled {
+  cursor: default;
+}
+.button:disabled:focus-visible {
+  outline-color: var(--border, #e2e8f0);
+}
+
+/* button / option : round ========== */
+.button.round {
+  border-radius: 100px !important;
+}
+
+/* button / option : size ========== */
+.fieldset.xxl .button:not(.iconOnly, .transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.xxl {
+  gap: var(--button-gap-xxl);
+  height: var(--button-height-xxl);
+  padding: var(--button-padding-xxl);
+  border-radius: var(--button-radius-xxl);
+  font-size: var(--button-font-size-xxl);
+}
+.fieldset.xl .button:not(.iconOnly, .transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.xl {
+  gap: var(--button-gap-xl);
+  height: var(--button-height-xl);
+  padding: var(--button-padding-xl);
+  border-radius: var(--button-radius-xl);
+  font-size: var(--button-font-size-xl);
+}
+.fieldset.lg .button:not(.iconOnly, .transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.lg {
+  gap: var(--button-gap-lg);
+  height: var(--button-height-lg);
+  padding: var(--button-padding-lg);
+  border-radius: var(--button-radius-lg);
+  font-size: var(--button-font-size-lg);
+}
+.fieldset.md2 .button:not(.iconOnly, .transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.md2 {
+  gap: var(--button-gap-md2);
+  height: var(--button-height-md2);
+  padding: var(--button-padding-md2);
+  border-radius: var(--button-radius-md2);
+  font-size: var(--button-font-size-md2);
+}
+.fieldset.md .button:not(.iconOnly, .transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.md {
+  gap: var(--button-gap-md);
+  height: var(--button-height-md);
+  padding: var(--button-padding-md);
+  border-radius: var(--button-radius-md);
+  font-size: var(--button-font-size-md);
+}
+.fieldset.sm .button:not(.iconOnly, .transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.sm {
+  gap: var(--button-gap-sm);
+  height: var(--button-height-sm);
+  padding: var(--button-padding-sm);
+  border-radius: var(--button-radius-sm);
+  font-size: var(--button-font-size-sm);
+}
+.button.xs {
+  gap: var(--button-gap-xs);
+  height: var(--button-height-xs);
+  padding: var(--button-padding-xs);
+  border-radius: var(--button-radius-xs);
+  font-size: var(--button-font-size-xs);
+}
+.button.xxs {
+  gap: var(--button-gap-xxs);
+  height: var(--button-height-xxs);
+  padding: var(--button-padding-xxs);
+  border-radius: var(--button-radius-xxs);
+  font-size: var(--button-font-size-xxs);
+}
+
+
+
+/* button / style ============================== */
+
+/* button / style : transparent ========== */
+.button.transparent {
+  border: none;
+  background-color: transparent;
+}
+.button.transparent:disabled {
+  opacity: .5;
+}
+
+/* button / style : primary ========== */
+.button.primary.solid {
+  color: var(--button-primary-solid-font-color);
+  background-color: var(--button-primary-solid-bg-color);
+}
+.button.primary.solid:not(:disabled):hover {
+  background-color: var(--button-primary-solid-bg-color-hover);
+}
+.button.primary.solid:disabled {
+  color: var(--button-primary-solid-font-color-disabled);
+  background-color: var(--button-primary-solid-bg-color-disabled);
+}
+
+.button.primary.outlined {
+  border-color: var(--button-primary-outlined-border-color);
+  color: var(--button-primary-outlined-font-color);
+  background-color: var(--button-primary-outlined-bg-color);
+}
+.button.primary.outlined:not(:disabled):hover {
+  background-color: var(--button-primary-outlined-bg-color-hover);
+}
+.button.primary.outlined:disabled {
+  color: var(--button-primary-outlined-font-color-disabled);
+  background-color: var(--button-primary-outlined-bg-color-disabled);
+}
+
+/* button / style : assistive ========== */
+.button.assistive.solid {
+  color: var(--button-assistive-solid-font-color);
+  background-color: var(--button-assistive-solid-bg-color);
+}
+.button.assistive.solid:not(:disabled):hover {
+  background-color: var(--button-assistive-solid-bg-color-hover);
+}
+.button.assistive.solid:disabled {
+  color: var(--button-assistive-solid-font-color-disabled);
+  background-color: var(--button-assistive-solid-bg-color-disabled);
+}
+
+.button.assistive.outlined {
+  border-color: var(--button-assistive-outlined-border-color);
+  color: var(--button-assistive-outlined-font-color);
+  background-color: var(--button-assistive-outlined-bg-color);
+}
+.button.assistive.outlined:not(:disabled):hover {
+  background-color: var(--button-assistive-outlined-bg-color-hover);
+}
+.button.assistive.outlined:disabled {
+  border-color: var(--button-assistive-outlined-border-color-disabled);
+  color: var(--button-assistive-outlined-font-color-disabled);
+  background-color: var(--button-assistive-outlined-bg-color-disabled);
+}
+
+/* button / style : submit ========== */
+.button.submit.solid {
+  color: var(--button-submit-solid-font-color);
+  background-color: var(--button-submit-solid-bg-color);
+}
+.button.submit.solid:not(:disabled):hover {
+  background-color: var(--button-submit-solid-bg-color-hover);
+}
+.button.submit.solid:disabled {
+  color: var(--button-submit-solid-font-color-disabled);
+  background-color: var(--button-submit-solid-bg-color-disabled);
+}
+
+.button.submit.outlined {
+  border-color: var(--button-submit-outlined-border-color);
+  color: var(--button-submit-outlined-font-color);
+  background-color: var(--button-submit-outlined-bg-color);
+}
+.button.submit.outlined:not(:disabled):hover {
+  background-color: var(--button-submit-outlined-bg-color-hover);
+}
+.button.submit.outlined:disabled {
+  color: var(--button-submit-outlined-font-color-disabled);
+  background-color: var(--button-submit-outlined-bg-color-disabled);
+}
+
+/* button / style : danger ========== */
+.button.danger.solid {
+  color: var(--button-danger-solid-font-color);
+  background-color: var(--button-danger-solid-bg-color);
+}
+.button.danger.solid:not(:disabled):hover {
+  background-color: var(--button-danger-solid-bg-color-hover);
+}
+.button.danger.solid:disabled {
+  color: var(--button-danger-solid-font-color-disabled);
+  background-color: var(--button-danger-solid-bg-color-disabled);
+}
+
+.button.danger.outlined {
+  border-color: var(--button-danger-outlined-border-color);
+  color: var(--button-danger-outlined-font-color);
+  background-color: var(--button-danger-outlined-bg-color);
+}
+.button.danger.outlined:not(:disabled):hover {
+  background-color: var(--button-danger-outlined-bg-color-hover);
+}
+.button.danger.outlined:disabled {
+  color: var(--button-danger-outlined-font-color-disabled);
+  background-color: var(--button-danger-outlined-bg-color-disabled);
+}
+
+/* 상태 : 선택됨 */
+.button.assistive.outlined.isSelected {
+  border-color: #6684FF;
+  color: #3D63FF;
+  background-color: #F0F3FF;
+}
+
+/* button / type : inputBtn ============================== */
+.button.inputBtn {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 28px;
+  padding: 8px 36px 8px 8px;
+  border-radius: 6px;
+  border: 1px solid #E4E7EB;
+  text-align: left;
+  color: #BCC1CA;
+  background-color: #FFF;
+}
+.button.inputBtn.iconSearch {
+  padding-right: 8px;
+}
+.button.inputBtn.iconSearch::after {
+  content: '';
+  flex: 0 0 auto;
+  display: flex;
+  width: 10px;
+  height: 10px;
+  min-width: 0;
+  margin-left: 36px;
+  background: transparent url('/assets/images/Icon/form_search.svg') center / cover;
+}
+
+
+
+/* button / type : filter ============================== */
+.button.filter {
+  padding: 0 10px;
+  border-radius: 100px;
+  color: var(--fontColor4);
+  background-color: #F0F3FF;
+}
+.button.filter.isActive {
+  color: #ffffff;
+  background-color: #6684FF;
+}
+.button.filter .count {
+  font-weight: var(--fontBold);
+  color: #2E4BE6;
+}
+.button.filter.isActive .count {
+  color: #FFF;
+}
+
+
+
+/* button / type : filter2 ============================== */
+.button.filter2 {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid #E4E7EB;
+  color: var(--fontColor5);
+  background-color: #FFFFFF;
+}
+.button.filter2.highlight {
+  color: var(--fontColor5);
+  background-color: #F5F7F9;
+}
+.button.filter2.isActive {
+  color: #ffffff;
+  border-color: #6684FF;
+  background-color: #6684FF;
+}
+
+
+
+/* button / type : icon ============================== */
+/*  */
+.button.iconOnly,
+.button.iconPre,
+.button.iconSuf {}
+
+.button.iconOnly::before,
+.button.iconPre::before,
+.button.iconSuf::after {
+  content: '';
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-size: 100%;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.button.iconOnly.solid.primary::before,
+.button.iconOnly.solid.danger::before,
+.button.iconOnly.solid.submit::before,
+.button.iconPre.solid.primary::before,
+.button.iconPre.solid.danger::before,
+.button.iconPre.solid.submit::before,
+.button.iconSuf.solid.primary::after,
+.button.iconSuf.solid.danger::after,
+.button.iconSuf.solid.submit::after {
+  filter: brightness(0) invert(1);
+}
+.button.iconOnly:disabled::before,
+.button.iconPre:disabled::before,
+.button.iconSuf:disabled::after {
+  opacity: .5;
+}
+.button.iconOnly.solid:disabled::before,
+.button.iconPre.solid:disabled::before,
+.button.iconSuf.solid:disabled::after {
+  filter: none;
+}
+
+/* icon > iconPre ============================== */
+.button.iconPre {}
+
+.button.iconPre::before,
+.button.iconSuf::after {
+  width: var(--button-icon-pre-size-md);
+  height: var(--button-icon-pre-size-md);
+}
+
+/* icon > iconSuf ============================== */
+.button.iconSuf {}
+
+/* icon > iconOnly ============================== */
+.button.iconOnly {
+  flex: none;
+  gap: 0;
+  width: var(--button-icononly-width-md);
+  height: var(--button-icononly-width-md);
+  padding: 0;
+  font-size: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.button.iconOnly:not(.transparent)::before {
+  width: var(--button-icon-only-size-md);
+  height: var(--button-icon-only-size-md);
+}
+
+/* size */
+.fieldset.xxl .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.xxl {
+  width: var(--button-icononly-width-xxl);
+  height: var(--button-icononly-width-xxl);
+}
+.fieldset.xl .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.xl {
+  width: var(--button-icononly-width-xl);
+  height: var(--button-icononly-width-xl);
+}
+.fieldset.lg .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.lg {
+  width: var(--button-icononly-width-lg);
+  height: var(--button-icononly-width-lg);
+}
+.fieldset.md2 .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.md2 {
+  width: var(--button-icononly-width-md2);
+  height: var(--button-icononly-width-md2);
+}
+.fieldset.md .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.md {
+  width: var(--button-icononly-width-md);
+  height: var(--button-icononly-width-md);
+}
+.fieldset.sm .button.iconOnly:not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button),
+.button.iconOnly.sm {
+  width: var(--button-icononly-width-sm);
+  height: var(--button-icononly-width-sm);
+}
+.button.iconOnly.xs {
+  width: var(--button-icononly-width-xs);
+  height: var(--button-icononly-width-xs);
+}
+.button.iconOnly.xxs {
+  width: var(--button-icononly-width-xxs);
+  height: var(--button-icononly-width-xxs);
+}
+
+/*  */
+.fieldset.xxl .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.xxl:not(.transparent)::before {
+  width: var(--button-icon-only-size-xxl);
+  height: var(--button-icon-only-size-xxl);
+}
+.fieldset.xl .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.xl:not(.transparent)::before {
+  width: var(--button-icon-only-size-xl);
+  height: var(--button-icon-only-size-xl);
+}
+.fieldset.lg .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.lg:not(.transparent)::before {
+  width: var(--button-icon-only-size-lg);
+  height: var(--button-icon-only-size-lg);
+}
+.fieldset.md2 .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.md2:not(.transparent)::before {
+  width: var(--button-icon-only-size-md2);
+  height: var(--button-icon-only-size-md2);
+}
+.fieldset.md .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.md:not(.transparent)::before {
+  width: var(--button-icon-only-size-md);
+  height: var(--button-icon-only-size-md);
+}
+.fieldset.sm .button.iconOnly:not(.transparent):not(.floatingArea .button, .fieldBox .button, .independentArea .button, .fileUploadLabel .button, .fileUploaded .button)::before,
+.button.iconOnly.sm:not(.transparent)::before {
+  width: var(--button-icon-only-size-sm);
+  height: var(--button-icon-only-size-sm);
+}
+.button.iconOnly.xs:not(.transparent)::before {
+  width: var(--button-icon-only-size-xs);
+  height: var(--button-icon-only-size-xs);
+}
+.button.iconOnly.xxs:not(.transparent)::before {
+  width: var(--button-icon-only-size-xxs);
+  height: var(--button-icon-only-size-xxs);
+}
+
+/*  */
+.button.iconOnly.transparent.xxl::before {
+  width: var(--button-icon-only-transparent-size-xxl);
+  height: var(--button-icon-only-transparent-size-xxl);
+}
+.button.iconOnly.transparent.xl::before {
+  width: var(--button-icon-only-transparent-size-xl);
+  height: var(--button-icon-only-transparent-size-xl);
+}
+.button.iconOnly.transparent.lg::before {
+  width: var(--button-icon-only-transparent-size-lg);
+  height: var(--button-icon-only-transparent-size-lg);
+}
+.button.iconOnly.transparent.md2::before {
+  width: var(--button-icon-only-transparent-size-md2);
+  height: var(--button-icon-only-transparent-size-md2);
+}
+.button.iconOnly.transparent.md::before {
+  width: var(--button-icon-only-transparent-size-md);
+  height: var(--button-icon-only-transparent-size-md);
+}
+.button.iconOnly.transparent.sm::before {
+  width: var(--button-icon-only-transparent-size-sm);
+  height: var(--button-icon-only-transparent-size-sm);
+}
+.button.iconOnly.transparent.xs::before {
+  width: var(--button-icon-only-transparent-size-xs);
+  height: var(--button-icon-only-transparent-size-xs);
+}
+.button.iconOnly.transparent.xxs::before {
+  width: var(--button-icon-only-transparent-size-xxs);
+  height: var(--button-icon-only-transparent-size-xxs);
+}
+
+/*  */
+.fieldset.xxl .button.iconPre::before,
+.fieldset.xxl .button.iconSuf::after,
+.button.iconPre.xxl::before,
+.button.iconSuf.xxl::after {
+  width: var(--button-icon-pre-size-xxl);
+  height: var(--button-icon-pre-size-xxl);
+}
+.fieldset.xl .button.iconPre::before,
+.fieldset.xl .button.iconSuf::after,
+.button.iconPre.xl::before,
+.button.iconSuf.xl::after {
+  width: var(--button-icon-pre-size-xl);
+  height: var(--button-icon-pre-size-xl);
+}
+.fieldset.lg .button.iconPre::before,
+.fieldset.lg .button.iconSuf::after,
+.button.iconPre.lg::before,
+.button.iconSuf.lg::after {
+  width: var(--button-icon-pre-size-lg);
+  height: var(--button-icon-pre-size-lg);
+}
+.fieldset.xxl .md2.iconPre::before,
+.fieldset.md2 .button.iconSuf::after,
+.button.iconPre.md2::before,
+.button.iconSuf.md2::after {
+  width: var(--button-icon-pre-size-md2);
+  height: var(--button-icon-pre-size-md2);
+}
+.fieldset.md .button.iconPre::before,
+.fieldset.md .button.iconSuf::after,
+.button.iconPre.md::before,
+.button.iconSuf.md::after {
+  width: var(--button-icon-pre-size-md);
+  height: var(--button-icon-pre-size-md);
+}
+.fieldset.sm .button.iconPre::before,
+.fieldset.sm .button.iconSuf::after,
+.button.iconPre.sm::before,
+.button.iconSuf.sm::after {
+  width: var(--button-icon-pre-size-sm);
+  height: var(--button-icon-pre-size-sm);
+}
+.button.iconPre.xs::before,
+.button.iconSuf.xs::after {
+  width: var(--button-icon-pre-size-xs);
+  height: var(--button-icon-pre-size-xs);
+}
+.button.iconPre.xxs::before,
+.button.iconSuf.xxs::after {
+  width: var(--button-icon-pre-size-xxs);
+  height: var(--button-icon-pre-size-xxs);
+}
+
+
+
+/* icon / 이미 사용되어서 기본 아이콘 사이즈 속성을 overwrite 시켜야함 ============================== */
+.iconOnly.buttonDelete:not(.transparent) {
+  width: 18px;
+  height: 18px;
+}
+.iconOnly.buttonDelete:not(.transparent)::before {
+  width: 12px;
+  height: 12px;
+}
+
+
+
+/* size 클래스와 사용되지 않는 ============================== */
+
+/* AI Chat ========== */
+.button.iconOnly.buttonAichatToggle,
+.button.iconOnly.buttonAichatOpen,
+.button.iconOnly.buttonAichatClose {
+  width: 36px;
+  height: 36px;
+  border-radius: 100%;
+  border: 1px solid #FFF;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2), inset 0 4px 8px rgba(15, 23, 42, 0.05);
+  background-color: #FCFDFF;
+}
+.button.iconOnly.buttonAichatToggle:hover,
+.button.iconOnly.buttonAichatOpen:hover,
+.button.iconOnly.buttonAichatClose:hover {
+  background-color: #FFF;
+}
+.button.iconOnly.buttonAichatToggle::before,
+.button.iconOnly.buttonAichatOpen::before,
+.button.iconOnly.buttonAichatClose::before {
+  width: 100%;
+  height: 100%;
+  background-size: 16px;
+  background-image: url('/assets/images/Icon/16_chat.svg');
+}
+
+/* unusual ========== */
+/* .unusual 자체는 구분을 위한 네이밍일뿐 자체적인 역할은 없음 */
+.button.unusual {}
+.button.unusual.buttonNewChat {
+  height: 36px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-md);
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06), inset 0 4px 8px rgba(15, 23, 42, 0.02);
+  background-color: #FFF;
+}
+.button.unusual.buttonNewChat::before {
+  content: '';
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 12px;
+  height: 12px;
+  background-size: 100%;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('/assets/images/Icon/10_op_plus.svg');
+}
+.button.unusual.buttonNewChat:hover {
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06), inset 0 4px 8px rgba(15, 23, 42, 0.04);
+  background-color: #FCFDFF;
+}
+
+/* tooltip ========== */
+.button.iconOnly.buttonTooltip,
+.button.iconOnly.buttonTooltip2,
+.button.iconOnly.buttonTooltip3,
+.button.iconOnly.buttonTooltip4,
+.button.iconOnly.buttonTooltip5 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.button.iconOnly.buttonTooltip::before,
+.button.iconOnly.buttonTooltip2::before,
+.button.iconOnly.buttonTooltip3::before,
+.button.iconOnly.buttonTooltip4::before,
+.button.iconOnly.buttonTooltip5::before {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+}
+.button.iconOnly.buttonTooltip {
+  width: 12px;
+  height: 12px;
+}
+.button.iconOnly.buttonTooltip::before {
+  background-image: url('/assets/images/Icon/tooltip1.svg');
+}
+.button.iconOnly.buttonTooltip2 {
+  width: 8px;
+  height: 8px;
+}
+.button.iconOnly.buttonTooltip2::before {
+  background-image: url('/assets/images/Icon/tooltip2.svg');
+}
+.button.iconOnly.buttonTooltip3 {
+  width: 10px;
+  height: 10px;
+}
+.button.iconOnly.buttonTooltip3::before {
+  background-image: url('/assets/images/Icon/tooltip3.svg');
+}
+.button.iconOnly.buttonTooltip3:hover::before {
+  background-image: url('/assets/images/Icon/tooltip4.svg');
+}
+.button.iconOnly.buttonTooltip4 {
+  width: 10px;
+  height: 10px;
+}
+.button.iconOnly.buttonTooltip4::before {
+  background-size: 10px;
+  background-image: url('/assets/images/Icon/tooltip4.svg');
+}
+.button.iconOnly.buttonTooltip5 {
+  width: 12px;
+  height: 12px;
+}
+.button.iconOnly.buttonTooltip5::before {
+  background-size: 10px;
+  background-image: url('/assets/images/Icon/tooltip5.svg');
+}
+
+.buttonCaseTooltip {
+  flex: none;
+  display: inline-flex;
+  justify-self: center;
+  align-self: center;
+  gap: 0;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 0;
+  text-indent: -9999em;
+  background-color: transparent;
+}
+.buttonCaseTooltip::after {
+  content: '';
+  flex: none;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+}
+.buttonCaseTooltip.sm {
+  width: 10px;
+  height: 10px;
+}
+.buttonCaseTooltip.mark1::after {
+  background-image: url('/assets/images/Icon/tooltip_12_question_hex7.svg');
+}
+.buttonCaseTooltip.mark1:hover::after {
+  background-image: url('/assets/images/Icon/tooltip_12_question_hex1.svg');
+}
+
+
+
+
+
+
+
+
+/* icon ============================== */
+
+/* spinner */
+/* spinner 는 기본적으로 iconSuf 로 사용된다. */
+/* iconPre로 다른 아이콘과 사용하는 경우가 있어서 주의해야함 */
+/* iconPre로 spinner 가 들어가고 iconSuf 로 다른 아이콘과 함께 사용되는 경우가 생긴다면 새로운 스타일 정의가 필요함 */
+.buttonSpinner1:not(.iconPre.iconSuf)::before,
+.buttonSpinner1::after {
+  background-image: url('/assets/images/Icon/spinner_loading_12.svg') !important;
+}
+.buttonSpinner1.sm:not(.iconPre.iconSuf)::before,
+.buttonSpinner1.sm::after {
+  background-image: url('/assets/images/Icon/spinner_loading_10.svg');
+}
+.buttonSpinner1:not(.iconPre.iconSuf):disabled::before,
+.buttonSpinner1:disabled::after {
+  opacity: 1 !important;
+}
+
+/* primary */
+.buttonAi.primary::before,
+.buttonAi.primary::after {
+  background-image: url('/assets/images/Icon/8_ai.svg');
+}
+.buttonAiSet.primary {
+  border-color: #6684FF !important;
+}
+.buttonAiSet.primary::before,
+.buttonAiSet.primary::after {
+  background-image: url('/assets/images/Icon/8_ai.svg');
+}
+.buttonPlus.primary:not(:disabled)::before,
+.buttonPlus.primary:not(:disabled)::after {
+  background-image: url('/assets/images/Icon/10_op_plus_primary.svg');
+}
+.buttonDownload.primary:not(:disabled)::before,
+.buttonDownload.primary:not(:disabled)::after {
+  background-size: 10px;
+  background-image: url('/assets/images/Icon/10_download_on.svg');
+}
+.addPerson.primary::before,
+.addPerson.primary::after {
+  background-image: url('/assets/images/Icon/10_add_person_primary.svg')
+}
+
+/* 상태값이 있는 */
+.buttonLock::before,
+.buttonLock::after {
+  background-image: url('/assets/images/Icon/12_lock.svg');
+}
+.buttonLock.isActive::before,
+.buttonLock.isActive::after {
+  background-image: url('/assets/images/Icon/12_lock_on.svg');
+}
+.buttonPlay::before,
+.buttonPlay::after {
+  background-image: url('/assets/images/Icon/control_play_wht.svg');
+}
+.buttonPlay:disabled:before,
+.buttonPlay:disabled::after {
+  background-image: url('/assets/images/Icon/control_play_wht_disabled.svg');
+}
+
+/* url ========== */
+.buttonGnbGuide::before,
+.buttonGnbGuide::after {
+  background-image: url('/assets/images/Icon/gnb_guide.png');
+}
+.buttonGnbBoard::before,
+.buttonGnbBoard::after {
+  background-image: url('/assets/images/Icon/gnb_board.png');
+}
+.buttonGnbAlarm::before,
+.buttonGnbAlarm::after {
+  background-image: url('/assets/images/Icon/gnb_alarm.png');
+}
+.buttonGnbAlarm.isActive::before,
+.buttonGnbAlarm.isActive::after {
+  background-image: url('/assets/images/Icon/gnb_alarm_on.png');
+}
+.buttonGnbSetting::before,
+.buttonGnbSetting::after {
+  background-image: url('/assets/images/Icon/gnb_setting.png');
+}
+.buttonGnbPrivacy::before,
+.buttonGnbPrivacy::after {
+  background-image: url('/assets/images/Icon/gnb_privacy.png');
+}
+.buttonDrag::before,
+.buttonDrag::after {
+  background-image: url('/assets/images/Icon/12_drag.svg');
+}
+.buttonDel::before,
+.buttonDel::after {
+  background-image: url('/assets/images/Icon/16_del_bg_w.svg');
+}
+.buttonDelete::before,
+.buttonDelete::after {
+  background-image: url('/assets/images/Icon/12_del.svg');
+}
+.buttonDelete8::before,
+.buttonDelete8::after {
+  background-image: url('/assets/images/Icon/8_close.svg');
+}
+.buttonBack::before,
+.buttonBack::after {
+  background-image: url('/assets/images/Icon/arrow_10_deep.svg');
+}
+.buttonPlus::before,
+.buttonPlus::after {
+  background-image: url('/assets/images/Icon/10_op_plus.svg');
+}
+.buttonMinus::before,
+.buttonMinus::after {
+  background-image: url('/assets/images/Icon/8_op_minus.svg');
+}
+.buttonRefresh::before,
+.buttonRefresh::after {
+  background-image: url('/assets/images/Icon/9_refresh.svg');
+}
+.buttonCalendar::before,
+.buttonCalendar::after {
+  background-image: url('/assets/images/Icon/10_calendar.svg');
+}
+.buttonDownload::before,
+.buttonDownload::after {
+  background-image: url('/assets/images/Icon/10_download.svg');
+}
+.buttonUpload::before,
+.buttonUpload::after {
+  background-image: url('/assets/images/Icon/10_upload.svg');
+}
+.buttonAi::before,
+.buttonAi::after {
+  background-image: url('/assets/images/Icon/8_ai_gray.svg');
+}
+.arrowLink8.light::before,
+.arrowLink8.light::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_b.svg')
+}
+.arrowLink8.normal::before,
+.arrowLink8.normal::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_5.svg')
+}
+.arrowLink8.deep::before,
+.arrowLink8.deep::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_2.svg');
+}
+.buttonClose::before,
+.buttonClose::after {
+  background-image: url('/assets/images/Icon/20_close.svg');
+}
+.buttonClose.size8::before,
+.buttonClose.size8::after {
+  background-image: url('/assets/images/Icon/8_close.svg');
+}
+.buttonClear::before,
+.buttonClear::after {
+  background-image: url('/assets/images/Icon/form_clear.svg');
+}
+.buttonSearch::before,
+.buttonSearch::after {
+  background-image: url('/assets/images/Icon/form_search.svg');
+}
+.danger.deletePeriod::before,
+.danger.deletePeriod::after {
+  background-image: url('/assets/images/Icon/10_delete_danger.svg')
+}
+.buttonModify::before,
+.buttonModify::after {
+  background-image: url('/assets/images/Icon/10_modify.svg');
+}
+.buttonScatterPlot::before,
+.buttonScatterPlot::after {
+  background-image: url('/assets/images/Icon/10_scatter_plot.png');
+}
+.buttonDraft::before,
+.buttonDraft::after {
+  background-image: url('/assets/images/Icon/10_draft.svg');
+}
+.buttonDistribute::before,
+.buttonDistribute::after {
+  background-image: url('/assets/images/Icon/10_distribute.png');
+}
+.buttonRecommend::before,
+.buttonRecommend::after {
+  background-image: url('/assets/images/Icon/10_recommend.png');
+}
+
+
+
+/* button / 종류 ============================== */
+
+/* arrowLink8 */
+.button.iconSuf.arrowLink8::after {
+  width: 8px;
+  height: 8px;
+}
+
+/* buttonLink */
+.buttonLink {
+  flex: none;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: var(--font12);
+  color: #6D7482;
+  background-color: transparent;
+}
+.buttonLink::after {
+  content: '';
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 8px;
+  height: 8px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: transparent;
+  background-size: 100%;
+  background-image: url('/assets/images/Icon/arrow_8_hex_b.svg');
+}
+.buttonLink.normal::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_5.svg');
+}
+.buttonLink.xs {
+  font-size: var(--font10);
+  font-weight: var(--fontThin);
+  color: #6D7482;
+}
+
+
+
+/* buttonLink2 */
+.buttonLink2 {
+  flex: none;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+.buttonLink2::after {
+  content: '';
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 8px;
+  height: 8px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: transparent;
+  background-size: 100%;
+}
+
+.buttonLink2.hexB {
+  color: #abb1bb;
+}
+.buttonLink2.hexB::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_b.svg');
+}
+.buttonLink2.hexA {
+  color: #bcc1ca;
+}
+.buttonLink2.hexA::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_a.svg');
+}
+.buttonLink2.hex8 {
+  color: #808FAD;
+}
+.buttonLink2.hex8::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_8.svg');
+}
+.buttonLink2.hex5 {
+  color: #5F6675;
+}
+.buttonLink2.hex5::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_5.svg');
+}
+.buttonLink2.hex2 {
+  color: #2B313D;
+}
+.buttonLink2.hex2::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_2.svg');
+}
+.buttonLink2.inherit {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+
+
+
+
+
+
+/* buttonSort */
+.buttonSort {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+.buttonSort::after {
+  content: '';
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  background: transparent url('/assets/images/Icon/8_sort.png') no-repeat center;
+}
+.buttonSort.isUp::after {
+  background-image: url('/assets/images/Icon/8_sort_up.png');
+}
+.buttonSort.isDown::after {
+  transform: rotate(180deg);
+  background-image: url('/assets/images/Icon/8_sort_up.png');
+}
+
+/* buttonUnderline */
+.buttonUnderline {
+  display: inline-flex;
+  height: 28px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #444B59;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+  background-color: transparent;
+}
+.buttonUnderline.primary {
+  border-color: #6684FF;
+  color: #6684FF;
+}
+.buttonUnderline.xs {
+  height: 18px;
+}
+/* buttonUnderline */
+.buttonUnderline2 {
+  display: inline-flex;
+  border: none;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+  text-decoration: underline;
+  text-decoration-color: var(--fontColor6);
+  text-underline-offset: 4px;
+  background-color: transparent;
+}
+
+/* buttonTitle */
+.button.buttonTitle {
+  border: none;
+  background-color: transparent;
+}
+.button.buttonTitle:after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  background: transparent url('/assets/images/Icon/form_selectbox2.svg') no-repeat center / 10px;
+}
+.button.buttonTitle.h2 {
+  padding-left: 0;
+  font-size: var(--font18);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor8);
+}
+
+/* buttonAccordion */
+.buttonAccordion::before,
+.buttonAccordion::after {}
+.buttonAccordion.isExpand::before,
+.buttonAccordion.isExpand::after {
+  transform: rotate(0);
+}
+.buttonAccordion.isCollapse::before,
+.buttonAccordion.isCollapse::after {
+  transform: rotate(180deg);
+}
+.buttonAccordion.triangle10::before,
+.buttonAccordion.triangle10::after {
+  width: 18px;
+  height: 18px;
+  background-size: 10px;
+  background-image: url('/assets/images/Icon/accordion_10.svg');
+}
+.buttonAccordion.triangleDeep10::before,
+.buttonAccordion.triangleDeep10::after {
+  width: 18px;
+  height: 18px;
+  background-size: 10px;
+  background-image: url('/assets/images/Icon/accordion_triangle_10_deep.svg');
+}
+.buttonAccordion.chevron12::before,
+.buttonAccordion.chevron12::after {
+  width: 12px;
+  height: 12px;
+  background-image: url('/assets/images/Icon/accordion_chevron_12.svg');
+}
+.buttonAccordion.chevron10::before,
+.buttonAccordion.chevron10::after {
+  width: 10px;
+  height: 10px;
+  background-image: url('/assets/images/Icon/accordion_chevron_10.svg');
+}
+
+/*  */
+.button.iconPre.buttonAccordion.xs {
+  font-size: var(--font12);
+}
+.iconSuf.buttonAccordion.w100 {
+  flex: 0 0 auto;
+}
+.iconSuf.buttonAccordion.w100::after {
+  margin-left: auto;
+}
+
+
+
+/* buttonAccordion */
+.button.iconPre.md.buttonAccordionOp::before,
+.button.iconPre.md.buttonAccordionOp::after {
+  width: 9px;
+  height: 9px;
+}
+/* type2 */
+.buttonAccordionOp.type2.isCollapse::before,
+.buttonAccordionOp.type2.isCollapse::after {
+  background-image: url('/assets/images/Icon/8_op_plus_2.svg');
+}
+.buttonAccordionOp.type2.isExpand::before,
+.buttonAccordionOp.type2.isExpand::after {
+  background-image: url('/assets/images/Icon/8_op_minus_2.svg');
+}
+/* type3 */
+.buttonAccordionOp.type3.isCollapse::before,
+.buttonAccordionOp.type3.isCollapse::after {
+  background-image: url('/assets/images/Icon/8_op_plus_3.svg');
+}
+.buttonAccordionOp.type3.isExpand::before,
+.buttonAccordionOp.type3.isExpand::after {
+  background-image: url('/assets/images/Icon/8_op_minus_3.svg');
+}
+
+
+
+/* 삭제된 페이지에서 사용 ============================== */
+
+/* toggle */
+/* folding */
+/* folding / type1 */
+.button.toggle.folding.type1 {
+  background-color: transparent;
+}
+.button.toggle.folding.type1.isCollapse {}
+.button.toggle.folding.type1.isCollapse .icon {
+  transition: all 0.3s ease;
+  transform: rotate(180deg);
+}
+.button.toggle.folding.type1.isExpand {}
+.button.toggle.folding.type1 .count {
+  padding: 0 6px;
+  border-radius: var(--border-radius-xs);
+  font-size: var(--font10);
+  font-weight: var(--fontNormal);
+  color: var(--fontColorPrimary);
+  background-color: #F0F3FF;
+}
+
+/*  */
+.buttonUnderline {
+  overflow: hidden;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  max-width: 100%;
+  border: none;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background: none;
+}
+.buttonUnderline:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--fontColor7);
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,152 @@
+
+/* 
+  요건 변경되며 사라진 페이지에서 사용된 스타일.
+  프로젝트 완료 후, 통째로 삭제해도 좋을 수준으로 관리.
+*/
+
+
+ 
+/* 단기수요예측 > S&OP ========== */
+.cmnItemListLink {
+  flex: 0 0 100%;
+  display: block;
+}
+/* 상태 : Action Item / S&OP 등록 */
+.isActionItemReg {
+  border-color: #94ADFF !important;
+  background-color: #FBFCFF !important;
+}
+
+
+
+/* Resource현황 > 총원 계획 ============================== */
+
+/* wrapper ========== */
+.memberPeriodPlan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* card type : typePeriodPlan ========== */
+.memberPeriodPlan .cardInfor.typePeriodPlan {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 20px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--bg-color-1);
+}
+.memberPeriodPlan .cardInfor.typePeriodPlan::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px -16px 0 0;
+  border-radius: 100%;
+  border: 1px solid #EDF0F3;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  background: #FFF url('/assets/images/Icon/arrow_8_hex_5.svg') no-repeat center;
+}
+.memberPeriodPlan .cardInfor.typePeriodPlan:last-child:after {
+  content: none;
+}
+.memberPeriodPlan .cardInfor.typePeriodPlan.bg:nth-child(odd) {
+  background-color: #F0F3FF;
+}
+
+
+/* card / type : typePeriodPlan ============================== */
+.cardInfor.typePeriodPlan {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.cardInfor.typePeriodPlan.bg {
+  padding: 14px 20px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--bg-color-1);
+}
+.cardInfor.typePeriodPlan .itemHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cardInfor.typePeriodPlan .itemHeader .title {
+  font-size: var(--font11);
+  font-weight: var(--fontBold);
+  color: var(--fontColor7);
+}
+.cardInfor.typePeriodPlan .itemHeader .buttonLink {
+  font-size: var(--font11);
+  color: var(--fontColor6);
+}
+.cardInfor.typePeriodPlan .itemHeader .buttonLink::after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_5.svg');
+}
+.cardInfor.typePeriodPlan .itemBody {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cardInfor.typePeriodPlan .itemBody .total {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+  color: var(--fontColor9);
+}
+.cardInfor.typePeriodPlan .itemBody .dlist.type9 {
+  justify-content: center;
+}
+
+/* 상태 */
+.cardInfor.typePeriodPlan.isCurrent {
+  background-color: var(--bgColorBlue20);
+}
+.cardInfor.typePeriodPlan.isCurrent .title {
+  color: var(--fontColorPrimary);
+}
+
+
+
+/* fieldset / type6 ========== */
+.dlist.type6 {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+.dlist.type6 > .row {
+  display: flex;
+  flex-direction: column;
+}
+.dlist.type6 > .row > dt {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: var(--fontColor9);
+}
+.dlist.type6 > .row > dd {
+  margin-top: 10px;
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+}
+
+/* card / type : type5 ========== */
+.card.type5 {
+  padding: 16px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  background-color: var(--bg-color-2);
+}

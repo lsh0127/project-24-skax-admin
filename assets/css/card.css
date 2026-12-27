@@ -1,0 +1,1423 @@
+
+/* card 영역 위에 타이틀 등의 영역이 들어갈 경우 사용. 기본 gap 사이즈 보다 4px 더 상단 여백을 추가해 준다. */
+.cardContainerWrapper {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* cardContainer ============================== */
+.cardContainer {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: #ffffff;
+}
+.cardContainerHeader {}
+.cardContainerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* 로딩중 */
+.cardContainer.isLoading {
+  overflow: hidden;
+  min-height: 460px;
+}
+.cardContainer.isLoading .nodataBox.typeLoading.caseOverlap {
+  border-radius: 12px;
+}
+
+/* 옵션 ========== */
+/* 옵션 : border */
+.cardContainer.border {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--card-border-color-1);
+  background-color: #FFF;
+}
+.cardContainer.border.borderPrimary {
+  border-color: #E0E7FF;
+}
+.cardContainer.border.borderPrimary2 {
+  border-color: #94ADFF;
+}
+.cardContainer.border.borderAi {
+  border-color: #94ADFF;
+}
+/* 옵션 : bg */
+.cardContainer.bg {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  background-color: #F9FAFC;
+}
+.cardContainer.bg.bgPrimary {
+  background-color: #F7F9FF;
+}
+.cardContainer.bg.bgPrimary.border {
+  border-color: #F0F3FF;
+}
+
+
+
+
+/* ==============================
+  card group
+============================== */
+
+/* cards ============================== */
+
+/* cards / 공통 ========== */
+.cards {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.cards > .row {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+/* size */
+.cards.xxl {
+  gap: 32px;
+}
+.cards.xl {
+  gap: 24px;
+}
+.cards.lg {
+  gap: 16px;
+}
+
+/* cards / type : full ========== */
+.cards.full {}
+.cards.full > .row > .card {
+  flex: 1;
+}
+
+.cards.wrapper {
+  flex: none;
+  width: 100%;
+}
+
+
+
+/* cardWrap : card 위에 타이틀이 오는 경우 ============================== */
+.cardWrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* min-width: 162px; */
+}
+
+
+
+/* cardGroup ============================== */
+/* .cards 와 구분하여 사용하기 위해 만듬 */
+.cardGroup {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 8px;
+}
+.cardGroup > .card {
+  flex: 1;
+}
+
+
+
+/* card ============================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* card / type : type1 ========== */
+.card.type1 {
+  padding: 14px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--card-border-color-1);
+  background: #ffffff;
+}
+
+/* card / type : type2 ========== */
+.card.type2 {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid #DFE3EC;
+  background: #ffffff;
+}
+
+/* card / type : type3 ========== */
+.card.type3 {
+  padding: 12px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  background: #F9FAFC;
+}
+
+/* card / type : type4 ========== */
+.card.type4 {
+  padding: 20px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  background-color: var(--bgColorBlue20);
+}
+
+/* card / option : shadow ========== */
+.card.shadow {
+  box-shadow: 0px 6px 6px 0px rgba(15, 23, 42, 0.02);
+}
+
+/* option : padding */
+.card.pMd {
+  padding: 12px
+}
+.card.pMd2 {
+  padding: 16px
+}
+.card.plg {
+  padding: 20px
+}
+.card.pType1 {
+  padding: 10px 16px;
+}
+
+/* option : gap */
+.card.gapLg {
+  gap: 24px;
+}
+.card.gapMd2 {
+  gap: 16px;
+}
+.card.gapMd {
+  gap: 12px;
+}
+
+
+
+/* ==============================
+  
+============================== */
+
+
+
+
+/* card / type : typeMemberUseStatus ============================== */
+
+/*  */
+.cardInfor.typeMemberUseStatus {
+  fleX: 1;
+  display: flex;
+}
+
+/* 옵션 ========== */
+.cardInfor.typeMemberUseStatus.bg {
+  padding: 12px 16px;
+  border-radius: var(--border-radius-md);
+  background-color: var(--bg-color-1);
+}
+
+/* type : column2 ========== */
+.cardInfor.typeMemberUseStatus.column2 {
+  flex-direction: column;
+  gap: 8px;
+}
+.cardInfor.typeMemberUseStatus.column2 .itemBody {
+  display: flex;
+}
+
+.cardInfor.typeMemberUseStatus.column2 .dlist.total {
+  flex: 1;
+  max-width: 72px;
+}
+.cardInfor.typeMemberUseStatus.column2 .dlist.total > .row {
+  flex-direction: column;
+}
+.cardInfor.typeMemberUseStatus.column2 .dlist.total > .row > dd {
+  flex-direction: column;
+}
+.cardInfor.typeMemberUseStatus.column2 .dlist.total > .row > dd .text.rate {
+  font-size: var(--font18);
+}
+.cardInfor.typeMemberUseStatus.column2 .dlist.total > .row > dd .text.rate .unit {
+  font-size: var(--font14);
+}
+.cardInfor.typeMemberUseStatus.column2 .dlist.detail {
+  flex: 2;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--card-border-color-1);
+}
+
+/* type : column ========== */
+.cardInfor.typeMemberUseStatus.column {
+  flex-direction: column;
+}
+.cardInfor.typeMemberUseStatus.column .dlist.total > .row > dd {
+  gap: 4px;
+}
+.cardInfor.typeMemberUseStatus.column .itemHeader {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--card-border-color-1);
+}
+
+/* type : row ========== */
+.cardInfor.typeMemberUseStatus.row {
+  flex-direction: row;
+}
+.cardInfor.typeMemberUseStatus.row .itemHeader {
+  flex: 1;
+  max-width: 72px;
+}
+.cardInfor.typeMemberUseStatus.row .itemBody {
+  flex: 1;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--card-border-color-1);
+}
+.cardInfor.typeMemberUseStatus.row .dlist.total > .row {
+  flex-direction: column;
+  gap: 12px;
+}
+.cardInfor.typeMemberUseStatus.row .dlist.total > .row > dd {
+  flex-direction: column;
+}
+.cardInfor.typeMemberUseStatus.row .dlist.total > .row > dd .text.rate {
+  font-size: var(--font18);
+}
+.cardInfor.typeMemberUseStatus.row .dlist.total > .row > dd .text.rate .unit {
+  font-size: var(--font14);
+}
+.cardInfor.typeMemberUseStatus.row .itemBody {
+  flex: 2;
+}
+
+/* layout ========== */
+.cardInfor.typeMemberUseStatus.caseRemark1 {
+  flex: none;
+  min-width: 140px;
+}
+.cardInfor.typeMemberUseStatus .itemHeader {
+  flex: none;
+  display: flex;
+}
+.cardInfor.typeMemberUseStatus .itemBody {
+  flex: none;
+  display: flex;
+}
+
+
+/* remark */
+.cardInfor.typeMemberUseStatus .remark {
+  gap: 4px;
+  line-height: 1.5;
+}
+.cardInfor.typeMemberUseStatus .remark::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -2px;
+  border-radius: 1px;
+  background-color: #BCC1CA;
+}
+.cardInfor.typeMemberUseStatus .remark .button.transparent {
+  height: auto;
+  padding: 0;
+}
+
+/*  */
+.cardInfor.typeMemberUseStatus.caseRemark1 .remark::before {
+  background-color: #3D63FF;
+}
+.cardInfor.typeMemberUseStatus.caseRemark2 .remark::before {
+  background-color: #FFAB66;
+}
+.cardInfor.typeMemberUseStatus.caseRemark3 .remark::before {
+  background-color: #FFD481;
+}
+.cardInfor.typeMemberUseStatus.caseRemark4 .remark::before {
+  background-color: #BCC1CA;
+}
+
+/*  */
+.cardInfor.typeMemberUseStatus.caseRemark1 .dlist.total > .row > dd .text.rate {
+  color: #3D63FF;
+}
+.cardInfor.typeMemberUseStatus.caseRemark2 .dlist.total > .row > dd .text.rate {
+  color: #FF8F33;
+}
+.cardInfor.typeMemberUseStatus.caseRemark3 .dlist.total > .row > dd .text.rate {
+  color: #FFB72D;
+}
+.cardInfor.typeMemberUseStatus.caseRemark4 .dlist.total > .row > dd .text.rate {
+  color: #BCC1CA;
+}
+.cardInfor.typeMemberUseStatus .dlist.total > .row > dd {
+  font-size: var(--font12);
+}
+
+/* dlist ========== */
+.cardInfor.typeMemberUseStatus .dlist {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.cardInfor.typeMemberUseStatus .dlist > .row {
+  display: flex;
+}
+.cardInfor.typeMemberUseStatus .dlist > .row > dt {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+.cardInfor.typeMemberUseStatus .dlist > .row > dd {
+  display: flex;
+}
+.cardInfor.typeMemberUseStatus .dlist > .row > dd .text {}
+.cardInfor.typeMemberUseStatus .dlist > .row > dd .text.rate {
+  font-weight: var(--fontBold);
+  color: #808FAD;
+}
+.cardInfor.typeMemberUseStatus .dlist > .row > dd .text.rate .unit {
+  color: inherit;
+}
+.cardInfor.typeMemberUseStatus .dlist > .row > dd .text.count {
+  font-weight: var(--fontBold);
+  color: var(--fontColor7);
+}
+
+/* dlist / total ========== */
+.cardInfor.typeMemberUseStatus .dlist.total {}
+.cardInfor.typeMemberUseStatus .dlist.total > .row > dd .text.count {
+  color: var(--fontColor9);
+}
+
+/* dlist / detail ========== */
+.cardInfor.typeMemberUseStatus .dlist.detail {
+  flex-direction: column;
+  gap: 4px;
+}
+.cardInfor.typeMemberUseStatus .dlist.detail > .row {
+  align-items: center;
+  gap: 8px;
+}
+.cardInfor.typeMemberUseStatus .dlist.detail > .row > dt {
+  font-size: var(--font11);
+  color: var(--fontColor5)
+}
+.cardInfor.typeMemberUseStatus .dlist.detail > .row > dd {
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font11);
+}
+.cardInfor.typeMemberUseStatus .dlist.detail > .row > dd .text.rate {
+  color: #808FAD;
+}
+.cardInfor.typeMemberUseStatus .dlist.detail > .row > dd .text.rate .unit {}
+.cardInfor.typeMemberUseStatus .dlist.detail > .row > dd .text.count {
+  color: var(--fontColor7)
+}
+
+
+
+/* card 버튼 : cardInforButton ============================== */
+button.cardInforButton {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  background-color: transparent;
+}
+/* 옵션 : border */
+button.cardInforButton.border {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #E0E7FF;
+  background-color: #FFF;
+}
+button.cardInforButton.border:hover {
+  box-shadow: 0px 6px 16px 0px #0F172A0A;
+  background-color: #F7F9FF;
+}
+button.cardInforButton.border.isActive {
+  border-color: #94ADFF;
+  box-shadow: 0px 6px 16px 0px #0F172A0A;
+}
+/* 옵션 : bg + border (디자인 가이드상 bg 만 단독으로 사용되지는 않음) */
+button.cardInforButton.bg {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: #F7F9FF;
+}
+button.cardInforButton.bg.border {
+  border: 1px solid #E0E7FF;
+}
+button.cardInforButton.bg.border:hover {
+  background-color: #F0F3FF;
+}
+button.cardInforButton.bg.border.isActive {
+  border-color: #94ADFF;
+  background-color: #F7F9FF;
+}
+
+button.cardInforButtonAdd {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px dashed #CCD1D7;
+  font-size: var(--font14);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor5);
+  background-color: #FAFCFF;
+}
+button.cardInforButtonAdd::before {
+  content: '';
+  flex: none;
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  padding: 0;
+  background: url('/assets/images/Icon/nodata_add.svg') no-repeat center / contain;
+}
+button.cardInforButtonAdd:hover {
+  background-color: #F0F3FF;
+}
+
+
+
+/* card / type : typeBrData ============================== */
+/* card 버튼 */
+button.cardInforButton.typeBrData {}
+
+/* wrapper */
+.cardInfor.typeBrData {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  background-color: transparent;
+}
+/* 옵션 : bg */
+.cardInfor.typeBrData.bg {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: #F7F9FF;
+}
+.cardInfor.typeBrData.border.bg {
+  border: 1px solid #F0F3FF;
+  background-color: #F7F9FF;
+}
+/* 옵션 : border */
+.cardInfor.typeBrData.border {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #F0F3FF;
+  background-color: #FFF;
+}
+/* 옵션 : shadow */
+.cardInfor.typeBrData.shadow {
+  box-shadow: 0 6px 6px 0 rgba(15, 23, 42, 0.02), 0 10px 12px 0 rgba(15, 23, 42, 0.02);
+}
+.cardContainer.bgPrimary .cardInfor.typeBrData.border {
+  border-color: #E0E7FF;
+}
+/* 공통 : layout */
+.cardInfor.typeBrData .itemHeader {
+  display: flex;
+}
+.cardInfor.typeBrData .itemHeader .titleArea {
+  display: flex;
+}
+.cardInfor.typeBrData .itemHeader .sideArea {
+  display: flex;
+  margin-left: auto;
+}
+.cardInfor.typeBrData .itemBody {
+  display: flex;
+}
+/* 버튼 */
+.cardInfor.typeBrData .itemHeader .buttonDetail {
+  font-size: var(--font12);
+  color: #808FAD;
+}
+.cardInfor.typeBrData .itemHeader .buttonDetail:after {
+  width: 8px;
+  height: 8px;
+  background-image: url(/assets/images/Icon/arrow_8_hex_5.svg);
+}
+.cardInfor.typeBrData .itemHeader .buttonLink {
+  font-size: var(--font13);
+  color: var(--fontColor7);
+}
+.cardInfor.typeBrData .itemHeader .buttonLink:after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_a.svg');
+}
+/* 공통 > dataArea */
+.cardInfor.typeBrData .dataArea .dlist > .row > dt {
+  display: flex;
+  align-items: center;
+  font-size: var(--font11);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+}
+.cardInfor.typeBrData .dataArea .dlist > .row > dd {
+  display: flex;
+  align-items: center;
+  font-size: var(--font12);
+}
+/* 공통 > totalArea */
+.cardInfor.typeBrData .totalArea {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cardInfor.typeBrData .totalArea .dlist {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cardInfor.typeBrData .totalArea .dlist > .row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.cardInfor.typeBrData .totalArea .dlist > .row + .row {}
+.cardInfor.typeBrData .totalArea .dlist > .row + .row::before {
+  content: '';
+  padding-left: 8px;
+  border-left: 1px solid #DCE0E5;
+}
+.cardInfor.typeBrData .totalArea .dlist > .row.total > dd .val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+
+
+/* type : column ========== */
+/* layout */
+.cardInfor.typeBrData.column {
+  flex-direction: column;
+}
+.cardInfor.typeBrData.column .itemHeader .titleArea .title {
+  color: var(--fontColor6);
+}
+.cardInfor.typeBrData.column .itemBody {
+  flex-direction: column-reverse;
+  gap: 12px;
+}
+/* column > dataArea */
+.cardInfor.typeBrData.column .dataArea {
+  border-radius: 6px;
+  background-color: #FFF;
+}
+.cardInfor.typeBrData.column .dataArea .dlist {
+  display: flex;
+  justify-content: space-around;
+}
+.cardInfor.typeBrData.column .dataArea .dlist > .row {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 8px;
+}
+.cardInfor.typeBrData.column .dataArea .dlist > .row + .row {}
+.cardInfor.typeBrData.column .dataArea .dlist > .row + .row::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  border-left: 1px solid #EDF0F3;
+}
+/* column > totalArea */
+.cardInfor.typeBrData.column .totalArea .dlist > .row + .row::before {
+  height: 10px;
+}
+.cardInfor.typeBrData.column .totalArea .val {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: var(--fontColor9);
+}
+.cardInfor.typeBrData.column .totalArea .val strong {
+  font-size: var(--font18);
+  font-weight: var(--fontBold);
+}
+
+/* type : row ========== */
+/* layout */
+.cardInfor.typeBrData.row {
+  flex-direction: row;
+  justify-content: space-between;
+}
+.cardInfor.typeBrData.row .itemHeader {
+  align-items: center;
+  gap: 16px;
+}
+.cardInfor.typeBrData.row .itemHeader .titleArea {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.cardInfor.typeBrData.row .itemHeader .titleArea .title {
+  display: inline-flex;
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor8);
+}
+.cardInfor.typeBrData.row .itemHeader .sideArea {
+  align-items: center;
+}
+.cardInfor.typeBrData.row .itemBody {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-left: auto;
+}
+
+/* row > dataArea */
+.cardInfor.typeBrData.row .dataArea .dlist {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+.cardInfor.typeBrData.row .dataArea .dlist > .row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* row > totalArea */
+.cardInfor.typeBrData.row .totalArea .dlist > .row + .row::before {
+  height: 14px;
+}
+.cardInfor.typeBrData.row .totalArea .val {
+  font-size: var(--font18);
+  font-weight: var(--fontBold);
+  color: var(--fontColor6);
+  line-height: 1.1;
+}
+.cardInfor.typeBrData.row .totalArea .val strong {
+  font-size: var(--font24);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor9);
+}
+
+/* type : column2 ========== */
+/* row > layout */
+.cardInfor.typeBrData.column2 {
+  flex-direction: column;
+  gap: 8px;
+}
+.cardInfor.typeBrData.column2 .itemHeader {
+  align-items: flex-start;
+}
+.cardInfor.typeBrData.column2 .itemHeader .titleArea {
+  align-items: center;
+  gap: 4px 2px;
+}
+.cardInfor.typeBrData.column2 .itemHeader .titleArea .title {
+  display: inline-flex;
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor8);
+}
+.cardInfor.typeBrData.column2 .itemHeader .titleArea .title.sub {
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+}
+.cardInfor.typeBrData.column2 .itemHeader .titleArea .date {
+  display: inline-flex;
+  font-size: var(--font11);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor5);
+}
+.cardInfor.typeBrData.column2 .itemHeader .button.transparent.iconSuf.buttonDetail {
+  height: 20px;
+  padding: 0;
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor7);
+}
+.cardInfor.typeBrData.column2 .itemHeader .titleArea.column {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.cardInfor.typeBrData.column2 .itemBody {
+  flex: 1;
+  align-items: flex-end;
+}
+/* row > dataArea */
+.cardInfor.typeBrData.column2 .dataArea .dlist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cardInfor.typeBrData.column2 .dataArea .dlist > .row {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.cardInfor.typeBrData.column2 .dataArea .dlist > .row > dt {
+  display: flex;
+  align-items: center;
+}
+.cardInfor.typeBrData.column2 .dataArea .dlist > .row > dd {
+  display: flex;
+  align-items: center;
+}
+.cardInfor.typeBrData.column2 .dataArea .dlist > .row > dd .rateIndex {
+  line-height: 1.4;
+}
+/* row > totalArea */
+.cardInfor.typeBrData.column2 .totalArea {
+  margin-left: auto;
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist {}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row > dt {
+  display: flex;
+  align-items: center;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row > dt [data-tooltip] {
+  margin-left: 2px;
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row > dd {
+  display: flex;
+  align-items: center;
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row > dd .val {
+  white-space: nowrap;
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row.total > dd .val {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+  color: var(--fontColor6);
+  line-height: 1;
+}
+.cardInfor.typeBrData.column2 .totalArea .dlist > .row.total > dd .val strong {
+  font-size: var(--font20);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor9);
+}
+/* 배경색이 있는 영역에서 색상 변경 */
+.cardContainer.bg .cardInfor.typeBrData:not(.border) .totalArea .dlist > .row.total > dd .val,
+.cardInfor.typeBrData.bg .totalArea .dlist > .row.total > dd .val {
+  color: #515867;
+}
+.cardInfor.typeBrData.column2 .itemHeader:has(.sideArea .totalArea) {}
+
+/* type : column3 ========== */
+.cardInfor.typeBrData.column3 {
+  flex-direction: column;
+  gap: 8px;
+}
+.cardInfor.typeBrData.column3 .itemHeader {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px 8px;
+}
+.cardInfor.typeBrData.column3 .itemHeader .titleArea {
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.cardInfor.typeBrData.column3 .itemHeader .titleArea .title {
+  overflow: hidden;
+  flex: 1;
+  display: block;
+  min-width: 0;
+  font-size: var(--font13);
+  color: var(--fontColor7);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cardInfor.typeBrData.column3 .itemHeader .sideArea {
+  margin-left: 0;
+}
+.cardInfor.typeBrData.column3 .itemHeader .sideArea .textValue {
+  font-size: var(--font16);
+  line-height: 1.1;
+}
+.cardInfor.typeBrData.column3 .itemHeader .sideArea .textValue .value {
+  font-size: var(--font20);
+}
+.cardInfor.typeBrData.column3 .itembody {
+  align-items: flex-start;
+}
+
+.cardInfor.typeBrData.column3 .dataArea .dlist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cardInfor.typeBrData.column3 .dataArea .dlist > .row {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.cardInfor.typeBrData.column3 .dataArea .dlist > .row > dt {
+  display: flex;
+  align-items: center;
+}
+.cardInfor.typeBrData.column3 .dataArea .dlist > .row > dd {
+  display: flex;
+  align-items: center;
+}
+.cardInfor.typeBrData.column3 .dataArea .dlist > .row > dd .rateIndex {
+  line-height: 1.4;
+}
+
+
+.textValue {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: var(--font12);
+  font-weight: var(--fontBold);
+  color: var(--fontColor6);
+  white-space: nowrap;
+}
+.textValue .value {
+  font-size: var(--font14);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor9);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* card / type : typeActionItem ============================== */
+.cardInfor.typeActionItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 200px;
+}
+.cardInfor.typeActionItem.border {
+  padding: 16px 20px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--card-border-color-2);
+  background-color: #FFF;
+}
+.cardInfor.typeActionItem .itemHeader {
+  display: flex;
+  align-items: center;
+}
+.cardInfor.typeActionItem .itemHeader .titelArea {}
+.cardInfor.typeActionItem .itemHeader .sideArea {
+  margin-left: auto;
+}
+.cardInfor.typeActionItem .itemHeader .badge {}
+.cardInfor.typeActionItem .itemHeader .date {
+  margin-left: auto;
+  font-size: var(--font10);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+}
+.cardInfor.typeActionItem .itemBody {
+  fleX: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+}
+.cardInfor.typeActionItem .itemBody .title {
+  width: 100%;
+  min-height: 42px;
+  font-size: var(--font14);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor9);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.cardInfor.typeActionItem .itemBody .org {
+  margin-top: 12px;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+}
+
+/* issueInfor ========== */
+.cardInfor.typeActionItem .issueInfor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cardInfor.typeActionItem .issueInfor .issueItem {
+  display: inline-flex;
+  align-items: center;
+}
+.cardInfor.typeActionItem .issueInfor.case1 {}
+.cardInfor.typeActionItem .issueInfor.case1 .part {
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor7);
+}
+.cardInfor.typeActionItem .issueInfor.case1 .date {
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: var(--fontColor5);
+}
+.cardInfor.typeActionItem .issueInfor.case1 {}
+.cardInfor.typeActionItem .issueInfor.case1 .part {
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor7);
+}
+.cardInfor.typeActionItem .issueInfor.case1 .date {
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: var(--fontColor5);
+}
+
+
+
+/* card / type : typeActionItem2 ============================== */
+.cardInfor.typeActionItem2 {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.cardInfor.typeActionItem2.border {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--card-border-color-1);
+}
+.cardInfor.typeActionItem2 .titleArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cardInfor.typeActionItem2 .sideArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+.cardInfor.typeActionItem2 .bottomArea {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.cardInfor.typeActionItem2 .titleArea .title {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+  color: #2B313D
+}
+.cardInfor.typeActionItem2 .cardInfor.typeBrData.row .itemHeader .titleArea .title {
+  font-size: var(--font14);
+  font-weight: var(--fontBold);
+}
+.cardInfor.typeActionItem2 .cardInfor.typeBrData.row .itemBody .dataArea .dlist > .row > dt {
+  
+}
+.cardInfor.typeActionItem2 .cardInfor.typeBrData.row .itemBody .totalArea .dlist > .row.total > dd .val strong {
+  font-size: var(--font18);
+  font-weight: var(--fontBold);
+}
+
+/* option : size ========== */
+.cardInfor.typeActionItem2.sm {
+  gap: 8px;
+}
+.cardInfor.typeActionItem2.sm .titleArea .title {
+  font-size: var(--font13);
+}
+.cardInfor.typeActionItem2.sm .itemSummaryInfor {
+  gap: 20px;
+}
+.cardInfor.typeActionItem2.sm .itemSummaryInfor > .col + .col::before {
+  left: -10px;
+}
+.cardInfor.typeActionItem2.sm .itemSummaryInfor .dlist > dt,
+.cardInfor.typeActionItem2.sm .itemSummaryInfor .dlist > dd {
+  font-size: var(--font11);
+}
+
+
+
+/* card / type : typeProfile ============================== */
+.cardInfor.typeProfile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cardInfor.typeProfile .itemHeader {
+  display: flex;
+}
+.cardInfor.typeProfile .itemBody {
+  display: flex;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border-color-2);
+}
+
+/* 상속 / itemGroupA ========== */
+.cardInfor.typeProfile .itemGroupA {}
+
+/* 상속 / infoMemberBasic ========== */
+.cardInfor.typeProfile .infoMemberBasic {
+  gap: 12px;
+}
+
+.cardInfor.typeProfile .infoMemberBasic .thumb {
+  width: 40px;
+  height: 40px;
+}
+.cardInfor.typeProfile .infoMemberBasic .userName {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font16);
+}
+.cardInfor.typeProfile .infoMemberBasic .userName:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('/assets/images/Icon/arrow_8_hex_b.svg');
+}
+.cmnEventListButton:hover .cardInfor.typeProfile.bg .infoMemberBasic .userName:after {
+  background-image: url('/assets/images/Icon/arrow_8_hex_5.svg');
+}
+
+/* option : bg ========== */
+.cardInfor.typeProfile.bg {
+  padding: 12px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  background-color: var(--bg-color-2);
+}
+
+
+
+/* card / type : typeSkillStatus ============================== */
+.cardInfor.typeSkillStatus {
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 90px;
+  text-align: left;
+}
+.cardInfor.typeSkillStatus.bg {
+  height: 108px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #F9FAFC;
+  background-color: var(--bg-color-1);
+}
+.cardInfor.typeSkillStatus .itemHeader {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.cardInfor.typeSkillStatus .itemHeader .text {
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cardInfor.typeSkillStatus .itemHeader .title {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+  color: var(--fontColor9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cardInfor.typeSkillStatus .itemBody {
+  display: flex;
+  width: 100%;
+}
+.cardInfor.typeSkillStatus .itemBody .dlist {
+  gap: 4px 6px;
+}
+.cardInfor.typeSkillStatus .itemBody .dlist > .row {
+  padding-right: 6px;
+}
+.cardInfor.typeSkillStatus .itemBody .dlist > .row dt {
+  font-size: var(--font10);
+}
+
+
+
+/* card / type : typeIssue ============================== */
+.card.typeIssue {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 114px;
+  padding: 16px 20px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--card-border-color-2);
+  background-color: #FFF;
+}
+.card.typeIssue .cardHeader {
+  display: flex;
+  align-items: center;
+}
+.card.typeIssue .cardHeader .badge {}
+.card.typeIssue .cardHeader .notice {
+  margin-left: auto;
+  font-size: var(--font11);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+}
+.card.typeIssue .cardHeader .notice strong {
+  font-weight: var(--fontBold);
+  color: inherit;
+}
+.card.typeIssue .cardHeader .notice.burning {
+  color: var(--fontColorPrimary);
+}
+.card.typeIssue .cardBody {}
+
+/* issueInfor ========== */
+.card.typeIssue .issueInfor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card.typeIssue .issueInfor .issueItem {
+  display: inline-flex;
+  align-items: center;
+}
+.card.typeIssue .issueInfor.case1 {}
+.card.typeIssue .issueInfor.case1 .part {
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor7);
+}
+.card.typeIssue .issueInfor.case1 .date {
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: var(--fontColor5);
+}
+.card.typeIssue .issueInfor.case2  {}
+.card.typeIssue .issueInfor.case2 .team {
+  font-size: var(--font12);
+  font-weight: var(--fontThin);
+  color: var(--fontColor5);
+}
+.card.typeIssue .issueInfor.case2 .user {
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor7);
+}
+.card.typeIssue .issueInfor.case2 .part {
+  font-size: var(--font16);
+  font-weight: var(--fontBold);
+  color: var(--fontColor5);
+}
+.card.typeIssue .issueInfor.case2 .issueInforRow {}
+.card.typeIssue .issueInfor.case2 .issueInforRow .issueItem + .issueItem::before {
+  content: '';
+  display: block;
+  height: 12px;
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px solid var(--card-border-color-1);
+
+}
+.card.typeIssue .issueInfor.case3 {}
+.card.typeIssue .issueInfor.case3 .project {
+  font-size: var(--font16);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor8);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+
+
+/* cardList ============================== */
+
+/* wrapper ========== */
+.cardLists {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+/*  */
+.cardList.row {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.cardList.row > li {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.cardList .nodataBox {
+  border-radius: var(--border-radius-md);
+  border: 1px dashed var(--card-border-color-1);
+  background-color: #F8FAFF;
+}
+.cardList .buttonCardDel {
+  position: absolute;
+  z-index: 10;
+  top: -6px;
+  right: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 100%;
+  border: 1px solid #DCE0E5;
+  text-indent: -9999em;
+  background-color: #FFF;
+}
+.cardList .buttonCardDel::before {
+  content: '';
+  transform: translate(-50%);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 0;
+  border-radius: 2px;
+  background-color: #5F6675;
+}
+/*  */
+.cardList.row.step7 {
+  grid-template-columns: repeat(7, 1fr);
+}
+.cardList.row.step6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.cardList.row.step5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.cardList.row.step4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.cardList.row.step3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.cardList.row.step2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.workspace.isPanelOpend .cardList.resp.step7 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1780px) {
+
+}
+
+
+
+
+
+
+/* cardList / type : typeActionItem ========== */
+.cardList.typeActionItem > li {
+  min-height: 138px;
+}
+.cardList.typeActionItem .nodataBox.typeNodata {
+  font-size: var(--font12);
+  color: #BCC1CA;
+}
+.cardList.typeActionItem .nodataBox.typeNodata .text.search::before {
+  width: 40px;
+  height: 40px;
+  background-size: 100%;
+}

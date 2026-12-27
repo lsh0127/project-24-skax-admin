@@ -1,0 +1,696 @@
+
+/* panel ============================== */
+
+/* 공통 ========== */
+.panel {
+  transition: width .2s ease;
+  overflow: hidden;
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  height: 100%;
+  border: none;
+}
+.panelContainer{
+  overflow: hidden;
+  transition: width .2s ease;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 0;
+  height: 100%;
+  background-color: #FFF;
+}
+.panelHeader {}
+.panelHeader.cmnHeader {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 8px;
+  width: auto;
+  margin: 0 16px;
+  padding: 4px 0 16px;
+}
+.panelHeader.cmnHeader.border {
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EDF0F3;
+}
+.panelHeader .cmnHeaderTitle {
+  font-size: var(--font18);
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.panelHeader .cmnHeaderTitleArea  {
+  gap: 12px;
+}
+.panelHeader .cmnHeaderTitleArea .badgeAi {
+  align-self: flex-start;
+  height: 28px;
+}
+.panelHeader .cmnHeaderTitleArea .badgeAi .text {
+  padding: 4px 10px;
+  font-size: var(--font16);
+}
+.panelHeader .cmnHeaderTitle.iconTitle {
+
+}
+.panelHeader .cmnHeaderTitle.iconTitle::before {
+  align-self: flex-start;
+}
+.panelHeader .button.buttonClose {
+  /* position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px; */
+  position: relative;
+  top: -8px;
+  right: -8px;
+  flex: 0 0 auto;
+  display: block;
+  width: 28px;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+}
+.panelHeader .button.buttonClose::before {
+  width: 100%;
+  height: 100%;
+  background: transparent url('/assets/images/Icon/14_close.svg') no-repeat center / 14px;
+}
+.panelHeader .button.buttonPanelClose {
+  /* position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px; */
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+  width: 28px;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+}
+.panelHeader .button.buttonPanelClose::before {
+  width: 100%;
+  height: 100%;
+  background: transparent url('/assets/images/Icon/12_close.svg') no-repeat center / 12px;
+}
+.panelBody {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 16px 16px;
+}
+.panelFooter {
+  padding: 8px 16px 0;
+}
+
+
+/* panel / panelHandleArea (close 시에도 보이는 영역) ========== */
+
+/* paenl open 버튼에 따른 우측 상단 컨텐츠 영역 여백 */
+/* 본문 우측 상단에 버튼이 위치하고, 비쥬얼상 그 옆으로 다른 컨텐츠 들이 올경우 버튼이 겹치지 않게 여백이 필요함 */
+.workspace:has(.panel.isOpen .panelToggleButtonArea) .cmnHeaderSideArea.panelButtonSpacing {}
+.workspace:has(.panel.panel.isCollapsed .panelToggleButtonArea) .cmnHeaderSideArea.panelRightButtonSpacing {
+  padding-right:50px;
+}
+
+.panelHandleArea {}
+/* panelToggleButtonArea */
+.panel.isOpen .panelToggleButtonArea {
+  display: none;
+}
+.panel.isCollapsed .panelToggleButtonArea .buttons {
+  position: absolute;
+  z-index: 10;
+}
+.panel.isCollapsed .panelToggleButtonArea .buttons.top {
+  top: 0;
+  margin-top: 24px;
+}
+.panel.isCollapsed .panelToggleButtonArea .buttons.bottom {
+  bottom: 0;
+  margin-bottom: 24px;
+}
+.panelRight.isCollapsed .panelToggleButtonArea .buttons {
+  left: -100%;
+  margin-left: calc(-100% - 46px);
+}
+.panelLeft.isCollapsed .panelToggleButtonArea .buttons {
+  right: -100%;
+  margin-right: calc(-100% - 28px);
+}
+
+/* panel / resize handle ========== */
+.resizeHandle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+}
+.resizeHandle::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 120px;
+  border-radius: 6px;
+  background-color: #FFF;
+}
+.resizeHandle:hover::after {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+/* panelBackdrop */
+.panelBackdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease;
+}
+.panelBackdrop.isVisible {
+  opacity: 1;
+  visibility: visible;
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, .5);
+}
+
+/* panel / 상태 ========== */
+.panel.isOpen {
+  overflow: visible;
+  display: flex;
+}
+.panel.isOpen .panelContainer {
+  overflow: visible;
+  opacity: 1;
+  border-radius: var(--border-radius-xl);
+  padding: 20px 8px 20px;
+  border: 1px solid #FFF;
+  box-shadow: 0 20px 80px rgba(55, 62, 75, 0.06);
+}
+.panel.isCollapsed {
+  overflow: visible;
+}
+.panel.isCollapsed .panelContainer {
+  opacity: 0;
+  width: 0;
+}
+.panel.isCollapsed .panelBody {
+  overflow: hidden;
+}
+.panel.isResizing {
+  user-select: none;
+  cursor: col-resize;
+}
+.panel.isResizing .panelContainer{
+  transition: none;
+}
+
+
+
+/* panel / type : panelRight ============================== */
+.panel.panelRight {}
+
+
+
+/* panel / type : panelLeft ============================== */
+.panel.panelLeft {
+  flex-direction: row-reverse;
+}
+
+
+
+/* panel / type : panelAiChat ============================== */
+.panel.panelAiChat.typeAiTeaming .panelContainer {
+  width: 616px;
+  box-shadow: 0 4px 20px 0 rgba(102, 132, 255, 0.16), 0 20px 80px 0 rgba(55, 62, 75, 0.06), 0 0 100px 0 rgba(51, 133, 255, 0.04);
+  background: linear-gradient(128deg, #FFF 0%, rgba(255, 255, 255, 0.00) 76.45%), linear-gradient(157deg, rgba(35, 172, 250, 0.06) 1.09%, rgba(0, 6, 247, 0.05) 20.88%, rgba(35, 172, 250, 0.06) 40.99%, rgba(0, 6, 247, 0.03) 70.45%), #FFF;
+}
+.panel.panelAiChat.typeBr .panelContainer {
+  width: 616px;
+  border: 1px solid rgb(203, 205, 251);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 13.6%, rgba(255, 255, 255, 0.00) 58.3%), linear-gradient(158deg, rgba(35, 172, 250, 0.04) 1.5%, rgba(0, 6, 247, 0.02) 19.46%, rgba(35, 172, 250, 0.04) 65.2%, rgba(35, 172, 250, 0.02) 90.41%), #FFF;
+}
+
+.panel.panelAiChat.typeBr .panelHeader.cmnHeader.border {
+  padding-bottom: 20px;
+}
+.panel.panelAiChat.typeBr .panelHeader .cmnHeaderTitle {
+  font-size: var(--font20);
+  font-weight: var(--fontBolder);
+}
+.panel.panelAiChat.isCollapsed {
+  
+}
+
+
+
+
+
+/* ==============================
+  popup
+    - 이미 개발에 반영된 팝업을 사용하고
+    - 팝업 본문 영역만 참고
+============================== */
+
+/* popup : dimmed ============================== */
+.dimmed {
+  overflow-y: auto;
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* popup : modal ============================== */
+
+/* modal / 공통 ========== */
+.modal {
+  /* transform: translateY(-50%);
+  position: fixed;
+  top: 50%; */
+  /* display: none; */
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  max-height: 80%;
+  padding: 20px 8px 20px;
+  border-radius: 20px;
+  background-color: #FFF;
+}
+.modal.isActive {
+  display: flex;
+}
+/* modal header */
+.modalHeader {
+  padding: 4px 16px 16px;
+}
+.modalHeader .cmnHeaderTitle {
+  overflow: hidden;
+  display: block;
+  font-size: var(--font18);
+  font-weight: var(--fontBolder);
+  color: var(--fontColor9);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.modalHeader .button.buttonGoBack {
+  justify-content: flex-start;
+  width: 16px;
+  height: 16px;
+  padding-left: 2px;
+}
+.modalHeader .button.buttonGoBack::before {
+  width: 10px;
+  height: 10px;
+  background-image: url('/assets/images/Icon/modal_goback.svg');
+}
+.modalHeader .button.buttonClose {
+  /* position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px; */
+  position: relative;
+  top: -8px;
+  right: -8px;
+  flex: 0 0 auto;
+  display: block;
+  width: 28px;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+}
+.modalHeader .button.buttonClose::before {
+  width: 100%;
+  height: 100%;
+  background: transparent url('/assets/images/Icon/14_close.svg') no-repeat center / 14px;
+}
+.modalHeader .textCountItem {
+  font-size: var(--font13);
+}
+.modalHeader .itemGroupA > .item {
+  gap: 6px;
+  font-size: var(--font13);
+  font-weight: var(--fontThin);
+  color: #808FAD;
+}
+.modalHeader .itemGroupA > .item::after {
+  height: 12px;
+}
+.modalHeader .itemGroupA > .item strong {
+  font-weight: var(--fontNormal);
+  color: var(--fontColor6);
+}
+.modalBody {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px 0;
+  padding: 4px 16px 4px;
+}
+.modal:has(.modalFooter) .modalBody {
+  padding-bottom: 20px;
+}
+.modalFooter {
+  padding: 4px 16px;
+}
+.modalFooter .buttons {
+  justify-content: center;
+  gap: 8px;
+}
+.modalFooter .buttons .button {
+  flex: 0 0 auto;
+  min-width: 152px;
+}
+/*  */
+.modal.xxs .modalFooter .button {
+  flex: 1;
+  min-width: auto;
+}
+
+/* modal / option : size width ========== */
+.modal.xl {
+  width: 1600px;
+}
+.modal.lg {
+  width: 1200px;
+}
+.modal.md {
+  width: 800px;
+}
+.modal.sm {
+  width: 640px;
+}
+.modal.xs {
+  width: 480px;
+}
+.modal.xxs {
+  width: 386px;
+}
+
+/* modal / option : size height ========== */
+.modal.mdH {
+  height: 650px;
+}
+.modal.hgtLg {
+  height: 720px;
+}
+.modal.hgtMd2 {
+  height: 688px;
+}
+.modal.hgtMd {
+  height: 648px;
+}
+.modal.hgtSm2 {
+  height: 560px;
+}
+.modal.hgtSm {
+  height: 520px;
+}
+
+/* modal / option : moreMask ========== */
+/* modal 하단에 목록이 길이질 경우 그라데이션 효과 */
+.modal.moreMask {
+  padding-bottom:24px;
+}
+.modal.moreMask:after {
+  display: block;
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, #FFF 68.75%);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+/* modal / option : ofv ========== */
+/* ==============================
+  - modal 본문에 dropdown 메뉴 하나만 존재하는 경우
+  - modal 의 overflow hidden 값으로 드롭다운 메뉴의 옵션이 짤려보임
+  - 이런 경우에만 사용
+============================== */
+.modal.ofv .modalBody {
+  overflow-y: visible;
+}
+
+
+
+/* modal / type : left ============================== */
+/* 본문 좌측, lnb 옆으로 위치하는 팝업 */
+.modal.left {
+  transform: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  max-height: 100%;
+  border-radius: 0 12px 12px 0;
+}
+
+
+
+/* modal / type : full ============================== */
+.modal.full {
+  transform: none;
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  min-width: var(--body-min-width);
+  max-height: none;
+}
+.modal.full .modalHeader,
+.modal.full .modalBody {
+  padding-right: 48px;
+  padding-left: 48px;
+}
+.modal.full .modalHeader .button.buttonClose {
+  right: -40px;
+}
+.modal.full .modalBody {
+  
+}
+
+
+
+/* modal / type : alert ============================== */
+/* .modal.xxs 와 사이즈는 같으나, 구분하여 사용 */
+.modal.alert {
+  width: 386px;
+}
+.modal.alert .modalHeader .cmnHeaderTitle {
+  font-size: var(--font20);
+}
+.modal .alertMessage {
+  font-size: var(--font16);
+  font-weight: var(--fontThin);
+  color: var(--fontColor7);
+}
+.modal.alert .modalFooter {
+  padding-top: 10px;
+}
+.modal.alert .modalFooter .button {
+  flex: 1;
+  min-width: auto;
+}
+.modal.alert .modalFooter.highlight .button.primary {
+  flex: 3;
+}
+
+
+
+/* popover ============================== */
+.popover {
+  position: fixed;
+  flex: 0 0 auto;
+  display: none;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #FFF;
+}
+.popover.isActive {
+  z-index: 900;
+  top: 0;
+  left: 0;
+  display: flex;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+.popoverHeader {
+  padding: 6px 12px 8px;
+}
+.popoverBody {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px 0;
+  padding: 0 12px;
+}
+.popoverFooter {
+  padding: 6px 0 0;
+}
+.popoverFooter .buttons {
+  justify-content: flex-end;
+}
+
+/* popover / option : size width ========== */
+.popover.xl {
+  width: 1600px;
+}
+.popover.lg {
+  width: 1200px;
+}
+.popover.md {
+  width: 800px;
+}
+.popover.sm {
+  width: 640px;
+}
+.popover.xs {
+  width: 480px;
+}
+.popover.xxs {
+  width: 386px;
+}
+
+
+
+/* modalDatepicker ============================== */
+.modalDatepicker {
+  position: fixed;
+  flex: 0 0 auto;
+  display: none;
+  flex-direction: column;
+  padding: 12px 8px 12px;
+  border-radius: 12px;
+  background-color: #FFF;
+}
+.modalDatepicker.isActive {
+  z-index: 900;
+  top: 0;
+  left: 0;
+  display: flex;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+.modalDatepickerHeader {
+  padding: 6px 16px 10px;
+}
+.modalDatepickerBody {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px 0;
+  padding: 4px 16px 4px;
+}
+.modalDatepickerFooter {
+  padding: 2px 4px 0;
+}
+.modalDatepickerFooter .buttons {
+  justify-content: flex-end;
+}
+.modalDatepickerFooter .buttons .button {
+  flex: none;
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+/* monthpicker ========== */
+.modalDatepicker .cmnHeaderTitle.period {}
+.modalDatepicker .cmnHeaderText2.total {
+  font-size: var(--font13);
+  font-weight: var(--fontNormal);
+}
+.monthPickerList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 48px);
+}
+.monthPickerList .cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+.monthPickerList .cell .year {
+  margin-bottom: 2px;
+  font-size: var(--font11);
+  font-weight: var(--fontNormal);
+  color: #808FAD;
+}
+.monthPickerList .cell .month {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 4px;
+  border: none;
+  font-size: var(--font12);
+  font-weight: var(--fontNormal);
+  color: #ABB1BB;
+  background-color: #FFF;
+}
+.monthPickerList .cell .month > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.monthPickerList .cell .month.selected.first {
+  border-radius: 100% 0 0 100%;
+}
+.monthPickerList .cell .month.selected.last {
+  border-radius: 0 100% 100% 0;
+}
+.monthPickerList .cell .month.selected.first,
+.monthPickerList .cell .month.selected.last {
+  font-weight: var(--fontBold);
+}
+.monthPickerList .cell .month.proj.selected {
+  color: #3D63FF;
+  background-color: #F7F9FF;
+}
+.monthPickerList .cell .month.proj.selected {}
+.monthPickerList .cell .month.proj.selected.first > span,
+.monthPickerList .cell .month.proj.selected.last > span {
+  background-color: #E0E7FF;
+}
+.monthPickerList .cell .month.out.selected {
+  color: #D36114;
+  background-color: rgba(255, 143, 51, 0.08);
+}
+.monthPickerList .cell .month.out.selected {}
+.monthPickerList .cell .month.out.selected.first > span,
+.monthPickerList .cell .month.out.selected.last > span {
+  background-color: #FFE3CC;
+}
+
+
