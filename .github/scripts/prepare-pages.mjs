@@ -39,9 +39,9 @@ function processDirectory(dir) {
 
     let content = fs.readFileSync(fullPath, 'utf8');
 
-    // /assets/ 및 /pubs/ 절대경로에 저장소 경로 추가
+    // /assets/ 및 /pubs_admin/ 절대경로에 저장소 경로 추가
     content = content.replace(
-      /(^|[\s"'`(=])\/(assets|pubs)\//g,
+      /(^|[\s"'`(=])\/(assets|pubs_admin)\//g,
       `$1/${repoName}/$2/`
     );
 
